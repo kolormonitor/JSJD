@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Strona główna JSJD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0050C8}a:hover{color:#0B1B3F}
+@keyframes jsjd-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.jsjd-track{display:inline-flex;animation:jsjd-marquee 60s linear infinite}
+.jsjd-slide{transition:opacity 1.2s ease}
+@media (prefers-reduced-motion: reduce){.jsjd-track{animation:none}.jsjd-slide{transition:none}}
+</style>
+</helmet>
+<div style="font-family: Manrope, system-ui, sans-serif; color: #0B1B3F; background: #FFFFFF; overflow: hidden">
+<dc-import name="Header" active="start" hint-size="100%,120px"></dc-import>
+
+<sc-if value="{{live}}" hint-placeholder-val="{{ false }}">
+<a href="Transmisja.dc.html" style="display: flex; justify-content: center; align-items: center; gap: 12px; background: #E0144C; color: #FFFFFF; text-decoration: none; padding: 12px 24px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FFFFFF"></span>Trwa transmisja na żywo · oglądaj teraz ↗</a>
+</sc-if>
+
+<h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">Koncert Jednego Serca Jednego Ducha</h1>
+<section aria-roledescription="karuzela" aria-label="Zdjęcia z koncertów" style="position: relative; min-height: 780px; color: #FFFFFF; display: flex; align-items: flex-end; background: #0050C8">
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="1">
+<img class="jsjd-slide" src="{{s.src}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: {{s.op}}">
+</sc-for>
+<button type="button" onClick="{{prev}}" aria-label="Poprzednie zdjęcie" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); background: rgba(10,42,122,0.35); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; left: 24px">‹</button>
+<button type="button" onClick="{{next}}" aria-label="Następne zdjęcie" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); background: rgba(10,42,122,0.35); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; right: 24px">›</button>
+<div style="position: relative; width: 100%">
+<div style="max-width: 1360px; margin: 0 auto; padding: 40px 32px 36px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-end; justify-content: space-between">
+<div style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; background: rgba(10,42,122,0.9); padding: 12px; min-height: 78px; box-sizing: border-box">
+<a href="Wesprzyj.dc.html" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; display: inline-flex; align-items: center; height: 54px; box-sizing: border-box; padding: 0 26px; background: #45B8E2; color: #0B1B3F">Wesprzyj</a>
+<a href="Chor.dc.html" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; display: inline-flex; align-items: center; height: 54px; box-sizing: border-box; padding: 0 26px; background: #FFFFFF; color: #0050C8">Dołącz</a>
+<a href="Transmisja.dc.html" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; display: inline-flex; align-items: center; height: 54px; box-sizing: border-box; padding: 0 26px; border: 2px solid #FFFFFF; color: #FFFFFF">▶ Transmisja</a>
+</div>
+<div aria-label="Odliczanie do koncertu 27 maja 2027" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(10,42,122,0.9); padding: 12px; min-height: 78px; box-sizing: border-box">
+<sc-for list="{{count}}" as="c" hint-placeholder-count="4">
+<div style="min-width: 76px; height: 54px; box-sizing: border-box; padding: 6px 8px; background: rgba(255,255,255,0.1); text-align: center; display: flex; flex-direction: column; justify-content: center">
+<div style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 0.9">{{c.v}}</div>
+<div style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 3px">{{c.l}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="background: #45B8E2; color: #0B1B3F; overflow: hidden; white-space: nowrap; padding: 12px 0">
+<div class="jsjd-track" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-weight: 700; font-size: 30px; gap: 36px; letter-spacing: 0.06em; padding-right: 36px"><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span></div>
+</div>
+
+<section id="aktualnosci" style="background: #EEF6FB; padding: 104px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px"><p style="margin: 0 0 28px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #45B8E2">01 — Aktualności</p><a href="Aktualnosci.dc.html" style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px">Wszystkie aktualności ↗</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
+<a href="https://jednegoserca.pl/2025/wieczor-koled-z-rodzina-jsjd-2026/" style="display: flex; flex-direction: column; gap: 12px; color: #0B1B3F; text-decoration: none; background: #FFFFFF; box-shadow: 0 10px 30px rgba(0,60,140,0.10)">
+<span style="position: relative; display: block"><img src="img/plakat-wieczor-koled.jpg" alt="Plakat: Wieczór Kolęd z Rodziną JSJD, 18 stycznia 2026" style="width: 100%; aspect-ratio: 707 / 1000; object-fit: cover; display: block; background: #0A2A7A"><span style="position: absolute; left: 0; top: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; padding: 6px 14px">01</span></span>
+<span style="padding: 6px 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 800; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #0050C8">18 stycznia 2026 · Hotel Prezydencki, Rzeszów</span>
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 0.95">Wieczór Kolęd z Rodziną JSJD 2026</span>
+<span style="font-size: 16px; line-height: 1.55; color: #4A5878">Chór i Orkiestra JSJD zapraszają na wspólne kolędowanie w dwóch terminach: 15:00 i 18:30. Obowiązują zapisy, a całość transmitujemy na YouTube i Facebooku.</span>
+<span style="font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #0050C8">Czytaj więcej ↗</span>
+</span>
+</a>
+<a href="https://jednegoserca.pl/2026/patriotyczna-schadzka-11-listopada-2026-r/" style="display: flex; flex-direction: column; gap: 12px; color: #0B1B3F; text-decoration: none; background: #FFFFFF; box-shadow: 0 10px 30px rgba(0,60,140,0.10)">
+<span style="position: relative; display: block"><img src="img/plakat-schadzka.jpg" alt="Plakat: Patriotyczna Schadzka, 11 listopada 2026" style="width: 100%; aspect-ratio: 707 / 1000; object-fit: cover; display: block; background: #0A2A7A"><span style="position: absolute; left: 0; top: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; padding: 6px 14px">02</span></span>
+<span style="padding: 6px 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 800; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #0050C8">11 listopada 2026 · Hotel Prezydencki, Rzeszów</span>
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 0.95">Patriotyczna Schadzka</span>
+<span style="font-size: 16px; line-height: 1.55; color: #4A5878">Wspólne śpiewanie pieśni patriotycznych z Chórem i Orkiestrą JSJD. Dwa koncerty, o 15:00 i 19:00, a wieczorny także w transmisji online.</span>
+<span style="font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #0050C8">Czytaj więcej ↗</span>
+</span>
+</a>
+<a href="https://jednegoserca.pl/2026/promocja-plyt-jsjd-2026-25-pazdziernika/" style="display: flex; flex-direction: column; gap: 12px; color: #0B1B3F; text-decoration: none; background: #FFFFFF; box-shadow: 0 10px 30px rgba(0,60,140,0.10)">
+<span style="position: relative; display: block"><img src="img/plakat-promocja-plyt.jpg" alt="Plakat: Promocja płyt JSJD 2026, 25 października" style="width: 100%; aspect-ratio: 707 / 1000; object-fit: cover; display: block; background: #0A2A7A"><span style="position: absolute; left: 0; top: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; padding: 6px 14px">03</span></span>
+<span style="padding: 6px 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 800; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #0050C8">25 października 2026 · Rzeszów</span>
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 0.95">Promocja płyt JSJD 2026</span>
+<span style="font-size: 16px; line-height: 1.55; color: #4A5878">Msza św. u św. Rocha, różaniec z rozważaniami Jana Budziaszka, agapa i prezentacja płyt CD oraz pendrive’a z tegorocznego koncertu.</span>
+<span style="font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #0050C8">Czytaj więcej ↗</span>
+</span>
+</a>
+</div>
+</div>
+</section>
+
+<section id="wydarzenia" style="background: #FFFFFF; padding: 104px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">
+<div>
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #45B8E2">02 — Wydarzenia</p>
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 72px; line-height: 0.9">Śpiewamy cały rok</h2>
+</div>
+<a href="Wydarzenia.dc.html" style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px">Kalendarz wydarzeń ↗</a>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 2px solid #DCE6F2">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="3">
+<a href="Wydarzenia.dc.html" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; padding: 22px 0; border-bottom: 2px solid #DCE6F2; color: #0B1B3F; text-decoration: none">
+<span style="display: flex; align-items: baseline; gap: 10px; min-width: 200px"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 84px; line-height: 0.85; color: #0050C8">{{e.day}}</span><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; color: #45B8E2">{{e.month}}</span></span>
+<span style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 1">{{e.title}}</span><span style="font-size: 16px; color: #4A5878">{{e.place}}</span></span>
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 17px; letter-spacing: 0.08em; padding: 9px 14px; background: {{e.tagBg}}; color: {{e.tagFg}}">{{e.tag}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="position: relative; color: #FFFFFF; padding: 150px 32px; text-align: center; overflow: hidden">
+<img src="img/dron-tlum-zielony.jpg" alt="Panorama koncertu JSJD w Rzeszowie" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,40,120,0.45)"></div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<p style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.04em">Gdziekolwiek jesteś</p>
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(72px, 11vw, 170px); line-height: 0.82">Na żywo</h2>
+<a href="Transmisja.dc.html" aria-label="Oglądaj transmisję" style="width: 112px; height: 112px; border-radius: 50%; background: #45B8E2; display: flex; align-items: center; justify-content: center; color: #0B1B3F"><svg width="42" height="42" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="currentColor"></path></svg></a>
+<p style="margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em">Transmisja 27.05.2027 · archiwum koncertów</p>
+</div>
+</section>
+
+<section style="background: #EEF6FB; padding: 104px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 48px">
+<div>
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #0B1B3F">03 — Płyty</p>
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 72px; line-height: 0.9; color: #0050C8">Zabierz koncert do domu</h2>
+</div>
+<a href="Plyty.dc.html" style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px">Wszystkie płyty ↗</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 56px 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="position: relative; width: 240px; height: 240px; flex: none">
+<div aria-hidden="true" style="position: absolute; left: 80px; top: 12px; width: 216px; height: 216px; border-radius: 50%; background: repeating-radial-gradient(circle, #1B2440 0 3px, #0B1B3F 3px 6px)"><div style="position: absolute; left: 78px; top: 78px; width: 60px; height: 60px; border-radius: 50%; background: #45B8E2"></div></div>
+<img src="img/okladka-2026.jpg" alt="Okładka płyty JSJD 2026: Jak zdrój czystej wody" style="position: absolute; inset: 0; width: 240px; height: 240px; object-fit: cover; display: block; box-shadow: 0 14px 34px rgba(0,40,110,0.25)">
+</div>
+<div style="flex: 1 1 160px; padding-left: 56px">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.12em; color: #0050C8">Koncert live · Rzeszów 2026</p>
+<p style="margin: 6px 0 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.95">Jak zdrój czystej wody</p>
+<p style="margin: 10px 0 16px; color: #4A5878">CD 45 zł · DVD 59 zł · Pendrive 79 zł</p>
+<a href="Plyty.dc.html" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; padding: 14px 26px; display: inline-block; font-size: 18px; padding: 10px 18px; background: #0050C8; color: #FFFFFF">Kup płytę ↗</a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="position: relative; width: 240px; height: 240px; flex: none">
+<div aria-hidden="true" style="position: absolute; left: 80px; top: 12px; width: 216px; height: 216px; border-radius: 50%; background: repeating-radial-gradient(circle, #1B2440 0 3px, #0B1B3F 3px 6px)"><div style="position: absolute; left: 78px; top: 78px; width: 60px; height: 60px; border-radius: 50%; background: #45B8E2"></div></div>
+<img src="img/okladka-2025.jpg" alt="Okładka płyty JSJD 2025: Mądrość stół zastawiła obficie" style="position: absolute; inset: 0; width: 240px; height: 240px; object-fit: cover; display: block; box-shadow: 0 14px 34px rgba(0,40,110,0.25)">
+</div>
+<div style="flex: 1 1 160px; padding-left: 56px">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.12em; color: #0050C8">Koncert live · Rzeszów 2025</p>
+<p style="margin: 6px 0 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.95">Mądrość stół zastawiła obficie</p>
+<p style="margin: 10px 0 16px; color: #4A5878">CD 45 zł · DVD 59 zł · Pendrive 79 zł</p>
+<a href="Plyty.dc.html" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; padding: 14px 26px; display: inline-block; font-size: 18px; padding: 10px 18px; background: #0050C8; color: #FFFFFF">Kup płytę ↗</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="dolacz" style="background: #FFFFFF; padding: 104px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #0B1B3F">04 — Bądź częścią</p>
+<h2 style="margin: 0 0 40px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 72px; line-height: 0.9; color: #0050C8">Dołącz do rodziny JSJD</h2>
+<p style="margin: -20px 0 40px; font-size: 20px; line-height: 1.55; color: #4A5878">Największy koncert ewangelizacyjny w Europie. Tysiące głosów, orkiestra, chóry i artyści z całej Polski w Rzeszowie. Zostań częścią tej wspólnoty: śpiewaj w chórze, pomagaj jako wolontariusz albo wesprzyj koncert.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<a href="Transmisja.dc.html" style="display: flex; flex-direction: column; background: #FFFFFF; color: #0B1B3F; text-decoration: none; box-shadow: 0 10px 30px rgba(0,60,140,0.10)">
+<img src="img/dron-tlum-czerwony.jpg" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<span style="padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.9; color: #0050C8">Transmisja</span><span style="font-size: 28px; color: #45B8E2">↗</span></span>
+<span style="color: #4A5878; font-size: 16px; line-height: 1.5">Oglądaj koncert na żywo i wracaj do nagrań z poprzednich lat.</span>
+</span>
+</a>
+<a href="Chor.dc.html" style="display: flex; flex-direction: column; background: #FFFFFF; color: #0B1B3F; text-decoration: none; box-shadow: 0 10px 30px rgba(0,60,140,0.10)">
+<img src="img/chor-grupa.jpg" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<span style="padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.9; color: #0050C8">Śpiewaj w chórze</span><span style="font-size: 28px; color: #45B8E2">↗</span></span>
+<span style="color: #4A5878; font-size: 16px; line-height: 1.5">Dołącz do połączonych chórów młodzieżowych i stań na scenie.</span>
+</span>
+</a>
+<a href="Plyty.dc.html" style="display: flex; flex-direction: column; background: #FFFFFF; color: #0B1B3F; text-decoration: none; box-shadow: 0 10px 30px rgba(0,60,140,0.10)">
+<img src="img/solistka.jpg" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<span style="padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.9; color: #0050C8">Płyty i sklep</span><span style="font-size: 28px; color: #45B8E2">↗</span></span>
+<span style="color: #4A5878; font-size: 16px; line-height: 1.5">Nagrania koncertów na CD, DVD i pendrive. Zakup wspiera koncert.</span>
+</span>
+</a>
+<a href="Wesprzyj.dc.html" style="display: flex; flex-direction: column; background: #FFFFFF; color: #0B1B3F; text-decoration: none; box-shadow: 0 10px 30px rgba(0,60,140,0.10)">
+<img src="img/swiece-dziewczyny.jpg" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<span style="padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.9; color: #0050C8">Wesprzyj</span><span style="font-size: 28px; color: #45B8E2">↗</span></span>
+<span style="color: #4A5878; font-size: 16px; line-height: 1.5">Koncert jest bezpłatny dla wszystkich dzięki darczyńcom.</span>
+</span>
+</a>
+</div>
+</div>
+</section>
+
+<section style="background: #0050C8; color: #FFFFFF; padding: 104px 32px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 560px">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #7FD3F2">05 — Wesprzyj i dołącz</p>
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 72px; line-height: 0.9">Koncert 2027 powstaje także dzięki Tobie</h2>
+<p style="margin: 24px 0 32px; font-size: 18px; line-height: 1.7; max-width: 640px">Wstęp na koncert jest bezpłatny. Koncert nie otrzymuje dofinansowania ministerialnego. Powstaje dzięki wsparciu województwa, miasta, firm i ludzi dobrej woli.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="Wesprzyj.dc.html" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; padding: 14px 26px; display: inline-block; background: #45B8E2; color: #0B1B3F">Wesprzyj</a>
+<a href="Chor.dc.html" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; padding: 14px 26px; display: inline-block; background: #FFFFFF; color: #0050C8">Dołącz</a>
+<a href="Wesprzyj.dc.html#podatek" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; padding: 14px 26px; display: inline-block; border: 2px solid #FFFFFF; color: #FFFFFF; padding: 12px 24px">1,5% podatku</a>
+</div>
+</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 190px; line-height: 0.8">{{progress}}<span style="font-size: 96px">%</span></p>
+<p style="margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em">budżetu koncertu zebrane (ok. 500 000 zł)</p>
+<div style="height: 18px; background: rgba(255,255,255,0.25)"><div style="height: 100%; width: {{progressWidth}}; background: #45B8E2"></div></div>
+</div>
+</div>
+</section>
+
+<section style="background: #45B8E2; color: #0B1B3F; padding: 64px 32px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; flex: 1 1 420px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 52px; line-height: 0.9">Nie przegap żadnego koncertu</h2>
+<form style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap">
+<label for="nl-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Adres e-mail</label>
+<input id="nl-email" type="email" placeholder="Twój e-mail" style="flex: 1 1 240px; height: 58px; border: 0; padding: 0 20px; font: inherit; font-size: 18px; background: #FFFFFF">
+<button type="button" style="height: 58px; padding: 0 28px; border: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px">Zapisz się</button>
+</div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px"><input type="checkbox" style="margin-top: 3px">Zgadzam się na informacje o wydarzeniach Fundacji JSJD.</label>
+</form>
+</div>
+</section>
+
+<section style="background: #FFFFFF; padding: 80px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #0050C8">Patroni i sponsorzy</p>
+<div data-picture-slot="contain" style="width: 100%; height: 200px; background: #EEF6FB; display: flex; align-items: center; justify-content: center; color: #4A5878; font-size: 14px">Logotypy patronów, partnerów i sponsorów</div>
+<p style="margin: 20px 0 0"><a href="Wesprzyj.dc.html#darczyncy" style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px">Lista darczyńców ↗</a></p>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,760px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"live":{"editor":"boolean","default":false,"section":"Stan strony"},"progress":{"editor":"range","min":0,"max":100,"step":1,"unit":"%","default":4,"section":"Stan strony"},"$preview":{"width":1440,"height":7600}}'>
+class Component extends DCLogic {
+componentDidMount() {
+const pool = ['img/dron-park.jpg','img/chor-na-scenie.jpg','img/publicznosc-slonce.jpg','img/dron-tlum-czerwony.jpg','img/krag-swiec.jpg','img/zdjecie-grupowe.jpg','img/dron-tlum-zielony.jpg','img/chor-grupa.jpg','img/swiece-dziewczyny.jpg','img/chorzystki.jpg'];
+for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+this.setState({ pool, idx: 0, tick: 0 });
+this.t = setInterval(() => {
+const tick = (this.state.tick || 0) + 1;
+this.setState({ tick, idx: tick % 7 === 0 ? (this.state.idx + 1) % this.state.pool.length : this.state.idx });
+}, 1000);
+}
+componentWillUnmount() { clearInterval(this.t); }
+renderVals() {
+const st = this.state || {};
+const pool = st.pool || ['img/dron-park.jpg','img/chor-na-scenie.jpg','img/publicznosc-slonce.jpg','img/dron-tlum-czerwony.jpg','img/krag-swiec.jpg','img/zdjecie-grupowe.jpg','img/dron-tlum-zielony.jpg','img/chor-grupa.jpg','img/swiece-dziewczyny.jpg','img/chorzystki.jpg'];
+const idx = st.idx || 0;
+const go = (i) => this.setState({ idx: (i + pool.length) % pool.length, tick: 1 });
+const progress = this.props.progress ?? 4;
+const ms = Math.max(0, new Date('2027-05-27T19:00:00') - new Date());
+const d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60;
+const pad = (n) => String(n).padStart(2, '0');
+return {
+live: this.props.live ?? false, progress, progressWidth: progress + '%',
+slides: pool.map((src, i) => ({ src, op: i === idx ? 1 : 0 })),
+dots: pool.map((src, i) => ({ label: 'Zdjęcie ' + (i + 1), w: i === idx ? '32px' : '14px', bg: i === idx ? '#FFFFFF' : 'rgba(255,255,255,0.5)', pick: () => go(i) })),
+prev: () => go(idx - 1), next: () => go(idx + 1),
+count: [{ v: d, l: 'dni' }, { v: pad(h), l: 'godz' }, { v: pad(m), l: 'min' }, { v: pad(s), l: 'sek' }],
+events: [
+{ day: '10', month: 'sty', title: 'Kolędowanie JSJD', place: 'Rzeszów, Hala Podpromie · godz. 18:00', tag: 'Organizujemy', tagBg: '#0050C8', tagFg: '#FFFFFF' },
+{ day: '14', month: 'lut', title: 'Koncert Uwielbienia „Serce dla Serca”', place: 'Kraków, Tauron Arena · muzycy i chór JSJD gościnnie', tag: 'Gościnnie', tagBg: '#EEF6FB', tagFg: '#0050C8' },
+{ day: '18', month: 'kwi', title: 'Otwarta próba chórów JSJD', place: 'Rzeszów, Filharmonia Podkarpacka · godz. 17:00', tag: 'Organizujemy', tagBg: '#0050C8', tagFg: '#FFFFFF' },
+{ day: '27', month: 'maj', title: '25. Koncert JSJD', place: 'Rzeszów, Park Sybiraków · Uroczystość Bożego Ciała', tag: 'Wydarzenie główne', tagBg: '#45B8E2', tagFg: '#0B1B3F' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Transmisja na żywo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Caveat+Brush&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#45B8E2}a:hover{color:#EEF6FB}
+.jsjd-out-w{color:transparent;-webkit-text-stroke:2px #FFFFFF}
+.jsjd-out-y{color:transparent;-webkit-text-stroke:2px #45B8E2}
+</style>
+</helmet>
+<div style="font-family: Manrope, system-ui, sans-serif; color: #FFFFFF; background: #0A3A9E; overflow: hidden">
+<dc-import name="Header" active="transmisja" hint-size="100%,120px"></dc-import>
+<section style="padding: 48px 32px 80px">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 24px">
+<sc-if value="{{live}}" hint-placeholder-val="{{ true }}">
+<span style="display: flex; align-items: center; gap: 8px; background: #E0144C; color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; padding: 6px 12px; border-radius: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF"></span>NA ŻYWO</span>
+</sc-if>
+<sc-if value="{{notLive}}" hint-placeholder-val="{{ false }}">
+<span style="background: #0A1FB8; color: #E3E8FF; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; padding: 6px 12px; border-radius: 6px">START 27 MAJA 2027, [GODZINA]</span>
+</sc-if>
+<h1 style="margin: 16px 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: clamp(48px, 6vw, 88px); line-height: 0.86; text-transform: uppercase">Koncert JSJD <span class="jsjd-out-w">2027</span></h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<img src="img/dron-tlum-czerwony.jpg" alt="Koncert JSJD na żywo" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 2px; background: #0A1FB8; object-fit: cover; display: block">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<p style="margin: 0; color: #E3E8FF">Rzeszów, [MIEJSCE] · Uroczystość Bożego Ciała</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" style="height: 44px; padding: 0 20px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); background: transparent; color: #EEF6FB; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">Udostępnij</button>
+<button type="button" style="height: 44px; padding: 0 20px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); background: transparent; color: #EEF6FB; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">Przypomnij mi</button>
+<a href="Wesprzyj.dc.html" style="height: 44px; display: flex; align-items: center; padding: 0 22px; border-radius: 0; background: #45B8E2; color: #0B1B3F; text-decoration: none; font-weight: 600">Wesprzyj koncert</a>
+</div>
+</div>
+</div>
+<aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #0050C8; border: 1px solid rgba(246,241,231,0.12); border-radius: 2px; padding: 24px">
+<h2 style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Program wieczoru</h2>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 16px"><span style="color: #45B8E2; font-weight: 600; min-width: 56px">[GG:MM]</span><span>Otwarcie i powitanie</span></div>
+<div style="display: flex; gap: 16px"><span style="color: #45B8E2; font-weight: 600; min-width: 56px">[GG:MM]</span><span>Koncert: część pierwsza</span></div>
+<div style="display: flex; gap: 16px"><span style="color: #45B8E2; font-weight: 600; min-width: 56px">[GG:MM]</span><span>Modlitwa i uwielbienie</span></div>
+<div style="display: flex; gap: 16px"><span style="color: #45B8E2; font-weight: 600; min-width: 56px">[GG:MM]</span><span>Koncert: część druga</span></div>
+</div>
+</div>
+<div style="background: #45B8E2; color: #0B1B3F; border-radius: 2px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Oglądasz? Wesprzyj nas</h2>
+<p style="margin: 0; line-height: 1.55">Transmisja jest bezpłatna. Jeśli możesz, dorzuć się do kosztów organizacji koncertu.</p>
+<a href="Wesprzyj.dc.html" style="background: #0050C8; color: #EEF6FB; text-decoration: none; text-align: center; padding: 14px; border-radius: 0; font-weight: 600">Przekaż darowiznę (BLIK)</a>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<section style="background: #0050C8; padding: 80px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 56px; font-weight: 900">Archiwum koncertów</h2>
+<a href="https://youtube.com" style="font-weight: 600">Kanał JSJD na YouTube →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<a href="Transmisja.dc.html" style="color: #EEF6FB; text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<img src="img/dron-tlum-zielony.jpg" alt="Nagranie koncertu" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 2px; background: #0A1FB8; object-fit: cover; display: block">
+<span style="font-weight: 600">Koncert JSJD 2026</span><span style="color: #C9D2FF; font-size: 14px">Pełne nagranie</span>
+</a>
+<a href="Transmisja.dc.html" style="color: #EEF6FB; text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<img src="img/dron-park.jpg" alt="Nagranie koncertu" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 2px; background: #0A1FB8; object-fit: cover; display: block">
+<span style="font-weight: 600">Koncert JSJD 2025</span><span style="color: #C9D2FF; font-size: 14px">Pełne nagranie</span>
+</a>
+<a href="Transmisja.dc.html" style="color: #EEF6FB; text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<img src="img/swiece-dziewczyny.jpg" alt="Nagranie" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 2px; background: #0A1FB8; object-fit: cover; display: block">
+<span style="font-weight: 600">Kolędowanie JSJD</span><span style="color: #C9D2FF; font-size: 14px">[Opis nagrania]</span>
+</a>
+<a href="Transmisja.dc.html" style="color: #EEF6FB; text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<img src="img/chor-na-scenie.jpg" alt="Nagranie" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 2px; background: #0A1FB8; object-fit: cover; display: block">
+<span style="font-weight: 600">[Tytuł nagrania]</span><span style="color: #C9D2FF; font-size: 14px">[Opis nagrania]</span>
+</a>
+</div>
+</div>
+</section>
+<dc-import name="Footer" hint-size="100%,760px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"live":{"editor":"boolean","default":true,"section":"Stan strony"},"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+renderVals() {
+const live = this.props.live ?? true;
+return { live, notLive: !live };
+}
+}
+</script>
+</body>
+</html>

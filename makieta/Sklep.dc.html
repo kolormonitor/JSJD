@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Sklep JSJD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Caveat+Brush&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0050C8}a:hover{color:#0B1B3F}
+.jsjd-out-w{color:transparent;-webkit-text-stroke:2px #FFFFFF}
+.jsjd-out-y{color:transparent;-webkit-text-stroke:2px #45B8E2}
+</style>
+</helmet>
+<div style="font-family: Manrope, system-ui, sans-serif; color: #0B1B3F; background: #FFFFFF; overflow: hidden">
+<dc-import name="Header" active="sklep" hint-size="100%,120px"></dc-import>
+<section style="position: relative; overflow: hidden; background: #07071A; color: #FFFFFF; padding: 96px 32px 72px">
+<img src="img/chor-grupa.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,35,105,0.55)"></div>
+<div style="position: relative; z-index: 1; max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-size: 14px; color: #C9CBDA"><a href="Main.dc.html" style="color: #45B8E2">Start</a> / Sklep</p>
+<h1 style="margin: 16px 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: clamp(56px, 8.5vw, 128px); line-height: 0.86; text-transform: uppercase">Sklep <span class="jsjd-out-w">JSJD</span></h1>
+<p style="margin: 0; font-size: 18px; color: #E3E4EE; max-width: 640px">Płyty CD, DVD i pendrive z nagraniami koncertów. Cały dochód ze sprzedaży przeznaczamy na organizację kolejnych edycji.</p>
+</div>
+</section>
+<section style="padding: 48px 32px 96px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 999 1 640px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; align-items: center">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<button type="button" onClick="{{c.pick}}" style="height: 44px; padding: 0 18px; border-radius: 0; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">{{c.label}}</button>
+</sc-for>
+<label style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 15px; color: #4A5878">Sortuj
+<select style="height: 44px; border-radius: 2px; border: 1px solid #C9CFE6; padding: 0 12px; font: inherit; background: #FFFFFF"><option>Polecane</option><option>Cena rosnąco</option><option>Cena malejąco</option><option>Najnowsze</option></select></label>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<img src="img/okladka-2026.jpg" alt="Okładka płyty JSJD 2026: Jak zdrój czystej wody" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 2px; object-fit: cover; display: block; box-shadow: 0 12px 30px rgba(0,40,110,0.18)">
+<p style="margin: 8px 0 0; font-size: 13px; color: #0050C8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em">Pendrive</p>
+<p style="margin: 0; font-weight: 600; font-size: 17px">JSJD 2026: pendrive MP3 + wideo</p>
+<p style="margin: 0"><strong>79,00 zł</strong> <span style="color: #4A5878; text-decoration: line-through; font-size: 14px">89,00 zł</span></p>
+<button type="button" style="margin-top: 4px; height: 48px; border: 1px solid #0050C8; color: #0050C8; background: #FFFFFF; border-radius: 0; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">Do koszyka</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<img src="img/okladka-2026.jpg" alt="Okładka płyty JSJD 2026: Jak zdrój czystej wody" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 2px; object-fit: cover; display: block; box-shadow: 0 12px 30px rgba(0,40,110,0.18)">
+<p style="margin: 8px 0 0; font-size: 13px; color: #0050C8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em">Film (DVD)</p>
+<p style="margin: 0; font-weight: 600; font-size: 17px">Koncert JSJD 2026: płyta DVD</p>
+<p style="margin: 0"><strong>59,00 zł</strong> <span style="color: #4A5878; text-decoration: line-through; font-size: 14px">69,00 zł</span></p>
+<button type="button" style="margin-top: 4px; height: 48px; border: 1px solid #0050C8; color: #0050C8; background: #FFFFFF; border-radius: 0; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">Do koszyka</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<img src="img/okladka-2026.jpg" alt="Okładka płyty JSJD 2026: Jak zdrój czystej wody" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 2px; object-fit: cover; display: block; box-shadow: 0 12px 30px rgba(0,40,110,0.18)">
+<p style="margin: 8px 0 0; font-size: 13px; color: #0050C8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em">Muzyka (CD)</p>
+<p style="margin: 0; font-weight: 600; font-size: 17px">Koncert JSJD 2026: płyta CD</p>
+<p style="margin: 0"><strong>45,00 zł</strong> <span style="color: #4A5878; text-decoration: line-through; font-size: 14px">55,00 zł</span></p>
+<button type="button" style="margin-top: 4px; height: 48px; border: 1px solid #0050C8; color: #0050C8; background: #FFFFFF; border-radius: 0; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">Do koszyka</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<img src="img/okladka-2025.jpg" alt="Okładka płyty JSJD 2025: Mądrość stół zastawiła obficie" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 2px; object-fit: cover; display: block; box-shadow: 0 12px 30px rgba(0,40,110,0.18)">
+<p style="margin: 8px 0 0; font-size: 13px; color: #0050C8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em">Pendrive</p>
+<p style="margin: 0; font-weight: 600; font-size: 17px">JSJD 2025: pendrive MP3 + wideo</p>
+<p style="margin: 0"><strong>79,00 zł</strong> <span style="color: #4A5878; text-decoration: line-through; font-size: 14px">89,00 zł</span></p>
+<button type="button" style="margin-top: 4px; height: 48px; border: 1px solid #0050C8; color: #0050C8; background: #FFFFFF; border-radius: 0; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">Do koszyka</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<img src="img/okladka-2025.jpg" alt="Okładka płyty JSJD 2025: Mądrość stół zastawiła obficie" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 2px; object-fit: cover; display: block; box-shadow: 0 12px 30px rgba(0,40,110,0.18)">
+<p style="margin: 8px 0 0; font-size: 13px; color: #0050C8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em">Film (DVD)</p>
+<p style="margin: 0; font-weight: 600; font-size: 17px">Koncert JSJD 2025: płyta DVD</p>
+<p style="margin: 0"><strong>59,00 zł</strong> <span style="color: #4A5878; text-decoration: line-through; font-size: 14px">69,00 zł</span></p>
+<button type="button" style="margin-top: 4px; height: 48px; border: 1px solid #0050C8; color: #0050C8; background: #FFFFFF; border-radius: 0; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">Do koszyka</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<img src="img/okladka-2025.jpg" alt="Okładka płyty JSJD 2025: Mądrość stół zastawiła obficie" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 2px; object-fit: cover; display: block; box-shadow: 0 12px 30px rgba(0,40,110,0.18)">
+<p style="margin: 8px 0 0; font-size: 13px; color: #0050C8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em">Muzyka (CD)</p>
+<p style="margin: 0; font-weight: 600; font-size: 17px">Koncert JSJD 2025: płyta CD</p>
+<p style="margin: 0"><strong>45,00 zł</strong> <span style="color: #4A5878; text-decoration: line-through; font-size: 14px">55,00 zł</span></p>
+<button type="button" style="margin-top: 4px; height: 48px; border: 1px solid #0050C8; color: #0050C8; background: #FFFFFF; border-radius: 0; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">Do koszyka</button>
+</div>
+</div>
+</div>
+<aside style="flex: 1 1 300px; background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 2px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Twój koszyk</h2>
+<div style="display: flex; gap: 12px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid #DCE6F2">
+<div style="width: 56px; height: 56px; border-radius: 2px; background: #EEF6FB; flex: none"></div>
+<div style="flex: 1"><p style="margin: 0; font-weight: 600; font-size: 15px">Koncert JSJD 2026: płyta CD</p><p style="margin: 2px 0 0; color: #4A5878; font-size: 14px">1 × 45,00 zł</p></div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span style="color: #4A5878">Dostawa</span><span>[KOSZT] zł</span></div>
+<div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 18px"><span>Razem</span><span>[SUMA] zł</span></div>
+<button type="button" style="height: 52px; border: 0; border-radius: 0; background: #45B8E2; color: #0B1B3F; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">Przejdź do kasy</button>
+<p style="margin: 0; font-size: 13px; color: #4A5878; line-height: 1.5">Płatność: BLIK, karta, szybki przelew. Wysyłka: Paczkomat, kurier lub odbiór osobisty w Fundacji.</p>
+</aside>
+</div>
+</section>
+<dc-import name="Footer" hint-size="100%,760px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+renderVals() {
+const sel = (this.state && this.state.cat) || 'Wszystko';
+const cats = ['Wszystko','Muzyka (CD)','Film (DVD)','Pendrive','Jan Budziaszek'].map((label) => ({
+label,
+bg: label === sel ? '#0050C8' : '#FFFFFF',
+fg: label === sel ? '#EEF6FB' : '#07071A',
+border: label === sel ? '#0050C8' : '#C9CFE6',
+pick: () => this.setState({ cat: label })
+}));
+return { cats };
+}
+}
+</script>
+</body>
+</html>
