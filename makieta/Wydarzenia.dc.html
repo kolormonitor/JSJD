@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Wydarzenia JSJD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Caveat+Brush&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0050C8}a:hover{color:#0B1B3F}
+.jsjd-out-w{color:transparent;-webkit-text-stroke:2px #FFFFFF}
+.jsjd-out-y{color:transparent;-webkit-text-stroke:2px #45B8E2}
+</style>
+</helmet>
+<div style="font-family: Manrope, system-ui, sans-serif; color: #0B1B3F; background: #FFFFFF; overflow: hidden">
+<dc-import name="Header" active="wydarzenia" hint-size="100%,120px"></dc-import>
+<section style="position: relative; overflow: hidden; background: #07071A; color: #FFFFFF; padding: 72px 32px 64px">
+<img src="img/dron-tlum-czerwony.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,35,105,0.55)"></div>
+<div style="position: relative; z-index: 1; max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #45B8E2; font-weight: 600">Wydarzenia</p>
+<h1 style="margin: 16px 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: clamp(56px, 8.5vw, 128px); line-height: 0.86; text-transform: uppercase">Śpiewamy<br><span class="jsjd-out-w">przez cały rok</span></h1>
+<p style="margin: 0 0 40px; font-size: 18px; line-height: 1.6; color: #E3E8FF; max-width: 680px">Najważniejszy jest koncert w Boże Ciało, ale spotykamy się też na kolędowaniu, próbach i wydarzeniach Fundacji. Gramy również gościnnie na koncertach w całej Polsce.</p>
+<a href="Main.dc.html" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; background: #45B8E2; color: #0B1B3F; text-decoration: none; border-radius: 2px; padding: 28px 32px">
+<span style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 104px; height: 104px; border-radius: 2px; background: #0050C8; color: #EEF6FB"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 51px; line-height: 1; font-weight: 900">27</span><span style="font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em">maja 2027</span></span>
+<span style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Wydarzenie główne · Uroczystość Bożego Ciała</span>
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 37px; font-weight: 900; line-height: 1.15">Koncert Jednego Serca Jednego Ducha 2027</span>
+<span style="font-size: 16px">Rzeszów, [MIEJSCE] · godz. [GODZINA] · transmisja na żywo</span>
+</span>
+<span style="font-weight: 700; font-size: 16px">Szczegóły →</span>
+</a>
+</div>
+</section>
+
+<section style="padding: 64px 32px 96px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 999 1 640px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{t.pick}}" style="height: 44px; padding: 0 18px; border-radius: 0; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="5">
+<article style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid #DCE6F2">
+<div style="width: 80px; height: 80px; border-radius: 2px; background: {{e.dateBg}}; color: {{e.dateFg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none">
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 32px; line-height: 1; font-weight: 900">{{e.day}}</span>
+<span style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em">{{e.month}}</span>
+</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; background: {{e.tagBg}}; color: {{e.tagFg}}">{{e.tag}}</span>
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 28px; font-weight: 900">{{e.title}}</h2>
+<p style="margin: 0; color: #4A5878">{{e.place}}</p>
+</div>
+<a href="Wydarzenia.dc.html" style="font-weight: 600">{{e.cta}} →</a>
+</article>
+</sc-for>
+</div>
+</div>
+<aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #EEF6FB; border-radius: 2px; padding: 24px">
+<h2 style="margin: 0 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Zaproś nas na koncert</h2>
+<p style="margin: 0 0 16px; color: #4A5878; line-height: 1.6">Organizujesz koncert, festiwal lub wydarzenie w parafii? Muzycy i chór JSJD chętnie wystąpią gościnnie.</p>
+<a href="Kontakt.dc.html" style="display: block; text-align: center; background: #0050C8; color: #EEF6FB; text-decoration: none; font-weight: 600; padding: 14px; border-radius: 0">Napisz do nas</a>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 2px; padding: 24px">
+<h2 style="margin: 0 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Nie przegap</h2>
+<p style="margin: 0 0 16px; color: #4A5878; line-height: 1.6">Dodaj kalendarz JSJD do telefonu albo zapisz się do newslettera.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="Wydarzenia.dc.html" style="display: block; text-align: center; border: 1px solid #0050C8; color: #0050C8; text-decoration: none; font-weight: 600; padding: 12px; border-radius: 0">Subskrybuj kalendarz</a>
+<a href="Main.dc.html" style="display: block; text-align: center; border: 1px solid #0050C8; color: #0050C8; text-decoration: none; font-weight: 600; padding: 12px; border-radius: 0">Newsletter</a>
+</div>
+</div>
+</aside>
+</div>
+</section>
+<dc-import name="Footer" hint-size="100%,760px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2100}}'>
+class Component extends DCLogic {
+renderVals() {
+const tab = (this.state && this.state.tab) || 'all';
+const kinds = {
+own: { tag: 'Organizujemy', tagBg: '#0050C8', tagFg: '#FFFFFF' },
+guest: { tag: 'Występ gościnny', tagBg: '#D6F0FA', tagFg: '#0B1B3F' },
+past: { tag: 'Minione', tagBg: '#EEEEF2', tagFg: '#4A5878' }
+};
+const all = [
+{ k: 'own', day: '10', month: 'STY', title: 'Kolędowanie JSJD', place: 'Rzeszów, Hala Podpromie · godz. 18:00', cta: 'Szczegóły' },
+{ k: 'guest', day: '14', month: 'LUT', title: 'Koncert Uwielbienia „Serce dla Serca”', place: 'Kraków, Tauron Arena · muzycy i chór JSJD gościnnie', cta: 'Szczegóły' },
+{ k: 'own', day: '18', month: 'KWI', title: 'Otwarta próba chórów JSJD', place: 'Rzeszów, Filharmonia Podkarpacka · godz. 17:00', cta: 'Zapisy' },
+{ k: 'guest', day: '20', month: 'CZE', title: 'Festiwal „Jesteś Królem”', place: 'Lublin, Plac Zamkowy · występ JSJD', cta: 'Szczegóły' },
+{ k: 'past', day: '11', month: 'lis 2026', title: 'Patriotyczna Schadzka', place: 'Rzeszów', cta: 'Relacja' },
+{ k: 'past', day: '25', month: 'paź 2026', title: 'Promocja płyt JSJD 2026', place: 'Rzeszów', cta: 'Relacja' }
+];
+const events = all.filter((e) => tab === 'all' ? e.k !== 'past' : e.k === tab).map((e) => Object.assign({}, e, kinds[e.k], {
+dateBg: e.k === 'past' ? '#EEEEF2' : '#0050C8', dateFg: e.k === 'past' ? '#4A5878' : '#EEF6FB'
+}));
+const tabs = [['all','Nadchodzące'],['own','Organizujemy'],['guest','Występy gościnne'],['past','Minione']].map(([k,label]) => ({
+label, bg: k === tab ? '#0050C8' : '#FFFFFF', fg: k === tab ? '#EEF6FB' : '#07071A', border: k === tab ? '#0050C8' : '#C9CFE6',
+pick: () => this.setState({ tab: k })
+}));
+return { tabs, events };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Zgłoszenie do chóru</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Caveat+Brush&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0050C8}a:hover{color:#0B1B3F}
+.jsjd-out-w{color:transparent;-webkit-text-stroke:2px #FFFFFF}
+.jsjd-out-y{color:transparent;-webkit-text-stroke:2px #45B8E2}
+</style>
+</helmet>
+<div style="font-family: Manrope, system-ui, sans-serif; color: #0B1B3F; background: #FFFFFF; overflow: hidden">
+<dc-import name="Header" active="chor" hint-size="100%,120px"></dc-import>
+<section style="background: #0050C8; color: #FFFFFF; padding: 72px 32px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 520px">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #45B8E2; font-weight: 600">Chór JSJD 2027</p>
+<h1 style="margin: 16px 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: clamp(56px, 8.5vw, 128px); line-height: 0.86; text-transform: uppercase">Zaśpiewaj z nami<br><span class="jsjd-out-w">na scenie</span></h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E3E8FF; max-width: 560px">Połączone chóry młodzieżowe to serce koncertu. Zgłoś się sam lub z całym chórem parafialnym czy szkolnym.</p>
+</div>
+<img src="img/chor-na-scenie.jpg" alt="Chór JSJD śpiewa na scenie" style="flex: 1 1 380px; min-width: 0; aspect-ratio: 16 / 10; border-radius: 2px; background: #0A1FB8; object-fit: cover; display: block">
+</div>
+</section>
+<section style="padding: 64px 32px 96px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<form style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="background: #E6F4EA; border: 1px solid #9BC9A8; border-radius: 2px; padding: 16px 20px; color: #1D5A2E; font-weight: 600">Dziękujemy! Zgłoszenie zostało wysłane. Potwierdzenie i plan prób wyślemy e-mailem.</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<button type="button" onClick="{{m.pick}}" style="height: 44px; padding: 0 20px; border-radius: 0; border: 1px solid {{m.border}}; background: {{m.bg}}; color: {{m.fg}}; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">{{m.label}}</button>
+</sc-for>
+</div>
+<fieldset style="border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<legend style="font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 28px; font-weight: 900; margin-bottom: 16px">Dane uczestnika</legend>
+<label for="imie" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Imię<input id="imie" type="text" placeholder="" style="height: 48px; border-radius: 2px; border: 1px solid #C9CFE6; padding: 0 14px; font: inherit; background: #FFFFFF; box-sizing: border-box; width: 100%; font-weight: 400"></label>
+<label for="nazwisko" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Nazwisko<input id="nazwisko" type="text" placeholder="" style="height: 48px; border-radius: 2px; border: 1px solid #C9CFE6; padding: 0 14px; font: inherit; background: #FFFFFF; box-sizing: border-box; width: 100%; font-weight: 400"></label>
+<label for="email" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">E-mail<input id="email" type="email" placeholder="np. anna@przyklad.pl" style="height: 48px; border-radius: 2px; border: 1px solid #C9CFE6; padding: 0 14px; font: inherit; background: #FFFFFF; box-sizing: border-box; width: 100%; font-weight: 400"></label>
+<label for="tel" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Telefon<input id="tel" type="tel" placeholder="" style="height: 48px; border-radius: 2px; border: 1px solid #C9CFE6; padding: 0 14px; font: inherit; background: #FFFFFF; box-sizing: border-box; width: 100%; font-weight: 400"></label>
+<label for="ur" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Data urodzenia<input id="ur" type="date" placeholder="" style="height: 48px; border-radius: 2px; border: 1px solid #C9CFE6; padding: 0 14px; font: inherit; background: #FFFFFF; box-sizing: border-box; width: 100%; font-weight: 400"></label>
+<label for="miasto" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Miejscowość<input id="miasto" type="text" placeholder="" style="height: 48px; border-radius: 2px; border: 1px solid #C9CFE6; padding: 0 14px; font: inherit; background: #FFFFFF; box-sizing: border-box; width: 100%; font-weight: 400"></label>
+</fieldset>
+<sc-if value="{{group}}" hint-placeholder-val="{{ false }}">
+<fieldset style="border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<legend style="font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 28px; font-weight: 900; margin-bottom: 16px">Dane chóru</legend>
+<label for="chor" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Nazwa chóru / parafii / szkoły<input id="chor" type="text" placeholder="" style="height: 48px; border-radius: 2px; border: 1px solid #C9CFE6; padding: 0 14px; font: inherit; background: #FFFFFF; box-sizing: border-box; width: 100%; font-weight: 400"></label>
+<label for="dyrygent" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Dyrygent lub opiekun<input id="dyrygent" type="text" placeholder="" style="height: 48px; border-radius: 2px; border: 1px solid #C9CFE6; padding: 0 14px; font: inherit; background: #FFFFFF; box-sizing: border-box; width: 100%; font-weight: 400"></label>
+<label for="liczba" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Liczba osób<input id="liczba" type="number" placeholder="" style="height: 48px; border-radius: 2px; border: 1px solid #C9CFE6; padding: 0 14px; font: inherit; background: #FFFFFF; box-sizing: border-box; width: 100%; font-weight: 400"></label>
+</fieldset>
+</sc-if>
+<fieldset style="border: 0; padding: 0; margin: 0">
+<legend style="font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 28px; font-weight: 900; margin-bottom: 16px">Głos</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><label style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; border: 1px solid #C9CFE6; border-radius: 2px; font-weight: 500"><input type="radio" name="glos">Sopran</label><label style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; border: 1px solid #C9CFE6; border-radius: 2px; font-weight: 500"><input type="radio" name="glos">Alt</label><label style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; border: 1px solid #C9CFE6; border-radius: 2px; font-weight: 500"><input type="radio" name="glos">Tenor</label><label style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; border: 1px solid #C9CFE6; border-radius: 2px; font-weight: 500"><input type="radio" name="glos">Bas</label><label style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; border: 1px solid #C9CFE6; border-radius: 2px; font-weight: 500"><input type="radio" name="glos">Nie wiem</label></div>
+</fieldset>
+<label for="dosw" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Doświadczenie chóralne (opcjonalnie)<textarea id="dosw" rows="4" style="border-radius: 2px; border: 1px solid #C9CFE6; padding: 12px 14px; font: inherit; font-weight: 400; resize: vertical"></textarea></label>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: #4A5878; line-height: 1.5">
+<label style="display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" style="margin-top: 3px">Akceptuję regulamin chóru i zgadzam się na przetwarzanie danych w celu organizacji koncertu.</label>
+<label style="display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" style="margin-top: 3px">Zgadzam się na publikację wizerunku w materiałach z koncertu.</label>
+<label style="display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" style="margin-top: 3px">Osoba niepełnoletnia: dołączę zgodę rodzica lub opiekuna (formularz do pobrania).</label>
+</div>
+<button type="button" onClick="{{send}}" style="align-self: flex-start; height: 56px; padding: 0 36px; border: 0; border-radius: 0; background: #45B8E2; color: #0B1B3F; font: inherit; font-size: 17px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">Wyślij zgłoszenie</button>
+</form>
+<aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #EEF6FB; border-radius: 2px; padding: 24px">
+<h2 style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Harmonogram</h2>
+<div style="display: flex; flex-direction: column; gap: 12px; line-height: 1.4">
+<div><p style="margin: 0; font-weight: 600">Zapisy</p><p style="margin: 2px 0 0; color: #4A5878">do [DATA]</p></div>
+<div><p style="margin: 0; font-weight: 600">Próby w chórach</p><p style="margin: 2px 0 0; color: #4A5878">[MIESIĄCE], nuty i nagrania online</p></div>
+<div><p style="margin: 0; font-weight: 600">Próba generalna</p><p style="margin: 2px 0 0; color: #4A5878">[DATA], Rzeszów</p></div>
+<div><p style="margin: 0; font-weight: 600">Koncert</p><p style="margin: 2px 0 0; color: #4A5878">27 maja 2027</p></div>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 2px; padding: 24px">
+<h2 style="margin: 0 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Częste pytania</h2>
+<details style="padding: 10px 0; border-bottom: 1px solid #DCE6F2"><summary style="font-weight: 600; cursor: pointer">Kto może się zgłosić?</summary><p style="margin: 8px 0 0; color: #4A5878">[Odpowiedź: wiek, wymagania]</p></details>
+<details style="padding: 10px 0; border-bottom: 1px solid #DCE6F2"><summary style="font-weight: 600; cursor: pointer">Czy udział jest płatny?</summary><p style="margin: 8px 0 0; color: #4A5878">[Odpowiedź]</p></details>
+<details style="padding: 10px 0"><summary style="font-weight: 600; cursor: pointer">Skąd wezmę nuty?</summary><p style="margin: 8px 0 0; color: #4A5878">[Odpowiedź]</p></details>
+</div>
+</aside>
+</div>
+</section>
+<dc-import name="Footer" hint-size="100%,760px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const mode = s.mode || 'solo';
+const modes = [['solo','Zgłaszam siebie'],['group','Zgłaszam cały chór']].map(([k,label]) => ({
+label,
+bg: k === mode ? '#0050C8' : '#FFFFFF',
+fg: k === mode ? '#EEF6FB' : '#07071A',
+border: k === mode ? '#0050C8' : '#C9CFE6',
+pick: () => this.setState({ mode: k })
+}));
+return { modes, group: mode === 'group', sent: !!s.sent, send: () => this.setState({ sent: true }) };
+}
+}
+</script>
+</body>
+</html>

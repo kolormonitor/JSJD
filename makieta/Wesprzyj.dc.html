@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Wesprzyj koncert</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0050C8}a:hover{color:#0B1B3F}
+</style>
+</helmet>
+<div style="font-family: Manrope, system-ui, sans-serif; color: #0B1B3F; background: #FFFFFF; overflow: hidden">
+<dc-import name="Header" active="" hint-size="100%,120px"></dc-import>
+<section style="position: relative; min-height: 520px; display: flex; align-items: flex-end; color: #FFFFFF">
+<img src="img/swiece-dziewczyny.jpg" alt="Uczestniczki koncertu ze świecami" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="position: relative; width: 100%; background: rgba(0,35,105,0.62)">
+<div style="max-width: 1360px; margin: 0 auto; padding: 36px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 640px">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #7FD3F2">Zostań darczyńcą</p>
+<h1 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(56px, 8vw, 120px); line-height: 0.86">Koncert 2027<br><span style="color: #7FD3F2">dzięki Tobie</span></h1>
+<p style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; max-width: 640px">Wstęp na koncert jest bezpłatny. Koszt organizacji to około 500 000 zł: muzyka, próby, pozwolenia, scena, nagłośnienie, światło, telebimy i honoraria artystów.</p>
+</div>
+<div style="flex: 0 1 340px">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 120px; line-height: 0.8">{{progress}}<span style="font-size: 60px">%</span></p>
+<p style="margin: 8px 0 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em">budżetu zebrane</p>
+<div style="height: 14px; background: rgba(255,255,255,0.3)"><div style="height: 100%; width: {{progressWidth}}; background: #45B8E2"></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #EEF6FB; padding: 88px 32px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; padding: 36px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 10px 30px rgba(0,60,140,0.1)">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; margin: 0; color: #45B8E2">Szybka darowizna online</p>
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 56px; line-height: 0.9">Wybierz kwotę</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px">
+<sc-for list="{{amounts}}" as="a" hint-placeholder-count="9">
+<button type="button" onClick="{{a.pick}}" style="height: 60px; border: 2px solid {{a.border}}; background: {{a.bg}}; color: {{a.fg}}; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 24px">{{a.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{custom}}" hint-placeholder-val="{{ false }}">
+<label for="kwota" style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Twoja kwota (zł)<input id="kwota" type="number" min="5" style="height: 52px; border: 1px solid #C5D5EA; padding: 0 14px; font: inherit; font-size: 18px"></label>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label for="d-imie" style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Imię i nazwisko<input id="d-imie" type="text" style="height: 50px; border: 1px solid #C5D5EA; padding: 0 14px; font: inherit"></label>
+<label for="d-email" style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">E-mail (potwierdzenie)<input id="d-email" type="email" style="height: 50px; border: 1px solid #C5D5EA; padding: 0 14px; font: inherit"></label>
+</div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #4A5878"><input type="checkbox" style="margin-top: 3px">Chcę znaleźć się na liście darczyńców na stronie.</label>
+<button type="button" style="height: 62px; border: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 26px">{{cta}}</button>
+<p style="margin: 0; font-size: 14px; color: #4A5878; text-align: center">Płatność przez Tpay: BLIK, karta, szybki przelew. Tytuł: „Darowizna na cele statutowe”.</p>
+</div>
+<aside style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #0050C8; color: #FFFFFF; padding: 28px">
+<p style="margin: 0 0 10px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px">Przelew tradycyjny</p>
+<p style="margin: 0; line-height: 1.7">Fundacja Jednego Serca Jednego Ducha<br>ul. Witolda 11A, 35-302 Rzeszów<br><strong style="font-size: 18px">21 1240 1792 1111 0010 7686 8350</strong><br>PEKAO S.A. · SWIFT: PKOPPLPW<br>Tytuł: Darowizna na cele statutowe</p>
+<button type="button" style="margin-top: 16px; height: 44px; padding: 0 18px; border: 2px solid #FFFFFF; background: transparent; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">Kopiuj numer konta</button>
+</div>
+<div id="podatek" style="background: #45B8E2; color: #0B1B3F; padding: 28px">
+<p style="margin: 0 0 10px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px">Przekaż 1,5% podatku</p>
+<p style="margin: 0; line-height: 1.6">W PIT-37 w polach 147–148 wpisz <strong>KRS 0000701950</strong>. To nic nie kosztuje.</p>
+</div>
+</aside>
+</div>
+</section>
+
+<section style="background: #FFFFFF; padding: 96px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #45B8E2">Wszystkie sposoby</p>
+<h2 style="margin: 0 0 40px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 72px; line-height: 0.9">Jak możesz pomóc</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,60,140,0.08)"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: 0.9; color: #45B8E2">01</span><p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; color: #0050C8">BLIK</p><p style="margin: 0; line-height: 1.6; color: #4A5878">Przelew na telefon fundacji z tytułem „Darowizna na cele statutowe”.</p></div>
+<div style="background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,60,140,0.08)"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: 0.9; color: #45B8E2">02</span><p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; color: #0050C8">Darowizna online</p><p style="margin: 0; line-height: 1.6; color: #4A5878">Szybka płatność Tpay: 10, 30, 50, 100, 300, 500, 1000, 3000 zł lub dowolna kwota.</p></div>
+<div style="background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,60,140,0.08)"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: 0.9; color: #45B8E2">03</span><p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; color: #0050C8">Zrzutka</p><p style="margin: 0; line-height: 1.6; color: #4A5878">Zbiórka na koncert w serwisie zrzutka.pl.</p><a href="Wesprzyj.dc.html" style="font-weight: 800">Przejdź do zrzutki ↗</a></div>
+<div style="background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,60,140,0.08)"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: 0.9; color: #45B8E2">04</span><p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; color: #0050C8">Przelew</p><p style="margin: 0; line-height: 1.6; color: #4A5878">Na konto fundacji w PEKAO S.A.: 21 1240 1792 1111 0010 7686 8350.</p></div>
+<div style="background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,60,140,0.08)"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: 0.9; color: #45B8E2">05</span><p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; color: #0050C8">1,5% podatku</p><p style="margin: 0; line-height: 1.6; color: #4A5878">KRS 0000701950, PIT-37 pola 147–148.</p></div>
+<div style="background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,60,140,0.08)"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: 0.9; color: #45B8E2">06</span><p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; color: #0050C8">Modlitwa</p><p style="margin: 0; line-height: 1.6; color: #4A5878">Módl się za koncert i wszystkich, którzy go tworzą.</p></div>
+</div>
+</div>
+</section>
+
+<section style="position: relative; color: #FFFFFF; padding: 96px 32px; overflow: hidden">
+<img src="img/dron-tlum-czerwony.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,40,120,0.72)"></div>
+<div style="position: relative; max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 520px">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #7FD3F2">Dla firm</p>
+<h2 style="margin: 0 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 72px; line-height: 0.9">Zostań sponsorem koncertu</h2>
+<p style="margin: 0 0 24px; font-size: 18px; line-height: 1.7">Umowa sponsorska w zamian za usługi reklamowe. Faktury wystawia <strong>PRO JSJD Sp. z o.o.</strong> (KRS 0000713664), a darowizny przyjmuje Fundacja (KRS 0000701950).</p>
+<a href="Kontakt.dc.html" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; padding: 14px 26px; display: inline-block; background: #45B8E2; color: #0B1B3F">Zapytaj o współpracę</a>
+</div>
+<ul style="flex: 1 1 420px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<li style="background: rgba(255,255,255,0.14); padding: 16px 20px">Logo na 1000 zaproszeń i 1000 plakatów A3/A2</li>
+<li style="background: rgba(255,255,255,0.14); padding: 16px 20px">Banery przy scenie głównej i na terenie koncertu</li>
+<li style="background: rgba(255,255,255,0.14); padding: 16px 20px">Reklama na telebimie podczas koncertu</li>
+<li style="background: rgba(255,255,255,0.14); padding: 16px 20px">Logo na stronie internetowej</li>
+<li style="background: rgba(255,255,255,0.14); padding: 16px 20px">Możliwość rozdawania materiałów firmy na koncercie</li>
+</ul>
+</div>
+</section>
+
+<section id="darczyncy" style="background: #EEF6FB; padding: 88px 32px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #0050C8">Darczyńcy</p>
+<h2 style="margin: 0 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 56px; line-height: 0.9">Dziękujemy wszystkim darczyńcom</h2>
+<p style="margin: 0; font-size: 17px; color: #4A5878; line-height: 1.6">Lista darczyńców indywidualnych, którzy zgodzili się na publikację. Kontakt w sprawie sponsoringu: <a href="mailto:fundacja@jednegoserca.pl">fundacja@jednegoserca.pl</a>, ks. Andrzej Cypryś, ks. Mariusz Mik, Stanisław Futyma.</p>
+</div>
+<a href="Wesprzyj.dc.html" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; padding: 14px 26px; display: inline-block; background: #0050C8; color: #FFFFFF">Zobacz listę darczyńców</a>
+</div>
+</section>
+<dc-import name="Footer" hint-size="100%,760px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"progress":{"editor":"range","min":0,"max":100,"step":1,"unit":"%","default":4,"section":"Stan strony"},"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const amt = s.amt || '100';
+const progress = this.props.progress ?? 4;
+const amounts = ['10','30','50','100','300','500','1000','3000','inna'].map((k) => ({
+label: k === 'inna' ? 'Inna' : k + ' zł', bg: k === amt ? '#0050C8' : '#FFFFFF', fg: k === amt ? '#FFFFFF' : '#0B1B3F', border: k === amt ? '#0050C8' : '#C5D5EA',
+pick: () => this.setState({ amt: k })
+}));
+return { amounts, custom: amt === 'inna', cta: amt === 'inna' ? 'Wpłać darowiznę' : 'Wpłać ' + amt + ' zł', progress, progressWidth: progress + '%' };
+}
+}
+</script>
+</body>
+</html>
