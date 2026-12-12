@@ -58,11 +58,22 @@
 <span style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="Kontakt.dc.html" style="color: #D6E4FF; text-decoration: none">Polityka prywatności</a><a href="Sklep.dc.html" style="color: #D6E4FF; text-decoration: none">Regulamin sklepu</a><a href="Kontakt.dc.html" style="color: #D6E4FF; text-decoration: none">Ustawienia cookies</a></span>
 </div>
 </div>
+<button type="button" onClick="{{toTop}}" aria-label="Wróć na górę strony" tabindex="{{topTab}}" style="position: fixed; right: 24px; bottom: 24px; z-index: 50; width: 56px; height: 56px; border: 1px solid rgba(255,255,255,0.35); border-radius: 50%; background: linear-gradient(180deg, rgba(0,80,200,0.92) 0%, rgba(0,80,200,0.75) 100%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 26px rgba(0,30,90,0.30); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: opacity .3s ease, transform .3s ease; opacity: {{topOp}}; transform: translateY({{topY}}); pointer-events: {{topPe}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button>
 </footer>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
 class Component extends DCLogic {
-renderVals() { return {}; }
+componentDidMount() {
+this._onScroll = () => { const show = (window.scrollY || document.documentElement.scrollTop || 0) > 400; if (show !== !!(this.state && this.state.show)) this.setState({ show }); };
+window.addEventListener('scroll', this._onScroll, { passive: true });
+this._onScroll();
+}
+componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); }
+renderVals() {
+const show = !!(this.state && this.state.show);
+return { topOp: show ? 1 : 0, topY: show ? '0' : '12px', topPe: show ? 'auto' : 'none', topTab: show ? '0' : '-1',
+toTop: () => window.scrollTo({ top: 0, behavior: 'smooth' }) };
+}
 }
 </script>
 </body>
