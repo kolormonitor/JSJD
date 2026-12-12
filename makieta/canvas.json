@@ -1,170 +1,177 @@
 {
-"v": 3,
-"createdOnFiles": {
-"v": 1,
-"at": "2026-12-11T20:50:00Z"
-},
-"title": "JSJD – układ graficzny strony",
-"launch": {
-"view": "canvas"
-},
-"pages": [],
-"boards": {
-"Main.dc.html": {
-"x": 0,
-"y": 0,
-"w": 1440,
-"h": 7600,
-"title": "Strona główna",
-"expand": "fill",
-"is_interactive": true
-},
-"Transmisja.dc.html": {
-"x": 1520,
-"y": 0,
-"w": 1440,
-"h": 2000,
-"title": "Transmisja na żywo",
-"expand": "fill",
-"is_interactive": true
-},
-"Sklep.dc.html": {
-"x": 3040,
-"y": 0,
-"w": 1440,
-"h": 2200,
-"title": "Sklep",
-"expand": "fill",
-"is_interactive": true
-},
-"Chor.dc.html": {
-"x": 4560,
-"y": 0,
-"w": 1440,
-"h": 2300,
-"title": "Zgłoszenie do chóru",
-"expand": "fill",
-"is_interactive": true
-},
-"Wesprzyj.dc.html": {
-"x": 6080,
-"y": 0,
-"w": 1440,
-"h": 3800,
-"title": "Wesprzyj",
-"expand": "fill",
-"is_interactive": true
-},
-"Header.dc.html": {
-"x": 1520,
-"y": 2240,
-"w": 1440,
-"h": 120,
-"title": "Komponent: nagłówek",
-"expand": "fill"
-},
-"Footer.dc.html": {
-"x": 1520,
-"y": 2440,
-"w": 1440,
-"h": 760,
-"title": "Komponent: stopka",
-"expand": "fill"
-},
-"Ludzie.dc.html": {
-"x": 7600,
-"y": 0,
-"w": 1440,
-"h": 7200,
-"title": "Ludzie koncertu",
-"expand": "fill",
-"is_interactive": true
-},
-"Plyty.dc.html": {
-"x": 9120,
-"y": 0,
-"w": 1440,
-"h": 3100,
-"title": "Płyty muzyczne",
-"expand": "fill",
-"is_interactive": true
-},
-"Wydarzenia.dc.html": {
-"x": 10640,
-"y": 0,
-"w": 1440,
-"h": 2100,
-"title": "Wydarzenia",
-"expand": "fill",
-"is_interactive": true
-},
-"Koncert.dc.html": {
-"x": 12160,
-"y": 0,
-"w": 1440,
-"h": 6600,
-"title": "O koncercie",
-"expand": "fill",
-"is_interactive": true
-},
-"Kontakt.dc.html": {
-"x": 13680,
-"y": 0,
-"w": 1440,
-"h": 2800,
-"title": "Kontakt",
-"expand": "fill",
-"is_interactive": true
-},
-"Aktualnosci.dc.html": {
-"x": 15200,
-"y": 0,
-"w": 1440,
-"h": 3300,
-"title": "Aktualności",
-"expand": "fill",
-"is_interactive": true
-}
-},
-"order": [
-"Main.dc.html",
-"Transmisja.dc.html",
-"Sklep.dc.html",
-"Chor.dc.html",
-"Wesprzyj.dc.html",
-"Ludzie.dc.html",
-"Plyty.dc.html",
-"Wydarzenia.dc.html",
-"Koncert.dc.html",
-"Kontakt.dc.html",
-"Aktualnosci.dc.html",
-"Header.dc.html",
-"Footer.dc.html"
-],
-"notes": {
-"title": {
-"x": 0,
-"y": -320,
-"text": "Jednego Serca Jednego Ducha — układ strony",
-"kind": "title1",
-"maxW": 16640
-},
-"mapa": {
-"x": 3040,
-"y": 2240,
-"w": 520,
-"size": "m",
-"fill": "teal",
-"text": "Mapa strony\n\n• Start: slider (10 losowych zdjęć), Aktualności, Wydarzenia, Na żywo, Płyty, Bądź częścią, Wesprzyj i dołącz, Newsletter, Patroni\n• Aktualności: wyróżniony wpis, kategorie, lista wpisów, strony\n• O koncercie: Idea, Pomysłodawcy, Historia, Fundacja, Galeria\n• Ludzie koncertu: line-up, pomysłodawcy, muzycy, orkiestra, kompozytorzy, chór, duszpasterze, organizatorzy, wolontariusze\n• Wydarzenia\n• Transmisja na żywo + archiwum\n• Chór (Dołącz): zgłoszenie, próby, FAQ\n• Płyty i Sklep\n• Wesprzyj: darowizna online, przelew, 1,5% podatku, sponsoring, darczyńcy\n• Kontakt\n\nWartości w [NAWIASACH] to miejsca na dane do uzupełnienia."
-},
-"design": {
-"x": 3640,
-"y": 2240,
-"w": 520,
-"size": "m",
-"fill": "orange",
-"text": "Kierunek wizualny: jasny i pełen zdjęć\n\nBiel i jasny błękit (#EEF6FB), błękit z logo (#0050C8), jasny błękit akcentów (#45B8E2), granat tekstu (#0B1B3F), stopka #0A2A7A.\nNagłówki: Big Shoulders Display (wersaliki), tekst: Manrope.\nLogo, zdjęcia i okładki: repozytorium kolormonitor/JSJD."
-}
-},
-"designSystems": []
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Aktualnosci.dc.html": {
+      "expand": "fill",
+      "h": 3300,
+      "is_interactive": true,
+      "title": "Aktualności",
+      "w": 1440,
+      "x": 15200,
+      "y": 0
+    },
+    "Chor.dc.html": {
+      "expand": "fill",
+      "h": 2300,
+      "is_interactive": true,
+      "title": "Zgłoszenie do chóru",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Footer.dc.html": {
+      "expand": "fill",
+      "h": 760,
+      "title": "Komponent: stopka",
+      "w": 1440,
+      "x": 1520,
+      "y": 2440
+    },
+    "Header.dc.html": {
+      "expand": "fill",
+      "h": 120,
+      "title": "Komponent: nagłówek",
+      "w": 1440,
+      "x": 1520,
+      "y": 2240
+    },
+    "Koncert.dc.html": {
+      "expand": "fill",
+      "h": 6600,
+      "is_interactive": true,
+      "title": "O koncercie",
+      "w": 1440,
+      "x": 12160,
+      "y": 0
+    },
+    "Kontakt.dc.html": {
+      "expand": "fill",
+      "h": 2800,
+      "is_interactive": true,
+      "title": "Kontakt",
+      "w": 1440,
+      "x": 13680,
+      "y": 0
+    },
+    "Ludzie.dc.html": {
+      "expand": "fill",
+      "h": 7200,
+      "is_interactive": true,
+      "title": "Ludzie koncertu",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 7600,
+      "is_interactive": true,
+      "title": "Strona główna",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Plyty.dc.html": {
+      "expand": "fill",
+      "h": 3100,
+      "is_interactive": true,
+      "title": "Płyty muzyczne",
+      "w": 1440,
+      "x": 9120,
+      "y": 0
+    },
+    "Sklep.dc.html": {
+      "expand": "fill",
+      "h": 2200,
+      "is_interactive": true,
+      "title": "Sklep",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Transmisja.dc.html": {
+      "expand": "fill",
+      "h": 2000,
+      "is_interactive": true,
+      "title": "Transmisja na żywo",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Wesprzyj.dc.html": {
+      "expand": "fill",
+      "h": 3800,
+      "is_interactive": true,
+      "title": "Wesprzyj",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Wydarzenia.dc.html": {
+      "expand": "fill",
+      "h": 2100,
+      "is_interactive": true,
+      "title": "Wydarzenia",
+      "w": 1440,
+      "x": 10640,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-11T20:50:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "title",
+    "mapa",
+    "design"
+  ],
+  "notes": {
+    "design": {
+      "fill": "orange",
+      "size": 24,
+      "text": "Kierunek wizualny: jasny i pełen zdjęć\n\nBiel i jasny błękit (#EEF6FB), błękit z logo (#0050C8), jasny błękit akcentów (#45B8E2), granat tekstu (#0B1B3F), stopka #0A2A7A.\nNagłówki: Big Shoulders Display (wersaliki), tekst: Manrope.\nLogo, zdjęcia i okładki: repozytorium kolormonitor/JSJD.",
+      "w": 520,
+      "x": 3640,
+      "y": 2240
+    },
+    "mapa": {
+      "fill": "teal",
+      "size": 24,
+      "text": "Mapa strony\n\n• Start: slider (10 losowych zdjęć), Aktualności, Wydarzenia, Na żywo, Płyty, Bądź częścią, Wesprzyj i dołącz, Newsletter, Patroni\n• Aktualności: wyróżniony wpis, kategorie, lista wpisów, strony\n• O koncercie: Idea, Pomysłodawcy, Historia, Fundacja, Galeria\n• Ludzie koncertu: line-up, pomysłodawcy, muzycy, orkiestra, kompozytorzy, chór, duszpasterze, organizatorzy, wolontariusze\n• Wydarzenia\n• Transmisja na żywo + archiwum\n• Chór (Dołącz): zgłoszenie, próby, FAQ\n• Płyty i Sklep\n• Wesprzyj: darowizna online, przelew, 1,5% podatku, sponsoring, darczyńcy\n• Kontakt\n\nWartości w [NAWIASACH] to miejsca na dane do uzupełnienia.",
+      "w": 520,
+      "x": 3040,
+      "y": 2240
+    },
+    "title": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "Jednego Serca Jednego Ducha — układ strony",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Transmisja.dc.html",
+    "Sklep.dc.html",
+    "Chor.dc.html",
+    "Wesprzyj.dc.html",
+    "Ludzie.dc.html",
+    "Plyty.dc.html",
+    "Wydarzenia.dc.html",
+    "Koncert.dc.html",
+    "Kontakt.dc.html",
+    "Aktualnosci.dc.html",
+    "Header.dc.html",
+    "Footer.dc.html"
+  ],
+  "pages": [],
+  "title": "JSJD – układ graficzny strony"
 }

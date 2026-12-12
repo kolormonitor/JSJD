@@ -8,39 +8,35 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 a{color:#0050C8}a:hover{color:#0B1B3F}
 @keyframes jsjd-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .jsjd-track{display:inline-flex;animation:jsjd-marquee 60s linear infinite}
 .jsjd-slide{transition:opacity 1.2s ease}
+@media (max-width: 760px){.jsjd-arrow{display:none !important}}
 @media (prefers-reduced-motion: reduce){.jsjd-track{animation:none}.jsjd-slide{transition:none}}
 </style>
 </helmet>
 <div style="font-family: Manrope, system-ui, sans-serif; color: #0B1B3F; background: #FFFFFF; overflow: hidden">
 <dc-import name="Header" active="start" hint-size="100%,120px"></dc-import>
 
-<sc-if value="{{live}}" hint-placeholder-val="{{ false }}">
-<a href="Transmisja.dc.html" style="display: flex; justify-content: center; align-items: center; gap: 12px; background: #E0144C; color: #FFFFFF; text-decoration: none; padding: 12px 24px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FFFFFF"></span>Trwa transmisja na żywo · oglądaj teraz ↗</a>
-</sc-if>
-
-<h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">Koncert Jednego Serca Jednego Ducha</h1>
-<section aria-roledescription="karuzela" aria-label="Zdjęcia z koncertów" style="position: relative; min-height: 780px; color: #FFFFFF; display: flex; align-items: flex-end; background: #0050C8">
+<section aria-roledescription="karuzela" aria-label="Zdjęcia z koncertów" style="position: relative; min-height: 780px; color: #FFFFFF; display: flex; align-items: flex-end; background: #0050C8; border-radius: 4px">
 <sc-for list="{{slides}}" as="s" hint-placeholder-count="1">
 <img class="jsjd-slide" src="{{s.src}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: {{s.op}}">
 </sc-for>
-<button type="button" onClick="{{prev}}" aria-label="Poprzednie zdjęcie" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); background: rgba(10,42,122,0.35); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; left: 24px">‹</button>
-<button type="button" onClick="{{next}}" aria-label="Następne zdjęcie" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); background: rgba(10,42,122,0.35); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; right: 24px">›</button>
+<button type="button" class="jsjd-arrow" onClick="{{prev}}" aria-label="Poprzednie zdjęcie" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); background: rgba(0,80,200,0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; left: 24px">‹</button>
+<button type="button" class="jsjd-arrow" onClick="{{next}}" aria-label="Następne zdjęcie" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); background: rgba(0,80,200,0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; right: 24px">›</button>
 <div style="position: relative; width: 100%">
 <div style="max-width: 1360px; margin: 0 auto; padding: 40px 32px 36px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-end; justify-content: space-between">
-<div style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; background: rgba(10,42,122,0.9); padding: 12px; min-height: 78px; box-sizing: border-box">
+<div style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; background: linear-gradient(180deg, rgba(0,80,200,0.82) 0%, rgba(0,80,200,0.62) 100%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.22); padding: 12px; min-height: 78px; box-sizing: border-box">
 <a href="Wesprzyj.dc.html" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; display: inline-flex; align-items: center; height: 54px; box-sizing: border-box; padding: 0 26px; background: #45B8E2; color: #0B1B3F">Wesprzyj</a>
 <a href="Chor.dc.html" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; display: inline-flex; align-items: center; height: 54px; box-sizing: border-box; padding: 0 26px; background: #FFFFFF; color: #0050C8">Dołącz</a>
 <a href="Transmisja.dc.html" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; display: inline-flex; align-items: center; height: 54px; box-sizing: border-box; padding: 0 26px; border: 2px solid #FFFFFF; color: #FFFFFF">▶ Transmisja</a>
 </div>
-<div aria-label="Odliczanie do koncertu 27 maja 2027" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(10,42,122,0.9); padding: 12px; min-height: 78px; box-sizing: border-box">
+<div aria-label="Odliczanie do koncertu 27 maja 2027" style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(180deg, rgba(0,80,200,0.82) 0%, rgba(0,80,200,0.62) 100%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.22); padding: 12px; min-height: 78px; box-sizing: border-box">
 <sc-for list="{{count}}" as="c" hint-placeholder-count="4">
 <div style="min-width: 76px; height: 54px; box-sizing: border-box; padding: 6px 8px; background: rgba(255,255,255,0.1); text-align: center; display: flex; flex-direction: column; justify-content: center">
 <div style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 0.9">{{c.v}}</div>
@@ -51,7 +47,12 @@ a{color:#0050C8}a:hover{color:#0B1B3F}
 </div>
 </div>
 </div>
-</section>
+</section><sc-if value="{{live}}" hint-placeholder-val="{{ false }}">
+<a href="Transmisja.dc.html" style="display: flex; justify-content: center; align-items: center; gap: 12px; background: #E0144C; color: #FFFFFF; text-decoration: none; padding: 12px 24px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FFFFFF"></span>Trwa transmisja na żywo · oglądaj teraz ↗</a>
+</sc-if>
+
+<h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">Koncert Jednego Serca Jednego Ducha</h1>
+
 
 <div aria-hidden="true" style="background: #45B8E2; color: #0B1B3F; overflow: hidden; white-space: nowrap; padding: 12px 0">
 <div class="jsjd-track" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-weight: 700; font-size: 30px; gap: 36px; letter-spacing: 0.06em; padding-right: 36px"><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span><span>27.05.2027</span><span>·</span><span>Rzeszów</span><span>·</span><span>Boże Ciało</span><span>·</span><span>Uwielbienie</span><span>·</span></div>
@@ -62,7 +63,7 @@ a{color:#0050C8}a:hover{color:#0B1B3F}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px"><p style="margin: 0 0 28px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #45B8E2">01 — Aktualności</p><a href="Aktualnosci.dc.html" style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px">Wszystkie aktualności ↗</a></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
 <a href="https://jednegoserca.pl/2025/wieczor-koled-z-rodzina-jsjd-2026/" style="display: flex; flex-direction: column; gap: 12px; color: #0B1B3F; text-decoration: none; background: #FFFFFF; box-shadow: 0 10px 30px rgba(0,60,140,0.10)">
-<span style="position: relative; display: block"><img src="img/plakat-wieczor-koled.jpg" alt="Plakat: Wieczór Kolęd z Rodziną JSJD, 18 stycznia 2026" style="width: 100%; aspect-ratio: 707 / 1000; object-fit: cover; display: block; background: #0A2A7A"><span style="position: absolute; left: 0; top: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; padding: 6px 14px">01</span></span>
+<span style="position: relative; display: block"><span style="position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0A2A7A"><img src="img/plakat-wieczor-koled.jpg" alt="" aria-hidden="true" style="position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover; filter: blur(18px) brightness(0.7); display: block"><img src="img/plakat-wieczor-koled.jpg" alt="Plakat: Wieczór Kolęd z Rodziną JSJD, 18 stycznia 2026" style="position: relative; width: 100%; height: 100%; object-fit: contain; display: block"></span><span style="position: absolute; left: 0; top: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; padding: 6px 14px">01</span></span>
 <span style="padding: 6px 22px 24px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-weight: 800; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #0050C8">18 stycznia 2026 · Hotel Prezydencki, Rzeszów</span>
 <span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 0.95">Wieczór Kolęd z Rodziną JSJD 2026</span>
@@ -71,7 +72,7 @@ a{color:#0050C8}a:hover{color:#0B1B3F}
 </span>
 </a>
 <a href="https://jednegoserca.pl/2026/patriotyczna-schadzka-11-listopada-2026-r/" style="display: flex; flex-direction: column; gap: 12px; color: #0B1B3F; text-decoration: none; background: #FFFFFF; box-shadow: 0 10px 30px rgba(0,60,140,0.10)">
-<span style="position: relative; display: block"><img src="img/plakat-schadzka.jpg" alt="Plakat: Patriotyczna Schadzka, 11 listopada 2026" style="width: 100%; aspect-ratio: 707 / 1000; object-fit: cover; display: block; background: #0A2A7A"><span style="position: absolute; left: 0; top: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; padding: 6px 14px">02</span></span>
+<span style="position: relative; display: block"><span style="position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0A2A7A"><img src="img/plakat-schadzka.jpg" alt="" aria-hidden="true" style="position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover; filter: blur(18px) brightness(0.7); display: block"><img src="img/plakat-schadzka.jpg" alt="Plakat: Patriotyczna Schadzka, 11 listopada 2026" style="position: relative; width: 100%; height: 100%; object-fit: contain; display: block"></span><span style="position: absolute; left: 0; top: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; padding: 6px 14px">02</span></span>
 <span style="padding: 6px 22px 24px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-weight: 800; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #0050C8">11 listopada 2026 · Hotel Prezydencki, Rzeszów</span>
 <span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 0.95">Patriotyczna Schadzka</span>
@@ -80,7 +81,7 @@ a{color:#0050C8}a:hover{color:#0B1B3F}
 </span>
 </a>
 <a href="https://jednegoserca.pl/2026/promocja-plyt-jsjd-2026-25-pazdziernika/" style="display: flex; flex-direction: column; gap: 12px; color: #0B1B3F; text-decoration: none; background: #FFFFFF; box-shadow: 0 10px 30px rgba(0,60,140,0.10)">
-<span style="position: relative; display: block"><img src="img/plakat-promocja-plyt.jpg" alt="Plakat: Promocja płyt JSJD 2026, 25 października" style="width: 100%; aspect-ratio: 707 / 1000; object-fit: cover; display: block; background: #0A2A7A"><span style="position: absolute; left: 0; top: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; padding: 6px 14px">03</span></span>
+<span style="position: relative; display: block"><span style="position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0A2A7A"><img src="img/plakat-promocja-plyt.jpg" alt="" aria-hidden="true" style="position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover; filter: blur(18px) brightness(0.7); display: block"><img src="img/plakat-promocja-plyt.jpg" alt="Plakat: Promocja płyt JSJD 2026, 25 października" style="position: relative; width: 100%; height: 100%; object-fit: contain; display: block"></span><span style="position: absolute; left: 0; top: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; padding: 6px 14px">03</span></span>
 <span style="padding: 6px 22px 24px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-weight: 800; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #0050C8">25 października 2026 · Rzeszów</span>
 <span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 0.95">Promocja płyt JSJD 2026</span>
