@@ -11,13 +11,31 @@
       "x": 15200,
       "y": 0
     },
+    "Artboard-tgf7.dc.html": {
+      "h": 600,
+      "handmade": true,
+      "page": "page-6pi9zw",
+      "title": "Artboard 1",
+      "w": 800,
+      "x": 0,
+      "y": 0
+    },
     "Chor.dc.html": {
       "expand": "fill",
       "h": 2300,
       "is_interactive": true,
-      "title": "Zgłoszenie do chóru",
+      "title": "Koncert: dołącz (chór)",
       "w": 1440,
       "x": 4560,
+      "y": 0
+    },
+    "Filmy.dc.html": {
+      "expand": "fill",
+      "h": 3000,
+      "is_interactive": true,
+      "title": "Muzyka: filmy",
+      "w": 1440,
+      "x": 19760,
       "y": 0
     },
     "Footer.dc.html": {
@@ -40,7 +58,7 @@
       "expand": "fill",
       "h": 6600,
       "is_interactive": true,
-      "title": "O koncercie",
+      "title": "Koncert: historia",
       "w": 1440,
       "x": 12160,
       "y": 0
@@ -72,11 +90,20 @@
       "x": 0,
       "y": 0
     },
+    "Nuty.dc.html": {
+      "expand": "fill",
+      "h": 2600,
+      "is_interactive": true,
+      "title": "Muzyka: nuty",
+      "w": 1440,
+      "x": 18240,
+      "y": 0
+    },
     "Plyty.dc.html": {
       "expand": "fill",
       "h": 3100,
       "is_interactive": true,
-      "title": "Płyty muzyczne",
+      "title": "Muzyka: płyty",
       "w": 1440,
       "x": 9120,
       "y": 0
@@ -88,6 +115,15 @@
       "title": "Sklep",
       "w": 1440,
       "x": 3040,
+      "y": 0
+    },
+    "Teksty.dc.html": {
+      "expand": "fill",
+      "h": 3000,
+      "is_interactive": true,
+      "title": "Muzyka: teksty",
+      "w": 1440,
+      "x": 16720,
       "y": 0
     },
     "Transmisja.dc.html": {
@@ -169,9 +205,22 @@
     "Koncert.dc.html",
     "Kontakt.dc.html",
     "Aktualnosci.dc.html",
+    "Teksty.dc.html",
+    "Nuty.dc.html",
+    "Filmy.dc.html",
     "Header.dc.html",
-    "Footer.dc.html"
+    "Footer.dc.html",
+    "Artboard-tgf7.dc.html"
   ],
-  "pages": [],
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Page 1"
+    },
+    {
+      "id": "page-6pi9zw",
+      "name": "Page 2"
+    }
+  ],
   "title": "JSJD – układ graficzny strony"
 }

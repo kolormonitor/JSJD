@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Filmy JSJD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0050C8}a:hover{color:#0B1B3F}
+.jsjd-out-w{color:transparent;-webkit-text-stroke:2px #FFFFFF}
+.mz-tab:hover{background:#EEF6FB}
+.mz-row:hover{background:#EEF6FB}
+
+</style>
+</helmet>
+<div style="font-family: Manrope, system-ui, sans-serif; color: #0B1B3F; background: #FFFFFF; overflow: hidden">
+<dc-import name="Header" active="filmy" hint-size="100%,120px"></dc-import>
+<section style="position: relative; overflow: hidden; background: #07071A; color: #FFFFFF; padding: 200px 32px 64px">
+<img src="img/chor-na-scenie.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,35,105,0.35) 0%, rgba(0,35,105,0.7) 100%)"></div>
+<div style="position: relative; z-index: 1; max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #7FD3F2; font-weight: 700">Muzyka · Filmy</p>
+<h1 style="margin: 16px 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: clamp(56px, 8.5vw, 128px); line-height: 0.86; text-transform: uppercase">Filmy<br><span class="jsjd-out-w">z koncertów</span></h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E3E8FF; max-width: 640px">Utwory z koncertów z poprawionym dźwiękiem, wybrane z kanału JSJD na YouTube.</p>
+</div>
+</section>
+<nav aria-label="Dział Muzyka" style="border-bottom: 1px solid #DCE6F2; background: #FFFFFF; padding: 0 32px"><div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap"><a href="Plyty.dc.html" class="mz-tab" style="padding: 20px 22px 17px; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A5878; border-bottom: 3px solid transparent">Płyty</a><a href="Teksty.dc.html" class="mz-tab" style="padding: 20px 22px 17px; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A5878; border-bottom: 3px solid transparent">Teksty</a><a href="Nuty.dc.html" class="mz-tab" style="padding: 20px 22px 17px; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A5878; border-bottom: 3px solid transparent">Nuty</a><a href="Filmy.dc.html" class="mz-tab" aria-current="page" style="padding: 20px 22px 17px; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #0050C8; border-bottom: 3px solid #0050C8">Filmy</a></div></nav>
+<section style="padding: 48px 32px 32px; background: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<a href="https://www.youtube.com/watch?v={{feat.id}}" style="position: relative; flex: 3 1 560px; min-width: 0; aspect-ratio: 16 / 9; display: block; overflow: hidden; background: #0A2A7A">
+<img src="https://i.ytimg.com/vi/{{feat.id}}/maxresdefault.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%; background: rgba(0,80,200,0.9); display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FFFFFF"></path></svg></span>
+</a>
+<div style="flex: 2 1 340px; min-width: 0">
+<p style="margin: 0; font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #0050C8">Polecamy · JSJD {{feat.year}}</p>
+<h2 style="margin: 12px 0 14px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 5vw, 64px); line-height: 0.95">{{feat.title}}</h2>
+<p style="margin: 0 0 24px; font-size: 17px; line-height: 1.6; color: #34425F">Pojedyncze utwory z koncertu, z dopracowanym dźwiękiem. Najlepszy sposób, żeby wrócić do koncertu i śpiewać razem z nami w domu.</p>
+<a href="https://www.youtube.com/user/jednegosercapl" style="display: inline-flex; padding: 14px 22px; background: #0050C8; color: #FFFFFF; text-decoration: none; font-weight: 800">Kanał JSJD na YouTube ↗</a>
+</div>
+</div>
+</section>
+<section style="padding: 24px 32px 40px; background: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid #DCE6F2; padding-bottom: 16px">
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px">Utwory z koncertów</h2>
+<div role="group" aria-label="Rok" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{years}}" as="y" hint-placeholder-count="4">
+<button type="button" onClick="{{y.pick}}" aria-pressed="{{y.pressed}}" style="padding: 8px 14px; border: 1.5px solid {{y.border}}; background: {{y.bg}}; color: {{y.color}}; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{y.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px 24px">
+<sc-for list="{{vids}}" as="v" hint-placeholder-count="6">
+<a href="https://www.youtube.com/watch?v={{v.id}}" style="display: block; color: #0B1B3F; text-decoration: none">
+<span style="position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0A2A7A"><img src="https://i.ytimg.com/vi/{{v.id}}/hqdefault.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"><span aria-hidden="true" style="position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; background: rgba(0,80,200,0.92); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#FFFFFF"></path></svg></span></span>
+<span style="display: block; margin-top: 12px; font-weight: 800; font-size: 18px; line-height: 1.3">{{v.title}}</span>
+<span style="display: block; margin-top: 4px; font-size: 14px; color: #4A5878; font-weight: 600">JSJD {{v.year}} · {{v.kind}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+<section style="padding: 40px 32px 96px; background: #EEF6FB">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="max-width: 720px">
+<h2 style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.95">Pełne transmisje koncertów</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #34425F">Całe koncerty z transmisji na żywo, od 2013 roku, znajdziesz w archiwum transmisji.</p>
+</div>
+<span style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://www.youtube.com/watch?v=N4JN73ZD7WI" style="padding: 16px 24px; background: #0050C8; color: #FFFFFF; text-decoration: none; font-weight: 800">▶ Cały koncert 2026</a><a href="Transmisja.dc.html" style="padding: 16px 24px; border: 2px solid #0050C8; color: #0050C8; text-decoration: none; font-weight: 800">Archiwum transmisji →</a></span>
+</div>
+</section>
+<sc-if value="{{ytOn}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Odtwarzacz wideo" onClick="{{ytClose}}" style="position: fixed; inset: 0; z-index: 1000; background: rgba(4,12,40,0.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 64px 24px 24px; box-sizing: border-box">
+<button type="button" onClick="{{ytClose}}" aria-label="Zamknij film" style="position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5); background: rgba(0,80,200,0.7); color: #FFFFFF; font-size: 26px; line-height: 1; cursor: pointer">×</button>
+<div style="width: min(1200px, 100%, calc((100vh - 120px) * 16 / 9)); aspect-ratio: 16 / 9; background: #000000; box-shadow: 0 30px 80px rgba(0,0,0,0.5)">
+<iframe src="{{ytSrc}}" referrerpolicy="strict-origin-when-cross-origin" title="Film JSJD na YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width: 100%; height: 100%; border: 0; display: block"></iframe>
+<a href="{{ytWatch}}" target="_blank" rel="noopener" data-yt-out="1" style="display: inline-block; margin-top: 12px; color: #BFEAFA; font-weight: 700; font-size: 15px">Film się nie odtwarza? Otwórz go na YouTube ↗</a>
+</div>
+</div>
+</sc-if>
+<dc-import name="Footer" hint-size="100%,760px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+_ytMount() {
+this._ytClick = (e) => {
+const path = e.composedPath ? e.composedPath() : [e.target];
+const a = path.find((el) => el && el.tagName === 'A');
+if (!a || !a.href || a.getAttribute('data-yt-out')) return;
+const m = a.href.match(/youtube\.com\/watch\?v=([\w-]{11})|youtu\.be\/([\w-]{11})/);
+if (!m) return;
+e.preventDefault();
+this.setState({ yt: m[1] || m[2] });
+};
+this._ytKey = (e) => { if (e.key === 'Escape' && this.state && this.state.yt) this.setState({ yt: null }); };
+document.addEventListener('click', this._ytClick, true);
+document.addEventListener('keydown', this._ytKey);
+}
+_ytUnmount() { document.removeEventListener('click', this._ytClick, true); document.removeEventListener('keydown', this._ytKey); }
+_ytVals() {
+const id = this.state && this.state.yt;
+return { ytOn: !!id, ytSrc: id ? 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1' : '', ytWatch: id ? 'https://www.youtube.com/watch?v=' + id : '', ytClose: (e) => { if (e && e.target !== e.currentTarget) return; this.setState({ yt: null }); } };
+}
+renderVals() { return Object.assign(this._rv(), this._ytVals()); }
+componentDidMount() { this._ytMount(); }
+componentWillUnmount() { this._ytUnmount(); }
+_rv() {
+const s = this.state || {};
+const all = [["vSnr-Ue7Ado", "Każda rzecz ma swój czas", 2026, "Utwór"], ["CcaSMjOB7rM", "Twoje miłowanie", 2026, "Utwór"], ["Yr-UvhR9aCk", "Dzięki Ci, Panie", 2026, "Utwór"], ["_nLCMxW_8aw", "Święty Wszechmocny", 2026, "Utwór"], ["H0LKEZrKVy4", "Pan jest mocą", 2026, "Utwór"], ["UKt41y4VLFg", "Hej, Panie Jezu", 2026, "Utwór"], ["obZRaoLJ1ac", "Przybądź płomieniu", 2026, "Utwór"], ["q4Q826usDUs", "Pan jest mocą swojego ludu", 2025, "Utwór"], ["kWRKFHnG_L0", "Pokładam w Panu ufność mą", 2025, "Utwór"], ["CIu1PQukVQg", "Jezus zwyciężył", 2025, "Utwór"], ["vZ6-d9ulRfk", "Podnieś mnie, Jezu", 2025, "Utwór"], ["X0PvsWTLfrE", "Boże, obdarz Kościół Swój", 2025, "Utwór"], ["DDu9AxpgNXI", "Chwalę Cię, błogosławię Cię", 2025, "Utwór"], ["GxHRKa_cXtA", "Chwalcie Pana wszyscy", 2024, "Utwór"], ["klv674Om4DU", "Gdy na ten świat", 2024, "Utwór"]];
+const yr = s.yr || 'all';
+const vids = all.filter((v) => yr === 'all' || String(v[2]) === yr).map(([id, title, year, kind]) => ({ id, title, year, kind }));
+const f = all[0];
+return {
+feat: { id: f[0], title: f[1], year: f[2] },
+years: ['all', '2026', '2025', '2024'].map((k) => ({ label: k === 'all' ? 'Wszystkie' : k, pressed: yr === k ? 'true' : 'false', bg: yr === k ? '#0050C8' : '#FFFFFF', color: yr === k ? '#FFFFFF' : '#0B1B3F', border: yr === k ? '#0050C8' : '#C9D6EA', pick: () => this.setState({ yr: k }) })),
+vids
+};
+}
+}
+</script>
+</body>
+</html>

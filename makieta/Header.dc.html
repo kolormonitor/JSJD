@@ -13,6 +13,12 @@
 body{margin:0}
 .jh-burger{display:none !important}
 .jh-link:hover{color:#7FD3F2 !important}
+.jh-dd{position:relative}
+.jh-sub{display:none;position:absolute;left:-18px;top:100%;min-width:210px;padding:10px 0;background:rgba(0,62,170,0.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.22);box-shadow:0 18px 40px rgba(0,20,70,0.35);z-index:30}
+.jh-dd:hover .jh-sub,.jh-dd:focus-within .jh-sub{display:block}
+.jh-sublink:hover{background:rgba(255,255,255,0.12);color:#FFFFFF !important}
+.jh-lang .jh-sub{left:auto;right:0;min-width:180px}
+.jh-langbtn:hover{border-color:#FFFFFF !important}
 @media (max-width: 1400px){.jh-div{display:none !important}.jh-nav{gap:14px !important}.jh-link{letter-spacing:0.04em !important;font-size:13px !important}}
 @media (max-width: 1100px){
 .jh-nav,.jh-social{display:none !important}
@@ -25,19 +31,29 @@ body{margin:0}
 .jh-word{font-size:20px !important}
 }
 @media (min-width: 1101px){.jh-panel{display:none !important}}
+@media (max-width: 480px){.jh-lang{display:none !important}}
 </style>
 </helmet>
 <div style="position: relative; z-index: 20; height: 0; font-family: Manrope, system-ui, sans-serif">
 <header class="jh-bar" style="position: absolute; left: 0; right: 0; top: 0; padding: 12px 32px; box-sizing: border-box; background: linear-gradient(180deg, rgba(0,80,200,0.82) 0%, rgba(0,80,200,0.62) 100%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.22); box-shadow: 0 10px 30px rgba(0,30,90,0.18); color: #FFFFFF">
 <div class="jh-row" style="display: flex; align-items: center; gap: 20px; max-width: 1360px; margin: 0 auto">
 <a href="Main.dc.html" class="jh-brand" style="display: flex; align-items: center; gap: 16px; text-decoration: none; color: #FFFFFF; flex: 0 0 auto">
-<img class="jh-logo" src="img/logo-kolo.jpg" alt="Logo Jednego Serca Jednego Ducha" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 2px rgba(255,255,255,0.85), 0 0 22px rgba(69,184,226,0.45)">
+<span class="jh-logo" style="width: 64px; height: 64px; border-radius: 50%; overflow: hidden; display: block; flex: 0 0 auto; box-shadow: 0 0 0 1.5px rgba(255,255,255,0.8), 0 0 22px rgba(69,184,226,0.45)"><img src="img/logo-kolo.jpg" alt="Logo Jednego Serca Jednego Ducha" style="width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.09)"></span>
 <span class="jh-word" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 24px; line-height: 0.92; letter-spacing: 0.01em">Jednego Serca<br><span style="color: #BFEAFA">Jednego Ducha</span></span>
 </a>
 <span class="jh-div" aria-hidden="true" style="width: 1px; align-self: stretch; margin: 4px 0; background: rgba(255,255,255,0.22)"></span>
 <nav class="jh-nav" aria-label="Menu główne" style="display: flex; flex-wrap: nowrap; white-space: nowrap; justify-content: center; gap: 20px; flex: 1 1 auto; min-width: 0">
-<sc-for list="{{items}}" as="item" hint-placeholder-count="9">
-<a href="{{item.href}}" class="jh-link" style="color: {{item.color}}; padding: 12px 0 9px; text-decoration: none; font-family: Manrope, system-ui, sans-serif; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid {{item.line}}">{{item.label}}</a>
+<sc-for list="{{items}}" as="item" hint-placeholder-count="7">
+<div class="jh-dd">
+<a href="{{item.href}}" class="jh-link" aria-haspopup="{{item.popup}}" style="display: inline-flex; align-items: center; gap: 6px; color: {{item.color}}; padding: 12px 0 9px; text-decoration: none; font-family: Manrope, system-ui, sans-serif; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid {{item.line}}">{{item.label}}<sc-if value="{{item.hasKids}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></sc-if></a>
+<sc-if value="{{item.hasKids}}" hint-placeholder-val="{{ false }}">
+<div class="jh-sub" role="menu" aria-label="{{item.label}}">
+<sc-for list="{{item.kids}}" as="k" hint-placeholder-count="4">
+<a href="{{k.href}}" role="menuitem" class="jh-sublink" style="display: block; padding: 11px 20px; color: {{k.color}}; text-decoration: none; font-family: Manrope, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap">{{k.label}}</a>
+</sc-for>
+</div>
+</sc-if>
+</div>
 </sc-for>
 </nav>
 <span class="jh-div" aria-hidden="true" style="width: 1px; align-self: stretch; margin: 8px 0; background: rgba(255,255,255,0.22)"></span>
@@ -47,6 +63,16 @@ body{margin:0}
 <a href="https://www.youtube.com/user/jednegosercapl" aria-label="YouTube" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"></path><path d="M10 15.2V8.8l5.2 3.2z" fill="#0050C8"></path></svg></a>
 <a href="https://www.facebook.com/jednego.serca.jednego.ducha/" aria-label="Facebook" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" fill="currentColor"></path></svg></a>
 </span>
+<div class="jh-dd jh-lang" style="display: flex; align-items: center">
+<button type="button" class="jh-langbtn" aria-label="Język strony: polski. Zmień język (English, Deutsch, Español)" aria-haspopup="true" style="height: 36px; padding: 0 10px; margin: 0 4px; display: flex; align-items: center; gap: 6px; background: transparent; border: 1.5px solid rgba(255,255,255,0.45); color: #FFFFFF; cursor: pointer; font-family: Manrope, system-ui, sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.08em"><svg width="22" height="15" viewBox="0 0 30 20" aria-hidden="true" style="display:block;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,0.5)"><rect width="30" height="10" fill="#FFFFFF"/><rect y="10" width="30" height="10" fill="#DC143C"/></svg>PL<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></button>
+<div class="jh-sub" role="menu">
+<span style="display: flex; gap: 12px; align-items: center; padding: 10px 18px; color: #BFEAFA; font-size: 15px; font-weight: 600"><svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true" style="display:block;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,0.5)"><rect width="30" height="10" fill="#FFFFFF"/><rect y="10" width="30" height="10" fill="#DC143C"/></svg><span style="width: 24px; font-weight: 800">PL</span>Polski ✓</span>
+<a href="#" lang="en" hreflang="en" class="jh-sublink" style="display: flex; gap: 12px; align-items: center; padding: 10px 18px; color: #D6E4FF; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true" style="display:block;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,0.5)"><clipPath id="gbc3"><path d="M0 0h30v20H0z"/></clipPath><g clip-path="url(#gbc3)"><path d="M0 0h30v20H0z" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#FFFFFF" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#FFFFFF" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.6"/></g></svg><span style="width: 24px; font-weight: 800; color: #FFFFFF">EN</span>English</a>
+<a href="#" lang="de" hreflang="de" class="jh-sublink" style="display: flex; gap: 12px; align-items: center; padding: 10px 18px; color: #D6E4FF; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true" style="display:block;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,0.5)"><rect width="30" height="7" fill="#000000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/></svg><span style="width: 24px; font-weight: 800; color: #FFFFFF">DE</span>Deutsch</a>
+<a href="#" lang="es" hreflang="es" class="jh-sublink" style="display: flex; gap: 12px; align-items: center; padding: 10px 18px; color: #D6E4FF; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true" style="display:block;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,0.5)"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg><span style="width: 24px; font-weight: 800; color: #FFFFFF">ES</span>Español</a>
+<p style="margin: 6px 18px 4px; font-size: 12px; color: rgba(214,228,255,0.7)">Wersje językowe w przygotowaniu</p>
+</div>
+</div>
 <a href="Sklep.dc.html" aria-label="Koszyk" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.5 12h-13L4 8z"></path><path d="M9 8V5h6v3"></path></svg></a>
 <button type="button" class="jh-burger" onClick="{{toggle}}" aria-label="{{burgerLabel}}" aria-expanded="{{expanded}}" aria-controls="jh-menu" style="width: 48px; height: 48px; border: 2px solid rgba(255,255,255,0.5); background: transparent; color: #FFFFFF; align-items: center; justify-content: center; cursor: pointer; padding: 0">
 <sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
@@ -61,14 +87,27 @@ body{margin:0}
 <sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
 <div id="jh-menu" class="jh-panel" style="border-top: 1px solid rgba(255,255,255,0.25); padding: 8px 8px 16px; max-width: 1360px; margin: 0 auto">
 <nav aria-label="Menu główne (telefon)" style="display: flex; flex-direction: column">
-<sc-for list="{{items}}" as="item" hint-placeholder-count="10">
+<sc-for list="{{items}}" as="item" hint-placeholder-count="7">
+<sc-if value="{{item.noKids}}" hint-placeholder-val="{{ true }}">
 <a href="{{item.href}}" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 4px; border-bottom: 1px solid rgba(255,255,255,0.12); color: {{item.color}}; text-decoration: none; font-family: Manrope, system-ui, sans-serif; font-weight: 700; font-size: 17px; text-transform: uppercase; letter-spacing: 0.08em">{{item.label}}<span aria-hidden="true" style="color: #45B8E2; font-size: 22px">→</span></a>
+</sc-if>
+<sc-if value="{{item.hasKids}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{item.toggleSub}}" aria-expanded="{{item.subExpanded}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 14px 4px; border: 0; border-bottom: 1px solid rgba(255,255,255,0.12); background: transparent; color: {{item.color}}; cursor: pointer; text-align: left; font-family: Manrope, system-ui, sans-serif; font-weight: 700; font-size: 17px; text-transform: uppercase; letter-spacing: 0.08em">{{item.label}}<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="transform: rotate({{item.chevron}}deg); transition: transform 0.2s"><path d="M4 7l6 6 6-6" fill="none" stroke="#45B8E2" stroke-width="2.4"></path></svg></button>
+<sc-if value="{{item.subOpen}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; padding: 2px 4px 8px 16px; border-bottom: 1px solid rgba(255,255,255,0.12); background: rgba(0,30,100,0.18)">
+<sc-for list="{{item.kids}}" as="k" hint-placeholder-count="4">
+<a href="{{k.href}}" style="display: flex; justify-content: space-between; align-items: center; padding: 11px 4px; color: {{k.color}}; text-decoration: none; font-family: Manrope, system-ui, sans-serif; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em">{{k.label}}<span aria-hidden="true" style="color: #45B8E2; font-size: 18px">→</span></a>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
 </sc-for>
 </nav>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px">
 <a href="Wesprzyj.dc.html" style="text-align: center; background: #45B8E2; color: #0B1B3F; text-decoration: none; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 22px; text-transform: uppercase; padding: 14px">Wesprzyj</a>
 <a href="Chor.dc.html" style="text-align: center; background: #FFFFFF; color: #0050C8; text-decoration: none; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 22px; text-transform: uppercase; padding: 14px">Dołącz</a>
 </div>
+<div aria-label="Wybór języka" style="display: flex; gap: 8px; justify-content: center; margin-top: 18px; font-weight: 800; font-size: 14px; letter-spacing: 0.08em"><span style="display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: #FFFFFF; color: #0050C8"><svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true" style="display:block;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,0.5)"><rect width="30" height="10" fill="#FFFFFF"/><rect y="10" width="30" height="10" fill="#DC143C"/></svg>PL</span><a href="#" lang="en" aria-label="English" style="display: flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1.5px solid rgba(255,255,255,0.45); color: #FFFFFF; text-decoration: none"><svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true" style="display:block;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,0.5)"><clipPath id="gbc7"><path d="M0 0h30v20H0z"/></clipPath><g clip-path="url(#gbc7)"><path d="M0 0h30v20H0z" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#FFFFFF" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#FFFFFF" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.6"/></g></svg>EN</a><a href="#" lang="de" aria-label="Deutsch" style="display: flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1.5px solid rgba(255,255,255,0.45); color: #FFFFFF; text-decoration: none"><svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true" style="display:block;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,0.5)"><rect width="30" height="7" fill="#000000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/></svg>DE</a><a href="#" lang="es" aria-label="Español" style="display: flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1.5px solid rgba(255,255,255,0.45); color: #FFFFFF; text-decoration: none"><svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true" style="display:block;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,0.5)"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>ES</a></div>
 <div style="display: flex; gap: 22px; justify-content: center; margin-top: 22px; font-weight: 700; font-size: 15px">
 <a href="https://instagram.com/jednego.serca.jednego.ducha" style="color: #FFFFFF">Instagram</a>
 <a href="https://www.youtube.com/user/jednegosercapl" style="color: #FFFFFF">YouTube</a>
@@ -79,16 +118,29 @@ body{margin:0}
 </header>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["start","aktualnosci","koncert","ludzie","wydarzenia","transmisja","chor","plyty","sklep","kontakt"],"default":"start"},"$preview":{"width":1440,"height":140}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["start","aktualnosci","koncert","ludzie","chor","wesprzyj","wydarzenia","transmisja","plyty","teksty","nuty","filmy","sklep","kontakt"],"default":"start"},"$preview":{"width":1440,"height":140}}'>
 class Component extends DCLogic {
 renderVals() {
 const active = this.props.active ?? 'start';
 const list = [
-['aktualnosci','Aktualności','Aktualnosci.dc.html'],['koncert','O koncercie','Koncert.dc.html'],['ludzie','Ludzie','Ludzie.dc.html'],['wydarzenia','Wydarzenia','Wydarzenia.dc.html'],
-['transmisja','Transmisja','Transmisja.dc.html'],['chor','Chór','Chor.dc.html'],['plyty','Płyty','Plyty.dc.html'],['sklep','Sklep','Sklep.dc.html'],
-['kontakt','Kontakt','Kontakt.dc.html']];
+{ k: 'aktualnosci', label: 'Aktualności', href: 'Aktualnosci.dc.html' },
+{ k: 'koncert-grupa', label: 'Koncert', href: 'Koncert.dc.html', kids: [['koncert','Historia','Koncert.dc.html'],['ludzie','Ludzie','Ludzie.dc.html'],['chor','Dołącz','Chor.dc.html'],['wesprzyj','Wesprzyj','Wesprzyj.dc.html']] },
+{ k: 'wydarzenia', label: 'Wydarzenia', href: 'Wydarzenia.dc.html' },
+{ k: 'transmisja', label: 'Transmisja', href: 'Transmisja.dc.html' },
+{ k: 'muzyka-grupa', label: 'Muzyka', href: 'Plyty.dc.html', kids: [['plyty','Płyty','Plyty.dc.html'],['teksty','Teksty','Teksty.dc.html'],['nuty','Nuty','Nuty.dc.html'],['filmy','Filmy','Filmy.dc.html']] },
+{ k: 'sklep', label: 'Sklep', href: 'Sklep.dc.html' },
+{ k: 'kontakt', label: 'Kontakt', href: 'Kontakt.dc.html' }];
+const items = list.map((it) => {
+const kids = (it.kids || []).map(([k,label,href]) => ({ label, href, color: k === active ? '#7FD3F2' : '#FFFFFF' }));
+const on = it.k === active || (it.kids || []).some(([k]) => k === active);
+const st = this.state || {};
+const subs = st.subs || {};
+const subOpen = subs[it.k] ?? false;
+return { label: it.label, href: it.href, kids, hasKids: kids.length > 0, noKids: kids.length === 0, popup: kids.length ? 'true' : 'false', color: on ? '#BFEAFA' : '#FFFFFF', line: on ? '#7FD3F2' : 'transparent',
+subOpen, subExpanded: subOpen ? 'true' : 'false', chevron: subOpen ? 180 : 0, toggleSub: () => this.setState({ subs: { ...subs, [it.k]: !subOpen } }) };
+});
 const open = !!(this.state && this.state.open);
-return { open, closed: !open, expanded: open ? 'true' : 'false', burgerLabel: open ? 'Zamknij menu' : 'Otwórz menu', toggle: () => this.setState({ open: !open }), items: list.map(([k,label,href]) => ({ label, href, color: k === active ? '#BFEAFA' : '#FFFFFF', line: k === active ? '#7FD3F2' : 'transparent' })) };
+return { open, closed: !open, expanded: open ? 'true' : 'false', burgerLabel: open ? 'Zamknij menu' : 'Otwórz menu', toggle: () => this.setState({ open: !open }), items };
 }
 }
 </script>
