@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Nuty JSJD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0050C8}a:hover{color:#0B1B3F}
+.jsjd-out-w{color:transparent;-webkit-text-stroke:2px #FFFFFF}
+.mz-tab:hover{background:#EEF6FB}
+.mz-row:hover{background:#EEF6FB}
+@media (max-width: 760px){.nt-head{display:none !important}.nt-row{grid-template-columns:1fr auto !important;gap:6px 12px !important}}
+</style>
+</helmet>
+<div style="font-family: Manrope, system-ui, sans-serif; color: #0B1B3F; background: #FFFFFF; overflow: hidden">
+<dc-import name="Header" active="nuty" hint-size="100%,120px"></dc-import>
+<section style="position: relative; overflow: hidden; background: #07071A; color: #FFFFFF; padding: 200px 32px 64px">
+<img src="img/dyrygentka.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,35,105,0.35) 0%, rgba(0,35,105,0.7) 100%)"></div>
+<div style="position: relative; z-index: 1; max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #7FD3F2; font-weight: 700">Muzyka · Nuty</p>
+<h1 style="margin: 16px 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: clamp(56px, 8.5vw, 128px); line-height: 0.86; text-transform: uppercase">Nuty<br><span class="jsjd-out-w">i materiały</span></h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E3E8FF; max-width: 640px">Partytury, głosy chóralne, akordy i podkłady do nauki pieśni z koncertów. Do użytku w parafiach, szkołach i scholach.</p>
+</div>
+</section>
+<nav aria-label="Dział Muzyka" style="border-bottom: 1px solid #DCE6F2; background: #FFFFFF; padding: 0 32px"><div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap"><a href="Plyty.dc.html" class="mz-tab" style="padding: 20px 22px 17px; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A5878; border-bottom: 3px solid transparent">Płyty</a><a href="Teksty.dc.html" class="mz-tab" style="padding: 20px 22px 17px; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A5878; border-bottom: 3px solid transparent">Teksty</a><a href="Nuty.dc.html" class="mz-tab" aria-current="page" style="padding: 20px 22px 17px; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #0050C8; border-bottom: 3px solid #0050C8">Nuty</a><a href="Filmy.dc.html" class="mz-tab" style="padding: 20px 22px 17px; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A5878; border-bottom: 3px solid transparent">Filmy</a></div></nav>
+<section style="padding: 48px 32px 40px; background: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; margin-bottom: 28px">
+<div style="max-width: 720px">
+<h2 style="margin: 0 0 10px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 4.5vw, 56px); line-height: 0.95">Materiały dla chórów i muzyków</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #34425F">Partytury, głosy chóralne i podkłady do nauki. Uczestnicy chóru JSJD dostają komplet materiałów po zapisaniu się.</p>
+</div>
+<div role="group" aria-label="Rodzaj materiału" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="4">
+<button type="button" onClick="{{k.pick}}" aria-pressed="{{k.pressed}}" style="padding: 10px 16px; border: 1.5px solid {{k.border}}; background: {{k.bg}}; color: {{k.color}}; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{k.label}}</button>
+</sc-for>
+</div>
+</div>
+<div role="table" aria-label="Nuty do pobrania" style="border-top: 2px solid #0B1B3F">
+<div role="row" class="nt-head" style="display: grid; grid-template-columns: 2.4fr 0.7fr 1.4fr 0.9fr 1fr; gap: 16px; padding: 12px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5878; border-bottom: 1px solid #DCE6F2">
+<span role="columnheader">Pieśń</span><span role="columnheader">Rok</span><span role="columnheader">Materiał</span><span role="columnheader">Plik</span><span role="columnheader"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Pobierz</span></span>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<div role="row" class="mz-row nt-row" style="display: grid; grid-template-columns: 2.4fr 0.7fr 1.4fr 0.9fr 1fr; gap: 16px; align-items: center; padding: 16px 12px; border-bottom: 1px solid #DCE6F2">
+<span role="cell" style="font-weight: 700; font-size: 17px">{{r.title}}</span>
+<span role="cell" style="color: #4A5878; font-weight: 700">{{r.year}}</span>
+<span role="cell"><span style="display: inline-block; padding: 4px 10px; background: {{r.tagBg}}; color: {{r.tagColor}}; font-size: 13px; font-weight: 800">{{r.kind}}</span></span>
+<span role="cell" style="color: #4A5878; font-size: 14px">{{r.file}}</span>
+<span role="cell" style="text-align: right"><a href="#" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 2px solid #0050C8; color: #0050C8; text-decoration: none; font-weight: 800; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"></path></svg>Pobierz</a></span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section style="padding: 0 32px 96px; background: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; background: #0050C8; color: #FFFFFF; padding: 40px clamp(24px, 4vw, 56px)">
+<div style="max-width: 760px">
+<h2 style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.95">Śpiewasz w chórze JSJD?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E3E8FF">Pełne partytury i ćwiczenia głosowe na edycję 2027 udostępniamy zapisanym chórzystom. Zgłoś się, a materiały przyjdą na Twój e-mail.</p>
+</div>
+<a href="Chor.dc.html" style="padding: 16px 28px; background: #FFFFFF; color: #0050C8; text-decoration: none; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 24px">Dołącz do chóru</a>
+</div>
+</section>
+<dc-import name="Footer" hint-size="100%,760px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const all = [["Jak zdrój czystej wody", 2026, "Partytura", "PDF · 1,2 MB"], ["Jak zdrój czystej wody", 2026, "Głosy chóru S A T B", "PDF · 640 KB"], ["Jak zdrój czystej wody", 2026, "Podkład do nauki", "MP3 · 6,8 MB"], ["Mądrość stół zastawiła obficie", 2025, "Partytura", "PDF · 1,1 MB"], ["Mądrość stół zastawiła obficie", 2025, "Głosy chóru S A T B", "PDF · 580 KB"], ["Podnieś mnie, Jezu", 2025, "Głosy chóru S A T B", "PDF · 410 KB"], ["Podnieś mnie, Jezu", 2025, "Akordy na gitarę", "PDF · 120 KB"], ["Boże, obdarz Kościół Swój", 2025, "Partytura", "PDF · 980 KB"], ["Chwalcie Pana wszyscy", 2024, "Akordy na gitarę", "PDF · 110 KB"], ["Gdy na ten świat", 2024, "Głosy chóru S A T B", "PDF · 520 KB"]];
+const kind = s.kind || 'all';
+const map = { all: 'Wszystko', part: 'Partytury', glosy: 'Głosy chóru', akordy: 'Akordy', podklad: 'Podkłady' };
+const test = { all: () => true, part: (k) => k.startsWith('Partytura'), glosy: (k) => k.startsWith('Głosy'), akordy: (k) => k.startsWith('Akordy'), podklad: (k) => k.startsWith('Podkład') };
+const tag = (k) => k.startsWith('Partytura') ? ['#0050C8', '#FFFFFF'] : k.startsWith('Głosy') ? ['#45B8E2', '#0B1B3F'] : k.startsWith('Podkład') ? ['#0A2A7A', '#FFFFFF'] : ['#EEF6FB', '#0050C8'];
+return {
+kinds: Object.keys(map).map((k) => ({ label: map[k], pressed: kind === k ? 'true' : 'false', bg: kind === k ? '#0050C8' : '#FFFFFF', color: kind === k ? '#FFFFFF' : '#0B1B3F', border: kind === k ? '#0050C8' : '#C9D6EA', pick: () => this.setState({ kind: k }) })),
+rows: all.filter((r) => test[kind](r[2])).map(([title, year, k, file]) => ({ title, year, kind: k, file, tagBg: tag(k)[0], tagColor: tag(k)[1] }))
+};
+}
+}
+</script>
+</body>
+</html>
