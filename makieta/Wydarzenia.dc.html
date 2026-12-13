@@ -48,9 +48,10 @@ a{color:#0050C8}a:hover{color:#0B1B3F}
 <div style="display: flex; flex-direction: column">
 <sc-for list="{{events}}" as="e" hint-placeholder-count="5">
 <article style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid #DCE6F2">
-<div style="width: 80px; height: 80px; border-radius: 2px; background: {{e.dateBg}}; color: {{e.dateFg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none">
+<div style="width: 84px; height: 92px; border-radius: 2px; background: {{e.dateBg}}; color: {{e.dateFg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none">
 <span style="font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 32px; line-height: 1; font-weight: 900">{{e.day}}</span>
 <span style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em">{{e.month}}</span>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; opacity: 0.7">{{e.year}}</span>
 </div>
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px">
 <span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; background: {{e.tagBg}}; color: {{e.tagFg}}">{{e.tag}}</span>
@@ -92,12 +93,12 @@ guest: { tag: 'Występ gościnny', tagBg: '#D6F0FA', tagFg: '#0B1B3F' },
 past: { tag: 'Minione', tagBg: '#EEEEF2', tagFg: '#4A5878' }
 };
 const all = [
-{ k: 'own', day: '10', month: 'STY', title: 'Kolędowanie JSJD', place: 'Rzeszów, Hala Podpromie · godz. 18:00', cta: 'Szczegóły' },
-{ k: 'guest', day: '14', month: 'LUT', title: 'Koncert Uwielbienia „Serce dla Serca”', place: 'Kraków, Tauron Arena · muzycy i chór JSJD gościnnie', cta: 'Szczegóły' },
-{ k: 'own', day: '18', month: 'KWI', title: 'Otwarta próba chórów JSJD', place: 'Rzeszów, Filharmonia Podkarpacka · godz. 17:00', cta: 'Zapisy' },
-{ k: 'guest', day: '20', month: 'CZE', title: 'Festiwal „Jesteś Królem”', place: 'Lublin, Plac Zamkowy · występ JSJD', cta: 'Szczegóły' },
-{ k: 'past', day: '11', month: 'lis 2026', title: 'Patriotyczna Schadzka', place: 'Rzeszów', cta: 'Relacja' },
-{ k: 'past', day: '25', month: 'paź 2026', title: 'Promocja płyt JSJD 2026', place: 'Rzeszów', cta: 'Relacja' }
+{ k: 'own', day: '10', month: 'STY', year: '2027', title: 'Kolędowanie JSJD', place: 'Rzeszów, Hala Podpromie · godz. 18:00', cta: 'Szczegóły' },
+{ k: 'guest', day: '14', month: 'LUT', year: '2027', title: 'Koncert Uwielbienia „Serce dla Serca”', place: 'Kraków, Tauron Arena · muzycy i chór JSJD gościnnie', cta: 'Szczegóły' },
+{ k: 'own', day: '18', month: 'KWI', year: '2027', title: 'Otwarta próba chórów JSJD', place: 'Rzeszów, Filharmonia Podkarpacka · godz. 17:00', cta: 'Zapisy' },
+{ k: 'guest', day: '20', month: 'CZE', year: '2027', title: 'Festiwal „Jesteś Królem”', place: 'Lublin, Plac Zamkowy · występ JSJD', cta: 'Szczegóły' },
+{ k: 'past', day: '11', month: 'LIS', year: '2026', title: 'Patriotyczna Schadzka', place: 'Rzeszów', cta: 'Relacja' },
+{ k: 'past', day: '25', month: 'PAŹ', year: '2026', title: 'Promocja płyt JSJD 2026', place: 'Rzeszów', cta: 'Relacja' }
 ];
 const events = all.filter((e) => tab === 'all' ? e.k !== 'past' : e.k === tab).map((e) => Object.assign({}, e, kinds[e.k], {
 dateBg: e.k === 'past' ? '#EEEEF2' : '#0050C8', dateFg: e.k === 'past' ? '#4A5878' : '#EEF6FB'
