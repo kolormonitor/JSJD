@@ -114,11 +114,20 @@ a{color:#0050C8}a:hover{color:#0B1B3F}
 </div>
 <a href="Wesprzyj.dc.html" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; padding: 14px 26px; display: inline-block; background: #0050C8; color: #FFFFFF">Zobacz listę darczyńców</a>
 </div>
+<div style="max-width: 1360px; margin: 64px auto 0">
+<h3 style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.95">Partnerzy, patroni i sponsorzy</h3>
+<p style="margin: 0 0 24px; font-size: 17px; color: #4A5878; line-height: 1.6">Instytucje, media i firmy, które wspierały koncerty JSJD. Dziękujemy!</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{partners}}" as="p" hint-placeholder-count="24">
+<li style="background: #FFFFFF; border: 1px solid #DCE6F2; padding: 10px 14px; font-size: 15px; font-weight: 700">{{p.name}}</li>
+</sc-for>
+</ul>
+</div>
 </section>
 <dc-import name="Footer" hint-size="100%,760px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"progress":{"editor":"range","min":0,"max":100,"step":1,"unit":"%","default":4,"section":"Stan strony"},"$preview":{"width":1440,"height":3800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"progress":{"editor":"range","min":0,"max":100,"step":1,"unit":"%","default":4,"section":"Stan strony"},"$preview":{"width":1440,"height":5000}}'>
 class Component extends DCLogic {
 renderVals() {
 const s = this.state || {};
@@ -128,7 +137,8 @@ const amounts = ['10','30','50','100','300','500','1000','3000','inna'].map((k) 
 label: k === 'inna' ? 'Inna' : k + ' zł', bg: k === amt ? '#0050C8' : '#FFFFFF', fg: k === amt ? '#FFFFFF' : '#0B1B3F', border: k === amt ? '#0050C8' : '#C5D5EA',
 pick: () => this.setState({ amt: k })
 }));
-return { amounts, custom: amt === 'inna', cta: amt === 'inna' ? 'Wpłać darowiznę' : 'Wpłać ' + amt + ' zł', progress, progressWidth: progress + '%' };
+const partners = ["Biskup Rzeszowski", "Miasto Rzeszów", "Rzeszów Stolica Innowacji", "Kultura w Rzeszowie", "Województwo Podkarpackie", "Podkarpackie Przestrzeń Otwarta", "WSIiZ", "Burmistrz Głogowa Małopolskiego", "Gmina Boguchwała", "Radio Via", "TV Trwam", "TVP Rzeszów", "Niedziela Rzeszowska", "Gość Niedzielny", "Renovabis", "Greinplast", "Asseco Poland", "PGE Dystrybucja", "PGE Górnictwo i Energetyka", "MPEC Rzeszów", "Podkarpacki Klub Samorządności", "Politechnika Rzeszowska", "Arka", "Quo Vadis", "Zapel Boguchwała", "Inżynieria", "Inter-Bau", "Opel", "Solbet", "Besta", "Bendiks", "Floran", "Kruszgeo", "Uniwersytet Rzeszowski", "Elektromontaż", "MPWIK", "Jata", "Opteam", "Rzeszowska SKOK", "Meblo System", "ZHAP Promat", "EL-ŻBIK Moda", "Resgraph", "Security Office", "Hotel Prezydencki", "Smak Górno", "Taurus", "Iza", "Kalinka", "Chmielnik Zdrój", "Medyk", "WDK Rzeszów", "WILMAR", "Mlekovita", "Trzebownisko", "Hartbex", "Arel", "Toi Toi Polska", "Euro Print", "Omega Czudec", "Rycerze Kolumba", "Ministerstwo Kultury i Dziedzictwa Narodowego", "PGE GiEK SA", "ML SYSTEM", "Małopolski Instytut Gospodarczy", "ZM Ropczyce", "Grupa BPS", "Reconal", "WORD", "SETBAU", "PKS Rzeszów", "GREIN Hotel", "PRO-FAMILIA", "Powiat Rzeszowski", "EKO-PROJEKT", "Rex Auto", "WIST", "HGR", "Zakon Maltański", "Passio", "Hostel Aleksander", "Hotel Eden", "Falcon", "Anes", "Nadleśnictwo Głogów", "uKroczka", "Benedeo", "BEST SOLUTIONS", "Rzeszów Na Żywo", "TV Serbinów", "Radio Fara", "Bonus Liber", "Narodowe Centrum Kultury", "Gmina Głogów Małopolski", "Instytut Teologiczno-Pastoralny", "PGE Obrót", "TV Tilma", "MPK Rzeszów", "Matteo Travel", "Powiat Łańcucki", "Centrum Turystyki i Rekreacji", "superparts.pl", "MZBM Rzeszów", "34 WOG", "OST", "Nauka w Służbie Życiu", "DREWGER", "Grupa NTS", "Denary", "Sieć Parków Energii Słonecznej", "Związek Strzelecki Strzelec", "PGE Energia Ciepła Elektrociepłownia Oddział w Rzeszowie", "Niepodległa", "Instytut Muzyki i Tańca", "Polska Fundacja Narodowa", "Stacja7", "Watkem", "PODR Boguchwała", "Moda w Polsce", "Mitoterapia", "Miasto Łańcut", "Niedziela", "Ledolux", "Dezamet", "Progress", "Dream House", "Citroen", "Piano Rolf", "NETIKON", "ORLEN Fundacja", "Rzeszowska Spółdzielnia Mieszkaniowa RSM", "Styrobud", "Hotel Classic", "TW Metals", "mToilet", "Lemar", "Dobrowolscy", "Fundacja PGNIG", "General Masonry Supply", "Nowa EKO", "Przeworskie Winnice", "Biblos", "Regsol", "Bank Spółdzielczy w Lubeni", "Bank Spółdzielczy w Jasionce", "Zespół Szkół Muzycznych w Rzeszowie Nr 1", "Dworzysko Park", "Mobilbox", "Maxlift", "EWTN", "CZESCIOWO.pl", "ZETO", "Piekarnia URYNIAK", "Miasto Stalowa Wola", "Akademia Liturgiczna", "Filharmonia Podkarpacka", "KGM - AUTO-WATKEM", "Rzeszów - Europejskie Miasto Sportu", "MJC", "Pratko", "DKS", "BYD", "Zakład Mięsny Ciak", "APKLAN Olszynki Park", "Mateco Podesty Ruchome", "Triada Drukarnia", "Fundacja Miłosierdzie", "Podkarpackie Ciasteczka", "Balance", "Fundacja Małych Stópek"].slice().reverse().map((name) => ({ name }));
+return { partners, amounts, custom: amt === 'inna', cta: amt === 'inna' ? 'Wpłać darowiznę' : 'Wpłać ' + amt + ' zł', progress, progressWidth: progress + '%' };
 }
 }
 </script>

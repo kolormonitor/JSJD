@@ -30,7 +30,7 @@ a{color:#0050C8}a:hover{color:#0B1B3F}
 <span style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Wydarzenie główne · Uroczystość Bożego Ciała</span>
 <span style="font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 37px; font-weight: 900; line-height: 1.15">Koncert Jednego Serca Jednego Ducha 2027</span>
-<span style="font-size: 16px">Rzeszów, [MIEJSCE] · godz. [GODZINA] · transmisja na żywo</span>
+<span style="font-size: 16px">Rzeszów, Park Sybiraków · godz. [GODZINA] · transmisja na żywo</span>
 </span>
 <span style="font-weight: 700; font-size: 16px">Szczegóły →</span>
 </a>
@@ -62,6 +62,9 @@ a{color:#0050C8}a:hover{color:#0B1B3F}
 </article>
 </sc-for>
 </div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 32px 0; color: #4A5878; font-size: 17px; line-height: 1.6">{{emptyText}}</p>
+</sc-if>
 </div>
 <aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px">
 <div style="background: #EEF6FB; border-radius: 2px; padding: 24px">
@@ -93,14 +96,22 @@ guest: { tag: 'Występ gościnny', tagBg: '#D6F0FA', tagFg: '#0B1B3F' },
 past: { tag: 'Minione', tagBg: '#EEEEF2', tagFg: '#4A5878' }
 };
 const all = [
-{ k: 'own', day: '10', month: 'STY', year: '2027', title: 'Kolędowanie JSJD', place: 'Rzeszów, Hala Podpromie · godz. 18:00', cta: 'Szczegóły' },
-{ k: 'guest', day: '14', month: 'LUT', year: '2027', title: 'Koncert Uwielbienia „Serce dla Serca”', place: 'Kraków, Tauron Arena · muzycy i chór JSJD gościnnie', cta: 'Szczegóły' },
-{ k: 'own', day: '18', month: 'KWI', year: '2027', title: 'Otwarta próba chórów JSJD', place: 'Rzeszów, Filharmonia Podkarpacka · godz. 17:00', cta: 'Zapisy' },
 { k: 'own', day: '27', month: 'MAJ', year: '2027', title: 'Koncert Jednego Serca Jednego Ducha 2027', place: 'Rzeszów, Park Sybiraków · Uroczystość Bożego Ciała', cta: 'Szczegóły' },
-{ k: 'guest', day: '20', month: 'CZE', year: '2027', title: 'Festiwal „Jesteś Królem”', place: 'Lublin, Plac Zamkowy · występ JSJD', cta: 'Szczegóły' },
-{ k: 'past', day: '11', month: 'LIS', year: '2026', title: 'Patriotyczna Schadzka', place: 'Rzeszów', cta: 'Relacja' },
-{ k: 'past', day: '25', month: 'PAŹ', year: '2026', title: 'Promocja płyt JSJD 2026', place: 'Rzeszów', cta: 'Relacja' }
+{ k: 'past', day: '11', month: 'LIS', year: '2026', title: 'Patriotyczna Schadzka', place: 'Rzeszów · godz. 15:00–21:00', cta: 'Relacja' },
+{ k: 'past', day: '25', month: 'PAŹ', year: '2026', title: 'Promocja płyt JSJD 2026', place: 'Rzeszów, kościół św. Rocha i Instytut Teologiczno-Pastoralny · od 12:30', cta: 'Relacja' },
+{ k: 'past', day: '4', month: 'CZE', year: '2026', title: 'Koncert JSJD 2026', place: 'Rzeszów, Park Sybiraków · godz. 19:00', cta: 'Relacja' },
+{ k: 'past', day: '13–15', month: 'MAR', year: '2026', title: 'Rekolekcje', place: 'Rekolekcje Rodziny JSJD', cta: 'Relacja' },
+{ k: 'past', day: '2–9', month: 'MAR', year: '2026', title: 'Przesłuchania do chóru', place: 'Przesłuchania przed koncertem 2026', cta: 'Relacja' },
+{ k: 'past', day: '7–8', month: 'LUT', year: '2026', title: 'Pielgrzymka do Częstochowy', place: 'Częstochowa', cta: 'Relacja' },
+{ k: 'past', day: '18', month: 'STY', year: '2026', title: 'Kolędowanie z Rodziną JSJD', place: 'Rzeszów, Hotel Prezydencki · godz. 15:00 i 18:30', cta: 'Relacja' },
+{ k: 'past', day: '31', month: 'GRU', year: '2025', title: 'Sylwester 2025/2026', place: 'Sylwester z Rodziną JSJD · od 18:00', cta: 'Relacja' },
+{ k: 'past', day: '11', month: 'LIS', year: '2025', title: 'Patriotyczna Schadzka', place: 'Rzeszów · godz. 15:00–21:00', cta: 'Relacja' },
+{ k: 'past', day: '26', month: 'PAŹ', year: '2025', title: 'Promocja płyt JSJD 2025', place: 'Rzeszów · od 12:30', cta: 'Relacja' },
+{ k: 'past', day: '19', month: 'CZE', year: '2025', title: 'Koncert JSJD 2025', place: 'Rzeszów, Park Sybiraków · godz. 19:00', cta: 'Relacja' },
+{ k: 'past', day: '11', month: 'MAR', year: '2025', title: 'Ja Jestem Niepokalane Poczęcie: film i spotkanie z reżyserem', place: 'Rzeszów, kino Zorza · godz. 19:00', cta: 'Relacja' },
+{ k: 'past', day: '19', month: 'STY', year: '2025', title: 'Wieczór Kolęd 2025', place: 'Rzeszów', cta: 'Relacja' }
 ];
+const emptyTexts = { all: 'Kolejne terminy ogłosimy wkrótce.', own: 'Kolejne terminy ogłosimy wkrótce.', guest: 'Nie mamy teraz zaplanowanych występów gościnnych. Chcesz nas zaprosić? Napisz do nas.', past: 'Brak minionych wydarzeń.' };
 const events = all.filter((e) => tab === 'all' ? e.k !== 'past' : e.k === tab).map((e) => Object.assign({}, e, kinds[e.k], {
 dateBg: e.k === 'past' ? '#EEEEF2' : '#0050C8', dateFg: e.k === 'past' ? '#4A5878' : '#EEF6FB'
 }));
@@ -108,7 +119,7 @@ const tabs = [['all','Nadchodzące'],['own','Organizujemy'],['guest','Występy g
 label, bg: k === tab ? '#0050C8' : '#FFFFFF', fg: k === tab ? '#EEF6FB' : '#07071A', border: k === tab ? '#0050C8' : '#C9CFE6',
 pick: () => this.setState({ tab: k })
 }));
-return { tabs, events };
+return { tabs, events, empty: events.length === 0, emptyText: emptyTexts[tab] };
 }
 }
 </script>
