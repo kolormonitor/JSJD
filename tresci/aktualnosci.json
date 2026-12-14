@@ -1,0 +1,667 @@
+[
+  {
+    "tytul": "Promocja płyt JSJD 2026 - 25 października!",
+    "data": "2026-10-09",
+    "plik": "aktualnosci/2026-10-09-promocja-plyt-jsjd-2026-25-pazdziernika.md",
+    "stary_adres": "https://jednegoserca.pl/2026/promocja-plyt-jsjd-2026-25-pazdziernika/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2026/10/plakat-promocja-2026.jpg"
+  },
+  {
+    "tytul": "Koncert Jednego Serca Jednego Ducha 2026",
+    "data": "2026-05-14",
+    "plik": "aktualnosci/2026-05-14-koncert-jednego-serca-jednego-ducha-2026.md",
+    "stary_adres": "https://jednegoserca.pl/2026/koncert-jednego-serca-jednego-ducha-2026/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2026/05/JSJD-2026-plakat-transmisja.png"
+  },
+  {
+    "tytul": "Wieczór Kolęd z Rodziną JSJD 2026",
+    "data": "2025-12-23",
+    "plik": "aktualnosci/2025-12-23-wieczor-koled-z-rodzina-jsjd-2026.md",
+    "stary_adres": "https://jednegoserca.pl/2025/wieczor-koled-z-rodzina-jsjd-2026/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2025/12/wieczor-koled-2026.jpg"
+  },
+  {
+    "tytul": "Kalendarz wydarzeń 2025/2026",
+    "data": "2025-12-13",
+    "plik": "aktualnosci/2025-12-13-kalendarz-wydarzen-2025-2026.md",
+    "stary_adres": "https://jednegoserca.pl/2025/kalendarz-wydarzen-2025-2026/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2025/12/3d456f07-e071-4d2f-9c51-0c9ce2f78fd7-1.jpeg"
+  },
+  {
+    "tytul": "Patriotyczna Schadzka - 11 listopada 2025 r.",
+    "data": "2025-10-14",
+    "plik": "aktualnosci/2025-10-14-patriotyczna-schadzka-11-listopada-2025-r.md",
+    "stary_adres": "https://jednegoserca.pl/2025/patriotyczna-schadzka-11-listopada-2025-r/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2025/10/564475889_18306795139247480_970164708156499126_n.jpg"
+  },
+  {
+    "tytul": "Promocja płyt JSJD 2025 - 26 października!",
+    "data": "2025-10-07",
+    "plik": "aktualnosci/2025-10-07-promocja-plyt-jsjd-2025-26-pazdziernika.md",
+    "stary_adres": "https://jednegoserca.pl/2025/promocja-plyt-jsjd-2025-26-pazdziernika/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2025/10/558862897_1327969505390306_2090887352915945217_n.jpg"
+  },
+  {
+    "tytul": "Koncert Jednego Serca Jednego Ducha 2025",
+    "data": "2025-02-20",
+    "plik": "aktualnosci/2025-02-20-koncert-jednego-serca-jednego-ducha-2025.md",
+    "stary_adres": "https://jednegoserca.pl/2025/koncert-jednego-serca-jednego-ducha-2025/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2025/05/JSJD-2025-plakat5-transmisja-scaled.jpg"
+  },
+  {
+    "tytul": "Wieczór Kolęd z Rodziną JSJD 2025",
+    "data": "2024-12-27",
+    "plik": "aktualnosci/2024-12-27-wieczor-koled-z-rodzina-jsjd-2025.md",
+    "stary_adres": "https://jednegoserca.pl/2024/wieczor-koled-z-rodzina-jsjd-2025/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2024/12/transmisja-plakat.jpg"
+  },
+  {
+    "tytul": "Patriotyczna Schadzka - 11 listopada 2024 r.",
+    "data": "2024-10-22",
+    "plik": "aktualnosci/2024-10-22-patriotyczna-schadzka-11-listopada-2024-r.md",
+    "stary_adres": "https://jednegoserca.pl/2024/patriotyczna-schadzka-11-listopada-2024-r/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2024/10/plakat-schadzka-2024-1.jpg"
+  },
+  {
+    "tytul": "Promocja płyt i pendrive z Koncertu 2024!",
+    "data": "2024-09-29",
+    "plik": "aktualnosci/2024-09-29-promocja-plyt-i-pendrive-z-koncertu-2024.md",
+    "stary_adres": "https://jednegoserca.pl/2024/promocja-plyt-i-pendrive-z-koncertu-2024/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2024/10/plakat-promocja-2024.jpg"
+  },
+  {
+    "tytul": "Koncert Jednego Serca Jednego Ducha 2024",
+    "data": "2024-05-08",
+    "plik": "aktualnosci/2024-05-08-koncert-jednego-serca-jednego-ducha-2024.md",
+    "stary_adres": "https://jednegoserca.pl/2024/koncert-jednego-serca-jednego-ducha-2024/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2024/05/JSJD_2024.jpg"
+  },
+  {
+    "tytul": "Trwa nabór do chóru i orkiestry na JSJD 2024!",
+    "data": "2024-02-28",
+    "plik": "aktualnosci/2024-02-28-trwa-nabor-do-choru-i-orkiestry-na-jsjd-2024.md",
+    "stary_adres": "https://jednegoserca.pl/2024/trwa-nabor-do-choru-i-orkiestry-na-jsjd-2024/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Rekolekcje Jednego Serca Jednego Ducha - Dębowiec",
+    "data": "2024-02-28",
+    "plik": "aktualnosci/2024-02-28-rekolekcje-jednego-serca-jednego-ducha-debowiec.md",
+    "stary_adres": "https://jednegoserca.pl/2024/rekolekcje-jednego-serca-jednego-ducha-debowiec/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Wieczór Kolęd z Rodziną JSJD",
+    "data": "2023-12-24",
+    "plik": "aktualnosci/2023-12-24-wieczor-koled-z-rodzina-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2023/wieczor-koled-z-rodzina-jsjd/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2023/12/JSJD-PIT-37.png"
+  },
+  {
+    "tytul": "Patriotyczna Schadzka - 11 listopada 2023 r.",
+    "data": "2023-10-30",
+    "plik": "aktualnosci/2023-10-30-patriotyczna-schadzka-11-listopada-2023.md",
+    "stary_adres": "https://jednegoserca.pl/2023/patriotyczna-schadzka-11-listopada-2023/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2023/10/Plakat-Patriotyczna-schadzka-JSJD-2023-WDK.jpg"
+  },
+  {
+    "tytul": "Promocja płyt JSJD 2023 - 22.10.2023",
+    "data": "2023-10-09",
+    "plik": "aktualnosci/2023-10-09-promocja-plyt-jsjd-2023-22-10-2023.md",
+    "stary_adres": "https://jednegoserca.pl/2023/promocja-plyt-jsjd-2023-22-10-2023/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Zagłosuj w RBO na JSJD 2024!",
+    "data": "2023-09-17",
+    "plik": "aktualnosci/2023-09-17-zaglosuj-w-rbo-na-jsjd-2024.md",
+    "stary_adres": "https://jednegoserca.pl/2023/zaglosuj-w-rbo-na-jsjd-2024/",
+    "zdjecie": "https://static.xx.fbcdn.net/images/emoji.php/v9/t89/2/16/1f970.png"
+  },
+  {
+    "tytul": "Jednego Serca Jednego Ducha w Lizbonie - ŚDM 2023",
+    "data": "2023-08-10",
+    "plik": "aktualnosci/2023-08-10-jednego-serca-jednego-ducha-w-lizbonie-sdm-2023.md",
+    "stary_adres": "https://jednegoserca.pl/2023/jednego-serca-jednego-ducha-w-lizbonie-sdm-2023/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2023/08/2290_671_dz5_cz2.jpg"
+  },
+  {
+    "tytul": "Koncert JSJD 2023 - 8 czerwca, Boże Ciało",
+    "data": "2023-05-26",
+    "plik": "aktualnosci/2023-05-26-koncert-jsjd-2023-boze-cialo-8-czerwca.md",
+    "stary_adres": "https://jednegoserca.pl/2023/koncert-jsjd-2023-boze-cialo-8-czerwca/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2023/05/plakat-jsjd-2023.jpg"
+  },
+  {
+    "tytul": "Droga Krzyżowa - Boguchwała",
+    "data": "2023-03-24",
+    "plik": "aktualnosci/2023-03-24-droga-krzyzowa-boguchwala.md",
+    "stary_adres": "https://jednegoserca.pl/2023/droga-krzyzowa-boguchwala/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Wieczór Kolęd 2023",
+    "data": "2022-12-23",
+    "plik": "aktualnosci/2022-12-23-wieczor-koled-2023.md",
+    "stary_adres": "https://jednegoserca.pl/2022/wieczor-koled-2023/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2022/12/kole?dowanie_plakat_2023.jpg"
+  },
+  {
+    "tytul": "Patriotyczna Schadzka - 11 listopada 2022",
+    "data": "2022-10-31",
+    "plik": "aktualnosci/2022-10-31-patriotyczna-schadzka-11-listopada-2022.md",
+    "stary_adres": "https://jednegoserca.pl/2022/patriotyczna-schadzka-11-listopada-2022/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2022/10/patriotyczna-schadzka.jpg"
+  },
+  {
+    "tytul": "Promocja płyt JSJD 2022",
+    "data": "2022-10-11",
+    "plik": "aktualnosci/2022-10-11-promocja-plyt-jsjd-2022.md",
+    "stary_adres": "https://jednegoserca.pl/2022/promocja-plyt-jsjd-2022/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "XX edycja Koncertu JSJD - ZDJĘCIA",
+    "data": "2022-06-17",
+    "plik": "aktualnosci/2022-06-17-koncert-jsjd-2022-xx-edycja.md",
+    "stary_adres": "https://jednegoserca.pl/2022/koncert-jsjd-2022-xx-edycja/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2022/06/JSJD_2022_001.jpg"
+  },
+  {
+    "tytul": "Spotkanie \"Rodzina Rodzinie\" w Lubaczowie",
+    "data": "2022-06-02",
+    "plik": "aktualnosci/2022-06-02-spotkanie-rodzina-rodzinie-w-lubaczowie.md",
+    "stary_adres": "https://jednegoserca.pl/2022/spotkanie-rodzina-rodzinie-w-lubaczowie/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2022/06/Plakat-spotkanie-Rodzina-Rodzinie-Roman-Karpowicz-1.jpg"
+  },
+  {
+    "tytul": "Odbyły się rekolekcje Rodziny JSJD",
+    "data": "2022-04-05",
+    "plik": "aktualnosci/2022-04-05-odbyly-sie-rekolekcje-rodziny-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2022/odbyly-sie-rekolekcje-rodziny-jsjd/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2022/04/IMG_6763.jpg"
+  },
+  {
+    "tytul": "Modlitwa o pokój - Boguchwała",
+    "data": "2022-03-07",
+    "plik": "aktualnosci/2022-03-07-modlitwa-o-pokoj-boguchwala.md",
+    "stary_adres": "https://jednegoserca.pl/2022/modlitwa-o-pokoj-boguchwala/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Rekolekcje JSJD 2022",
+    "data": "2022-02-17",
+    "plik": "aktualnosci/2022-02-17-rekolekcje-jsjd-2022.md",
+    "stary_adres": "https://jednegoserca.pl/2022/rekolekcje-jsjd-2022/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Wieczór Kolęd 2022 z Rodziną JSJD - ZDJĘCIA",
+    "data": "2021-12-22",
+    "plik": "aktualnosci/2021-12-22-wieczor-koled-2022-z-rodzina-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2021/wieczor-koled-2022-z-rodzina-jsjd/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2021/12/5K4A3076.jpg"
+  },
+  {
+    "tytul": "PATRIOTYCZNA SCHADZKA z Jednego Serca Jednego Ducha",
+    "data": "2021-10-30",
+    "plik": "aktualnosci/2021-10-30-patriotyczna-schadzka-z-jednego-serca-jednego-ducha.md",
+    "stary_adres": "https://jednegoserca.pl/2021/patriotyczna-schadzka-z-jednego-serca-jednego-ducha/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2021/10/pdf_20211104_160019_0000.jpg"
+  },
+  {
+    "tytul": "Promocja Płyt 2021",
+    "data": "2021-10-14",
+    "plik": "aktualnosci/2021-10-14-promocja-plyt-2021.md",
+    "stary_adres": "https://jednegoserca.pl/2021/promocja-plyt-2021/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Stalowa Wola Jednego Serca",
+    "data": "2021-08-18",
+    "plik": "aktualnosci/2021-08-18-stalowa-wola-jednego-serca.md",
+    "stary_adres": "https://jednegoserca.pl/2021/stalowa-wola-jednego-serca/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2021/08/14.png"
+  },
+  {
+    "tytul": "Koncert \"Stalowa Wola Jednego Serca\" - 15.08.2021",
+    "data": "2021-08-10",
+    "plik": "aktualnosci/2021-08-10-koncert-stalowa-wola-jednego-serca-15-08-2021.md",
+    "stary_adres": "https://jednegoserca.pl/2021/koncert-stalowa-wola-jednego-serca-15-08-2021/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2021/08/jednego-serca-stalowa-wola.jpeg"
+  },
+  {
+    "tytul": "Odbył się 19-sty Koncert JSJD - ZDJĘCIA",
+    "data": "2021-06-07",
+    "plik": "aktualnosci/2021-06-07-odbyl-sie-19-sty-koncert-jsjd-zdjecia.md",
+    "stary_adres": "https://jednegoserca.pl/2021/odbyl-sie-19-sty-koncert-jsjd-zdjecia/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2021/06/5K4A8145.jpg"
+  },
+  {
+    "tytul": "Transmisja z Drogi Krzyżowej 2021",
+    "data": "2021-03-19",
+    "plik": "aktualnosci/2021-03-19-transmisja-z-drogi-krzyzowej-2021.md",
+    "stary_adres": "https://jednegoserca.pl/2021/transmisja-z-drogi-krzyzowej-2021/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Rekolekcje 2021",
+    "data": "2021-02-16",
+    "plik": "aktualnosci/2021-02-16-rekolekcje-2021.md",
+    "stary_adres": "https://jednegoserca.pl/2021/rekolekcje-2021/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2021/02/Skromny-M??czyzna-Kosmos-Koncert-Plakat.jpg"
+  },
+  {
+    "tytul": "Transmisja z Promocji płyt 2020",
+    "data": "2021-02-14",
+    "plik": "aktualnosci/2021-02-14-transmisja-z-promocji-plyt-2020.md",
+    "stary_adres": "https://jednegoserca.pl/2021/transmisja-z-promocji-plyt-2020/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Promocja płyt 2020",
+    "data": "2021-02-06",
+    "plik": "aktualnosci/2021-02-06-promocja-plyt-2020.md",
+    "stary_adres": "https://jednegoserca.pl/2021/promocja-plyt-2020/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Kolędowanie z Rodziną JSJD - zdjęcia",
+    "data": "2021-02-01",
+    "plik": "aktualnosci/2021-02-01-koledowanie-z-rodzina-jsjd-zdjecia.md",
+    "stary_adres": "https://jednegoserca.pl/2021/koledowanie-z-rodzina-jsjd-zdjecia/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2021/02/5K4A5427.jpg"
+  },
+  {
+    "tytul": "Wieczór Kolęd 2021",
+    "data": "2021-01-24",
+    "plik": "aktualnosci/2021-01-24-wieczor-koled-2021.md",
+    "stary_adres": "https://jednegoserca.pl/2021/wieczor-koled-2021/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "BIBLIA POLSKA z udziałem JSJD",
+    "data": "2020-12-19",
+    "plik": "aktualnosci/2020-12-19-biblia-polska-z-udzialem-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2020/biblia-polska-z-udzialem-jsjd/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2020/12/DSC00422_fb.jpg"
+  },
+  {
+    "tytul": "\"BoguChwała Niepodległej\" - zdjęcia",
+    "data": "2020-11-14",
+    "plik": "aktualnosci/2020-11-14-boguchwala-niepodleglej-zdjecia.md",
+    "stary_adres": "https://jednegoserca.pl/2020/boguchwala-niepodleglej-zdjecia/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2020/11/4.jpg"
+  },
+  {
+    "tytul": "Koncert \"BoguChwała Niepodległej\" już 11. listopada",
+    "data": "2020-11-06",
+    "plik": "aktualnosci/2020-11-06-koncert-boguchwala-niepodleglej-juz-11-listopada.md",
+    "stary_adres": "https://jednegoserca.pl/2020/koncert-boguchwala-niepodleglej-juz-11-listopada/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2020/11/plakat_g?%C3%B3wny-BOGUCHWA?A-NIEPODLEG?EJ-A3.png"
+  },
+  {
+    "tytul": "Wystawa \"Dla Niepodległej\"",
+    "data": "2020-11-05",
+    "plik": "aktualnosci/2020-11-05-wystawa-dla-niepodleglej.md",
+    "stary_adres": "https://jednegoserca.pl/2020/wystawa-dla-niepodleglej/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2020/11/plakat_g?%C3%B3wny-BOGUCHWA?A-NIEPODLEG?EJ.png"
+  },
+  {
+    "tytul": "Zagłosuj na JSJD '21!",
+    "data": "2020-10-16",
+    "plik": "aktualnosci/2020-10-16-zaglosuj-na-jsjd-21.md",
+    "stary_adres": "https://jednegoserca.pl/2020/zaglosuj-na-jsjd-21/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Za nami 18-sty Koncert JSJD - zdjęcia",
+    "data": "2020-09-21",
+    "plik": "aktualnosci/2020-09-21-za-nami-18-sty-koncert-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2020/za-nami-18-sty-koncert-jsjd/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/grand-media/image/K4A2937.jpg"
+  },
+  {
+    "tytul": "Koncert JSJD 2020 Live",
+    "data": "2020-08-06",
+    "plik": "aktualnosci/2020-08-06-koncert-jsjd-live-2020.md",
+    "stary_adres": "https://jednegoserca.pl/2020/koncert-jsjd-live-2020/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2017/06/ministerstwo_kultury.jpg"
+  },
+  {
+    "tytul": "Solidarność - Nauczyciele i wartości",
+    "data": "2020-08-05",
+    "plik": "aktualnosci/2020-08-05-solidarnosc-nauczyciele-i-wartosci.md",
+    "stary_adres": "https://jednegoserca.pl/2020/solidarnosc-nauczyciele-i-wartosci/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Koncert JSJD 2020 Online",
+    "data": "2020-06-11",
+    "plik": "aktualnosci/2020-06-11-premiera-koncertu-jsjd-2020-online.md",
+    "stary_adres": "https://jednegoserca.pl/2020/premiera-koncertu-jsjd-2020-online/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2017/06/ministerstwo_kultury.jpg"
+  },
+  {
+    "tytul": "Koncert JSJD 2020",
+    "data": "2020-05-04",
+    "plik": "aktualnosci/2020-05-04-koncert-jsjd-2020.md",
+    "stary_adres": "https://jednegoserca.pl/2020/koncert-jsjd-2020/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "6-8 marca - Warsztaty muzyczne",
+    "data": "2020-03-09",
+    "plik": "aktualnosci/2020-03-09-6-8-marca-warsztaty-muzyczne.md",
+    "stary_adres": "https://jednegoserca.pl/2020/6-8-marca-warsztaty-muzyczne/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Dla Niepodległej – Talent, Świadectwo, Koncert",
+    "data": "2020-03-06",
+    "plik": "aktualnosci/2020-03-06-dla-niepodleglej-talent-swiadectwo-koncert.md",
+    "stary_adres": "https://jednegoserca.pl/2020/dla-niepodleglej-talent-swiadectwo-koncert/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2019/12/logo_pl_skrocony_auto_640x640.png"
+  },
+  {
+    "tytul": "Zapraszamy na pielgrzymkę JSJD na Jasną Górę!",
+    "data": "2020-02-04",
+    "plik": "aktualnosci/2020-02-04-zapraszamy-na-pielgrzymke-jsjd-na-jasna-gore.md",
+    "stary_adres": "https://jednegoserca.pl/2020/zapraszamy-na-pielgrzymke-jsjd-na-jasna-gore/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Wieczór Kolęd z Rodziną JSJD - zdjęcia",
+    "data": "2020-01-28",
+    "plik": "aktualnosci/2020-01-28-wieczor-koled-z-rodzina-jsjd-zdjecia.md",
+    "stary_adres": "https://jednegoserca.pl/2020/wieczor-koled-z-rodzina-jsjd-zdjecia/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Transmisja - Kolędowanie Rodziny JSJD",
+    "data": "2020-01-26",
+    "plik": "aktualnosci/2020-01-26-transmisja-koledowanie-rodziny-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2020/transmisja-koledowanie-rodziny-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Zapraszamy na Kolędowanie z Rodziną JSJD!",
+    "data": "2020-01-09",
+    "plik": "aktualnosci/2020-01-09-zapraszamy-na-koledowanie-z-rodzina-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2020/zapraszamy-na-koledowanie-z-rodzina-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Jan Budziaszek uhonorowany przez Prezydenta RP Andrzeja Dudę",
+    "data": "2019-11-27",
+    "plik": "aktualnosci/2019-11-27-jan-budziaszek-uhonorowany-przez-prezydenta-rp-andrzeja-dude.md",
+    "stary_adres": "https://jednegoserca.pl/2019/jan-budziaszek-uhonorowany-przez-prezydenta-rp-andrzeja-dude/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Rzeszów zaśpiewał patriotycznie z Rodziną JSJD",
+    "data": "2019-11-12",
+    "plik": "aktualnosci/2019-11-12-rzeszow-zaspiewal-patriotycznie-z-rodzina-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2019/rzeszow-zaspiewal-patriotycznie-z-rodzina-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Koncert \"Na Imieniny\" w Filharmonii Podkarpackiej",
+    "data": "2019-11-08",
+    "plik": "aktualnosci/2019-11-08-koncert-na-imieniny-w-filharmonii-podkarpackiej.md",
+    "stary_adres": "https://jednegoserca.pl/2019/koncert-na-imieniny-w-filharmonii-podkarpackiej/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Za nami promocja płyty z Koncertu JSJD 2019",
+    "data": "2019-10-16",
+    "plik": "aktualnosci/2019-10-16-za-nami-promocja-plyty-z-koncertu-jsjd-2019.md",
+    "stary_adres": "https://jednegoserca.pl/2019/za-nami-promocja-plyty-z-koncertu-jsjd-2019/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Promocja Płyt JSJD 2019",
+    "data": "2019-09-23",
+    "plik": "aktualnosci/2019-09-23-promocja-plyt-jsjd-2019.md",
+    "stary_adres": "https://jednegoserca.pl/2019/promocja-plyt-jsjd-2019/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Głosuj na Koncert JSJD w Rzeszowskim Budżecie Obywatelskim 2020!",
+    "data": "2019-09-03",
+    "plik": "aktualnosci/2019-09-03-glosuj-na-koncert-jsjd-w-rzeszowskim-budzecie-obywatelskim-2020.md",
+    "stary_adres": "https://jednegoserca.pl/2019/glosuj-na-koncert-jsjd-w-rzeszowskim-budzecie-obywatelskim-2020/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2019/09/BUDZET-OBYWATELSKI-JSJD-2020.jpg"
+  },
+  {
+    "tytul": "Koncert \"Dziś idę walczyć, mamo!\" z JSJD",
+    "data": "2019-08-17",
+    "plik": "aktualnosci/2019-08-17-11865.md",
+    "stary_adres": "https://jednegoserca.pl/2019/11865/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Odbył się XVII Koncert JSJD",
+    "data": "2019-06-22",
+    "plik": "aktualnosci/2019-06-22-odbyl-sie-xvii-koncert-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2019/odbyl-sie-xvii-koncert-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Odprawa służb porządkowych JSJD",
+    "data": "2019-06-18",
+    "plik": "aktualnosci/2019-06-18-odprawa-sluzb-porzadkowych-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2019/odprawa-sluzb-porzadkowych-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Koncert \"Wsłuchiwać się w Papieża\" z Rodziną JSJD",
+    "data": "2019-06-03",
+    "plik": "aktualnosci/2019-06-03-koncert-wsluchiwac-sie-w-papieza-z-rodzina-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2019/koncert-wsluchiwac-sie-w-papieza-z-rodzina-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Zapraszamy na Koncert \"Wsłuchiwać się w Papieża\"",
+    "data": "2019-05-28",
+    "plik": "aktualnosci/2019-05-28-zapraszamy-na-koncert-wsluchiwac-sie-w-papieza.md",
+    "stary_adres": "https://jednegoserca.pl/2019/zapraszamy-na-koncert-wsluchiwac-sie-w-papieza/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2019/05/61424705_2741725245899213_5282715817375432704_n.jpg"
+  },
+  {
+    "tytul": "Za nami pierwsza próba chóru JSJD",
+    "data": "2019-05-14",
+    "plik": "aktualnosci/2019-05-14-za-nami-pierwsza-proba-choru-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2019/za-nami-pierwsza-proba-choru-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Zakończyły się przesłuchania do chóru",
+    "data": "2019-05-09",
+    "plik": "aktualnosci/2019-05-09-zakonczylismy-przesluchania-do-choru-na-tegoroczny-koncert-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2019/zakonczylismy-przesluchania-do-choru-na-tegoroczny-koncert-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Rekolekcje & Warsztaty JSJD",
+    "data": "2019-03-02",
+    "plik": "aktualnosci/2019-03-02-rekolekcje-i-warsztaty-jsjd-2.md",
+    "stary_adres": "https://jednegoserca.pl/2019/rekolekcje-i-warsztaty-jsjd-2/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Pielgrzymka na Jasną Górę i otwarcie skrzynki intencji",
+    "data": "2019-01-29",
+    "plik": "aktualnosci/2019-01-29-pielgrzymka-na-jasna-gore-i-otwarcie-skrzynki-intencji.md",
+    "stary_adres": "https://jednegoserca.pl/2019/pielgrzymka-na-jasna-gore-i-otwarcie-skrzynki-intencji/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Wieczór Kolęd z JSJD - zaproszenie",
+    "data": "2019-01-06",
+    "plik": "aktualnosci/2019-01-06-wieczor-koled-z-jsjd-zaproszenie.md",
+    "stary_adres": "https://jednegoserca.pl/2019/wieczor-koled-z-jsjd-zaproszenie/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Kalendarz wydarzeń JSJD",
+    "data": "2018-12-02",
+    "plik": "aktualnosci/2018-12-02-kalendarz-wydarzen-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2018/kalendarz-wydarzen-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Rzeszów znów Śpiewał Patriotycznie z Rodziną JSJD",
+    "data": "2018-11-12",
+    "plik": "aktualnosci/2018-11-12-rzeszow-spiewa-patriotycznie-z-rodzina-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2018/rzeszow-spiewa-patriotycznie-z-rodzina-jsjd/",
+    "zdjecie": "https://jednegoserca.pl/wp-content/uploads/2018/11/plakat-rzeszow-spiewa-patriotycznie-2018.jpg"
+  },
+  {
+    "tytul": "Odbył się II Międzynarodowy Kongres Europa Christi",
+    "data": "2018-10-19",
+    "plik": "aktualnosci/2018-10-19-odbyl-sie-ii-miedzynarodowy-kongres-europa-christi.md",
+    "stary_adres": "https://jednegoserca.pl/2018/odbyl-sie-ii-miedzynarodowy-kongres-europa-christi/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Promocja płyty Jednego Serca Jednego Ducha 2018",
+    "data": "2018-10-15",
+    "plik": "aktualnosci/2018-10-15-promocja-plyty-jsjd-2018.md",
+    "stary_adres": "https://jednegoserca.pl/2018/promocja-plyty-jsjd-2018/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "II Międzynarodowy Kongres Ruchu \"Europa Christi\" - 15-16 października",
+    "data": "2018-09-13",
+    "plik": "aktualnosci/2018-09-13-ii-miedzynarodowy-kongres-ruchu-europa-christi-15-16-pazdziernika.md",
+    "stary_adres": "https://jednegoserca.pl/2018/ii-miedzynarodowy-kongres-ruchu-europa-christi-15-16-pazdziernika/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Festiwal Psalmów Dawidowych z JSJD",
+    "data": "2018-08-18",
+    "plik": "aktualnosci/2018-08-18-festiwal-psalmow-dawidowych-z-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2018/festiwal-psalmow-dawidowych-z-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Festiwal Muzyki Pozytywnej T3 - zaproszenie",
+    "data": "2018-06-20",
+    "plik": "aktualnosci/2018-06-20-festiwal-muzyki-pozytywnej-t3-zaproszenie.md",
+    "stary_adres": "https://jednegoserca.pl/2018/festiwal-muzyki-pozytywnej-t3-zaproszenie/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "31 maja odbył się XVI Koncert JSJD w Rzeszowie!",
+    "data": "2018-06-01",
+    "plik": "aktualnosci/2018-06-01-31-maja-odbyl-sie-xvi-koncert-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2018/31-maja-odbyl-sie-xvi-koncert-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Jan Budziaszek w programie TVP1 Ocaleni",
+    "data": "2018-05-21",
+    "plik": "aktualnosci/2018-05-21-jan-budziaszek-w-programie-tvp1-ocaleni.md",
+    "stary_adres": "https://jednegoserca.pl/2018/jan-budziaszek-w-programie-tvp1-ocaleni/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Zagłosuj na JSJD w Rzeszowskim Budżecie Obywatelskim",
+    "data": "2018-05-15",
+    "plik": "aktualnosci/2018-05-15-zaglosuj-na-jsjd-w-rzeszowskim-budzecie-obywatelskim.md",
+    "stary_adres": "https://jednegoserca.pl/2018/zaglosuj-na-jsjd-w-rzeszowskim-budzecie-obywatelskim/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Rekolekcje i warsztaty JSJD",
+    "data": "2018-03-11",
+    "plik": "aktualnosci/2018-03-11-rekolekcje-i-warsztaty-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2018/rekolekcje-i-warsztaty-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Droga Krzyżowa z Rodziną JSJD",
+    "data": "2018-03-09",
+    "plik": "aktualnosci/2018-03-09-droga-krzyzowa-z-rodzina-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2018/droga-krzyzowa-z-rodzina-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Rekolekcje na Ukrainie z grupą JSJD",
+    "data": "2018-02-25",
+    "plik": "aktualnosci/2018-02-25-rekolekcje-na-ukrainie-z-grupa-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2018/rekolekcje-na-ukrainie-z-grupa-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Pielgrzymka na Jasną Górę",
+    "data": "2018-02-11",
+    "plik": "aktualnosci/2018-02-11-pielgrzymka-na-jasna-gore.md",
+    "stary_adres": "https://jednegoserca.pl/2018/pielgrzymka-na-jasna-gore/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Kolędowanie z Rodziną JSJD",
+    "data": "2018-01-28",
+    "plik": "aktualnosci/2018-01-28-koledowanie-z-rodzina-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2018/koledowanie-z-rodzina-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Koncert „Świadek Wolności” w Nowym Targu",
+    "data": "2017-12-20",
+    "plik": "aktualnosci/2017-12-20-koncert-swiadek-wolnosci-z-rodzina-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2017/koncert-swiadek-wolnosci-z-rodzina-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Koncert „Rzeszów śpiewa patriotycznie”",
+    "data": "2017-11-12",
+    "plik": "aktualnosci/2017-11-12-koncert-rzeszow-spiewa-patriotycznie.md",
+    "stary_adres": "https://jednegoserca.pl/2017/koncert-rzeszow-spiewa-patriotycznie/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Promocja płyty Jednego Serca Jednego Ducha 2017",
+    "data": "2017-10-15",
+    "plik": "aktualnosci/2017-10-15-promocja-plyty-jednego-serca-jednego-ducha-2017.md",
+    "stary_adres": "https://jednegoserca.pl/2017/promocja-plyty-jednego-serca-jednego-ducha-2017/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Widowisko „Świadek Wolności” w Warszawie z Rodziną JSJD",
+    "data": "2017-09-23",
+    "plik": "aktualnosci/2017-09-23-widowisko-swiadek-wolnosci-w-warszawie-z-rodzina-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2017/widowisko-swiadek-wolnosci-w-warszawie-z-rodzina-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Festyn Dobroczynny w Hołdzie Prześladowanym Chrześcijanom",
+    "data": "2017-09-03",
+    "plik": "aktualnosci/2017-09-03-rodzina-jsjd-na-festynie-dobroczynnym-w-holdzie-przesladowanym-chrzescijanom.md",
+    "stary_adres": "https://jednegoserca.pl/2017/rodzina-jsjd-na-festynie-dobroczynnym-w-holdzie-przesladowanym-chrzescijanom/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "300-lecie Koronacji Obrazu Jasnogórskiego z Rodziną JSJD",
+    "data": "2017-08-26",
+    "plik": "aktualnosci/2017-08-26-300-lecie-koronacji-obrazu-jasnogorskiego-z-rodzina-jsjd.md",
+    "stary_adres": "https://jednegoserca.pl/2017/300-lecie-koronacji-obrazu-jasnogorskiego-z-rodzina-jsjd/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Koncert Jednego Serca Jednego Ducha w Rytwianach",
+    "data": "2017-06-17",
+    "plik": "aktualnosci/2017-06-17-koncert-jednego-serca-jednego-ducha-w-rytwianach.md",
+    "stary_adres": "https://jednegoserca.pl/2017/koncert-jednego-serca-jednego-ducha-w-rytwianach/",
+    "zdjecie": null
+  },
+  {
+    "tytul": "Koncert JSJD po raz piętnasty w Rzeszowie!",
+    "data": "2017-06-15",
+    "plik": "aktualnosci/2017-06-15-koncert-jednego-serca-jednego-ducha-po-raz-pietnasty-w-rzeszowie.md",
+    "stary_adres": "https://jednegoserca.pl/2017/koncert-jednego-serca-jednego-ducha-po-raz-pietnasty-w-rzeszowie/",
+    "zdjecie": null
+  }
+]
