@@ -1,0 +1,16 @@
+[
+ {"pl": "Koncert JSJD (\\d{4}): płyta CD", "en": "JSJD Concert \\1: CD", "de": "JSJD-Konzert \\1: CD", "es": "Concierto JSJD \\1: CD"},
+ {"pl": "Koncert JSJD (\\d{4}): płyta DVD", "en": "JSJD Concert \\1: DVD", "de": "JSJD-Konzert \\1: DVD", "es": "Concierto JSJD \\1: DVD"},
+ {"pl": "Koncert JSJD (\\d{4}): płyta CD \\+ DVD", "en": "JSJD Concert \\1: CD + DVD", "de": "JSJD-Konzert \\1: CD + DVD", "es": "Concierto JSJD \\1: CD + DVD"},
+ {"pl": "JSJD (\\d{4}): pendrive MP3 \\+ wideo", "en": "JSJD \\1: USB drive, MP3 + video", "de": "JSJD \\1: USB-Stick, MP3 + Video", "es": "JSJD \\1: memoria USB, MP3 + vídeo"},
+ {"pl": "Transmisja live, Koncert JSJD (\\d{4})", "en": "Live stream, JSJD Concert \\1", "de": "Livestream, JSJD-Konzert \\1", "es": "Retransmisión en directo, Concierto JSJD \\1"},
+ {"pl": "Koncert JSJD (\\d{4}) · transmisja live", "en": "JSJD Concert \\1 · live stream", "de": "JSJD-Konzert \\1 · Livestream", "es": "Concierto JSJD \\1 · en directo"},
+ {"pl": "Koncert JSJD (\\d{4})", "en": "JSJD Concert \\1", "de": "JSJD-Konzert \\1", "es": "Concierto JSJD \\1"},
+ {"pl": "Koncert (\\d{4})", "en": "Concert \\1", "de": "Konzert \\1", "es": "Concierto \\1"},
+ {"pl": "Edycja (\\d{4})", "en": "\\1 edition", "de": "Ausgabe \\1", "es": "Edición \\1"},
+ {"pl": "(CD|DVD|Pendrive) (\\d{4})", "en": "\\1 \\2", "de": "\\1 \\2", "es": "\\1 \\2"},
+ {"pl": "sł\\. ([^.,:;]+(?: OP| OSU)?)", "en": "Lyrics: \\1", "de": "Text: \\1", "es": "Letra: \\1"},
+ {"pl": "PDF · ([\\d,]+) (KB|MB)", "en": "PDF · \\1 \\2", "de": "PDF · \\1 \\2", "es": "PDF · \\1 \\2"},
+ {"pl": "MP3 · ([\\d,]+) (KB|MB)", "en": "MP3 · \\1 \\2", "de": "MP3 · \\1 \\2", "es": "MP3 · \\1 \\2"},
+ {"pl": "(\\d+,\\d\\d) zł", "en": "\\1 zł", "de": "\\1 zł", "es": "\\1 zł"}
+]
