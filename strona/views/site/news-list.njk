@@ -1,0 +1,11 @@
+{% extends "site/layout.njk" %}
+{% from "site/macros.njk" import newsCard %}
+{% block content %}
+{% include "partials/page-hero.njk" %}
+<section class="sec sec-tint">
+  <div class="wrap">
+    <div class="cards3">{% for p in posts %}{{ newsCard(p, null, lang, url, t) }}{% else %}<p>{{ t('news.none') }}</p>{% endfor %}</div>
+    {% include "partials/pager.njk" %}
+  </div>
+</section>
+{% endblock %}

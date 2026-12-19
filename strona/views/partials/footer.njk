@@ -1,0 +1,48 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+        <div class="ft-brand"><img src="/static/img/logo-kolo.jpg" alt="{{ t('site.logoAlt') }}" width="72" height="72"><p>Jednego Serca<br>Jednego Ducha</p></div>
+        <p>{{ t('footer.about') }}</p>
+        <p><span class="ft-accent">{{ t('footer.next') }}:</span> {{ settings.concert_date | date(lang) }}<br>{{ settings.concert_place }}</p>
+        <div class="ft-social">
+          {% if settings.social_facebook %}<a href="{{ settings.social_facebook }}" aria-label="Facebook">{{ icon('facebook') | safe }}</a>{% endif %}
+          {% if settings.social_instagram %}<a href="{{ settings.social_instagram }}" aria-label="Instagram">{{ icon('instagram') | safe }}</a>{% endif %}
+          {% if settings.social_youtube %}<a href="{{ settings.social_youtube }}" aria-label="YouTube">{{ icon('youtube', 26) | safe }}</a>{% endif %}
+        </div>
+      </div>
+      <div>
+        <p class="ft-head">{{ t('footer.foundation') }}</p>
+        <p>{{ settings.foundation_name }}</p>
+        <p>{{ settings.address | nl2br | safe }}</p>
+        <a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a>
+        <p>KRS {{ settings.krs }}{% if settings.nip %} · NIP {{ settings.nip }}{% endif %}</p>
+        {% if settings.bank_account %}<p>{{ settings.bank_account }}</p>{% endif %}
+      </div>
+      <div>
+        <p class="ft-head">{{ t('footer.organizers') }}</p>
+        {% if settings.organizers %}<p>{{ settings.organizers | nl2br | safe }}</p>{% endif %}
+        <p><span class="ft-accent">{{ t('footer.choir') }}</span><br><a href="mailto:{{ settings.choir_email }}">{{ settings.choir_email }}</a></p>
+        <a href="{{ url('/kontakt') }}">{{ t('footer.allContacts') }} ↗</a>
+      </div>
+      <div class="ft-links">
+        <p class="ft-head">{{ t('footer.onSite') }}</p>
+        <a href="{{ url('/aktualnosci') }}">{{ t('nav.news') }}</a>
+        <a href="{{ url('/koncert') }}">{{ t('nav.concert') }}: {{ t('nav.history') | lower }}</a>
+        <a href="{{ url('/ludzie') }}">{{ t('nav.people') }}</a>
+        <a href="{{ url('/dolacz') }}">{{ t('nav.join') }}</a>
+        <a href="{{ url('/wesprzyj') }}">{{ t('nav.support') }}</a>
+        <a href="{{ url('/wydarzenia') }}">{{ t('nav.events') }}</a>
+        <a href="{{ url('/transmisja') }}">{{ t('nav.live') }}</a>
+        <a href="{{ url('/plyty') }}">{{ t('nav.music') }}</a>
+        <a href="{{ url('/sklep') }}">{{ t('nav.shop') }}</a>
+      </div>
+    </div>
+    <p class="ft-big" aria-hidden="true">Jednego Serca Jednego Ducha</p>
+    <div class="ft-bottom">
+      <span>© 2003–{{ currentYear }} {{ settings.foundation_name }}{% if settings.publisher %} · {{ t('footer.publisher') }}: {{ settings.publisher }}{% endif %}</span>
+      <span><a href="{{ url('/polityka-prywatnosci') }}">{{ t('footer.privacy') }}</a><a href="{{ url('/regulamin-sklepu') }}">{{ t('footer.terms') }}</a><a href="/panel">{{ t('footer.panel') }}</a></span>
+    </div>
+  </div>
+  <button type="button" class="to-top" aria-label="{{ t('footer.top') }}">{{ icon('up') | safe }}</button>
+</footer>

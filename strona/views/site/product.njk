@@ -1,0 +1,26 @@
+{% extends "site/layout.njk" %}
+{% block content %}
+<section class="sec product-page">
+  <div class="wrap product-grid">
+    <div class="product-photo">{% if p.media %}<img src="{{ p.media | img('lg') }}" alt="">{% elif p.image_url %}<img src="{{ p.image_url }}" alt="">{% else %}<span class="card-ph"></span>{% endif %}</div>
+    <div>
+      <p class="kicker"><a href="{{ url('/sklep') }}?kategoria={{ p.category }}">{{ t('shop.cat.' + (p.category or 'muzyka')) }}</a>{% if p.year %} · {{ p.year }}{% endif %}</p>
+      <h1 class="h-xl">{{ p.name | pick(lang) }}</h1>
+      <p class="h-lg price">{{ p.price | money }}</p>
+      {% if p.stock != null and p.stock <= 0 %}<p class="notice">{{ t('shop.soldOut') }}</p>
+      {% elif settings.shop_open %}
+      <form method="post" action="{{ url('/koszyk/dodaj') }}" class="add-form">
+        <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="id" value="{{ p.id }}">
+        <label>{{ t('cart.qty') }} <input type="number" name="qty" value="1" min="1" max="{{ p.stock if p.stock != null else 99 }}"></label>
+        <button class="btn btn-blue btn-lg" type="submit">{{ t('shop.add') }}</button>
+      </form>
+      {% endif %}
+      <div class="prose">{{ p.description | pick(lang) | safe }}</div>
+      <p class="muted">{{ t('shop.supports') }}</p>
+    </div>
+  </div>
+</section>
+{% if related.length %}
+<section class="sec sec-tint"><div class="wrap"><p class="kicker">{{ t('shop.related') }}</p><div class="products">{% for p in related %}{% include "partials/product-card.njk" %}{% endfor %}</div></div></section>
+{% endif %}
+{% endblock %}

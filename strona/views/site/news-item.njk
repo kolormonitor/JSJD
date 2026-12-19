@@ -1,0 +1,17 @@
+{% extends "site/layout.njk" %}
+{% from "site/macros.njk" import newsCard %}
+{% block content %}
+<article>
+  <section class="page-hero{% if post.media %} has-img{% endif %}"{% if post.media %} style="background-image:linear-gradient(180deg,rgba(0,40,120,.35),rgba(0,40,120,.85)),url('{{ post.media | img('lg') }}')"{% endif %}>
+    <div class="wrap"><p class="kicker kicker-light">{{ post.published_at | date(lang) }}</p><h1 class="h-xxl">{{ post.title | pick(lang) }}</h1>{% if post.lead | pick(lang) %}<p class="lead-light">{{ post.lead | pick(lang) }}</p>{% endif %}</div>
+  </section>
+  <section class="sec"><div class="wrap prose">
+    {% if not post.media and post.image_url %}<p><img src="{{ post.image_url }}" alt=""></p>{% endif %}
+    {{ post.body | pick(lang) | safe }}
+    <p><a class="more" href="{{ url('/aktualnosci') }}">← {{ t('news.back') }}</a></p>
+  </div></section>
+</article>
+{% if more.length %}
+<section class="sec sec-tint"><div class="wrap"><p class="kicker">{{ t('news.more') }}</p><div class="cards3">{% for p in more %}{{ newsCard(p, null, lang, url, t) }}{% endfor %}</div></div></section>
+{% endif %}
+{% endblock %}
