@@ -191,3 +191,14 @@ test('sklep: koszyk, zamówienie, stan magazynowy, anulowanie', async () => {
   await adm.post(`/panel/zamowienia/${order.id}`).type('form').send({ _csrf: c2, status: 'cancelled' });
   assert.strictEqual((await db('products').where('id', pid).first()).stock, 3, 'anulowanie zwraca towar');
 });
+
+test('wersja testowa zamknięta hasłem', async () => {
+  process.env.SITE_PASSWORD = 'tajne-haslo';
+  const locked = createApp({ sessionStore: new session.MemoryStore() });
+  delete process.env.SITE_PASSWORD;
+  assert.strictEqual((await request(locked).get('/')).status, 401);
+  assert.strictEqual((await request(locked).get('/').auth('x', 'zle')).status, 401);
+  const ok = await request(locked).get('/').auth('jsjd', 'tajne-haslo');
+  assert.strictEqual(ok.status, 200);
+  assert.strictEqual(ok.headers['x-robots-tag'], 'noindex, nofollow');
+});

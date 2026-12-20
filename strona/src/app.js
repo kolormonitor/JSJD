@@ -115,6 +115,18 @@ function createApp({ sessionStore } = {}) {
 
   app.get('/health', (req, res) => res.json({ ok: true }));
 
+  // Wersja testowa: SITE_PASSWORD w .env zamyka całą stronę hasłem i ukrywa ją przed Google.
+  const sitePassword = process.env.SITE_PASSWORD;
+  if (sitePassword) {
+    app.use((req, res, next) => {
+      res.set('X-Robots-Tag', 'noindex, nofollow');
+      const [, b64] = String(req.get('authorization') || '').split(' ');
+      const pass = b64 ? Buffer.from(b64, 'base64').toString().split(':').slice(1).join(':') : '';
+      if (pass && Buffer.byteLength(pass) === Buffer.byteLength(sitePassword) && crypto.timingSafeEqual(Buffer.from(pass), Buffer.from(sitePassword))) return next();
+      res.set('WWW-Authenticate', 'Basic realm="Wersja testowa JSJD"').status(401).send('Wersja testowa strony JSJD. Podaj hasło (dowolny login).');
+    });
+  }
+
   app.use('/panel', require('./routes/panel'));
 
   // --- Wersje językowe: /en/..., /de/..., /es/... ---

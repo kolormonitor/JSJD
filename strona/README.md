@@ -62,6 +62,13 @@ Dokładne nazwy pozycji w menu mogą się nieco różnić.
    Opcja `--pobierz-zdjecia` kopiuje zdjęcia wpisów i produktów ze starej strony do biblioteki, żeby nie zniknęły po jej wyłączeniu.
 7. **SSL.** DirectAdmin → *SSL Certificates* → Let's Encrypt dla domeny.
 
+### Wersja testowa przed startem
+
+Tę samą instrukcję można najpierw wykonać na subdomenie, np. `test.jednegoserca.pl`
+(DirectAdmin → *Subdomain Management*), z osobną bazą danych. W `.env` wersji testowej ustaw
+`SITE_PASSWORD=...`: przeglądarka zapyta wtedy o hasło (login dowolny), a Google nie zindeksuje strony.
+Po akceptacji drugą aplikację stawia się na głównej domenie z pustym `SITE_PASSWORD`.
+
 Baza tworzy się sama przy pierwszym starcie (migracje w `migrations/`). Po aktualizacji kodu wystarczy *Run NPM Install* i *Restart*.
 
 ## Struktura
