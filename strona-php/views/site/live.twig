@@ -1,0 +1,26 @@
+{% extends "site/layout.twig" %}
+{% block content %}
+{% include "partials/page-hero.twig" %}
+<section class="sec">
+  <div class="wrap">
+    {% if settings.live_youtube %}
+    <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/{{ settings.live_youtube }}?rel=0" title="{{ t('nav.live') }}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    {% else %}
+    <div class="live-wait"><p class="h-lg">{{ t('live.next', { date: settings.concert_date |fdate(lang), time: settings.concert_date | time }) }}</p></div>
+    {% endif %}
+    {% if f('body') %}<div class="prose">{{ f('body') |raw }}</div>{% endif %}
+  </div>
+</section>
+{% if archive|length %}
+<section class="sec sec-tint">
+  <div class="wrap">
+    <h2 class="h-xl">{{ t('live.archive') }}</h2>
+    {% if f('archive') %}<p class="lead">{{ f('archive') }}</p>{% endif %}
+    <div class="yt-grid yt-grid-even">
+      {% for v in archive %}<a class="yt" href="https://www.youtube.com/watch?v={{ v.youtube_id }}" data-yt="{{ v.youtube_id }}"><span class="yt-thumb"><img src="https://i.ytimg.com/vi/{{ v.youtube_id }}/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></span><span class="yt-title">{{ v.title | pick(lang) }}</span></a>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% include "partials/yt-modal.twig" %}
+{% endblock %}

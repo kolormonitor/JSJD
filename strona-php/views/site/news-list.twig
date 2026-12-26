@@ -1,0 +1,11 @@
+{% extends "site/layout.twig" %}
+{% from "site/macros.twig" import newsCard %}
+{% block content %}
+{% include "partials/page-hero.twig" %}
+<section class="sec sec-tint">
+  <div class="wrap">
+    <div class="cards3">{% for p in posts %}{{ newsCard(p, null, lang, url, t) }}{% else %}<p>{{ t('news.none') }}</p>{% endfor %}</div>
+    {% include "partials/pager.twig" %}
+  </div>
+</section>
+{% endblock %}

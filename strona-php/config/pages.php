@@ -1,0 +1,78 @@
+<?php
+// Strony edytowane w panelu (dział „Strony”).
+// Każda strona ma wspólne pola (tytuł, zajawka, zdjęcie u góry, treść, SEO),
+// a niektóre szablony mają pola dodatkowe, np. strona główna ma slider i teksty sekcji.
+
+$COMMON = [
+  ['name' => 'lead', 'label' => 'Zajawka pod tytułem', 'type' => 'textarea', 'i18n' => true],
+  ['name' => 'hero', 'label' => 'Zdjęcie u góry strony', 'type' => 'image'],
+  ['name' => 'body', 'label' => 'Treść', 'type' => 'richtext', 'i18n' => true],
+];
+
+$TEMPLATES = [
+  'home' => [
+    'label' => 'Strona główna',
+    'fields' => [
+      ['group' => 'Slider na górze'],
+      ['name' => 'slider', 'label' => 'Zdjęcia slidera (kolejność losowana przy każdym otwarciu strony)', 'type' => 'images'],
+      ['name' => 'marquee', 'label' => 'Pasek przewijany (hasła oddzielone średnikiem)', 'type' => 'text', 'i18n' => true],
+      ['group' => 'Sekcje (puste pole = tekst domyślny)'],
+      ['name' => 'news_label', 'label' => 'Aktualności: podpis sekcji', 'type' => 'text', 'i18n' => true],
+      ['name' => 'events_title', 'label' => 'Wydarzenia: nagłówek', 'type' => 'text', 'i18n' => true],
+      ['name' => 'live_title', 'label' => 'Transmisja: nagłówek', 'type' => 'text', 'i18n' => true],
+      ['name' => 'live_text', 'label' => 'Transmisja: tekst', 'type' => 'text', 'i18n' => true],
+      ['name' => 'live_image', 'label' => 'Transmisja: zdjęcie w tle', 'type' => 'image'],
+      ['name' => 'albums_title', 'label' => 'Płyty: nagłówek', 'type' => 'text', 'i18n' => true],
+      ['name' => 'listen_title', 'label' => 'Posłuchaj: nagłówek', 'type' => 'text', 'i18n' => true],
+      ['name' => 'listen_text', 'label' => 'Posłuchaj: tekst', 'type' => 'textarea', 'i18n' => true],
+      ['name' => 'join_title', 'label' => 'Dołącz: nagłówek', 'type' => 'text', 'i18n' => true],
+      ['name' => 'join_text', 'label' => 'Dołącz: tekst', 'type' => 'textarea', 'i18n' => true],
+      ['name' => 'join_image', 'label' => 'Dołącz: zdjęcie', 'type' => 'image'],
+      ['name' => 'support_title', 'label' => 'Wesprzyj: nagłówek', 'type' => 'text', 'i18n' => true],
+      ['name' => 'support_text', 'label' => 'Wesprzyj: tekst', 'type' => 'textarea', 'i18n' => true],
+      ['name' => 'newsletter_title', 'label' => 'Zapisy na wiadomości: nagłówek', 'type' => 'text', 'i18n' => true],
+    ],
+    'common' => false,
+ ],
+  'content' => ['label' => 'Zwykła strona', 'fields' => []],
+  'listing' => ['label' => 'Strona z listą (aktualności, wydarzenia, sklep…)', 'fields' => []],
+  'join' => [
+    'label' => 'Dołącz',
+    'fields' => [
+      ['name' => 'choir_text', 'label' => 'Kafelek Chór: opis', 'type' => 'textarea', 'i18n' => true],
+      ['name' => 'choir_image', 'label' => 'Kafelek Chór: zdjęcie', 'type' => 'image'],
+      ['name' => 'orchestra_text', 'label' => 'Kafelek Orkiestra: opis', 'type' => 'textarea', 'i18n' => true],
+      ['name' => 'orchestra_image', 'label' => 'Kafelek Orkiestra: zdjęcie', 'type' => 'image'],
+      ['name' => 'volunteer_text', 'label' => 'Kafelek Wolontariusz: opis', 'type' => 'textarea', 'i18n' => true],
+      ['name' => 'volunteer_image', 'label' => 'Kafelek Wolontariusz: zdjęcie', 'type' => 'image'],
+    ],
+ ],
+  'live' => [
+    'label' => 'Transmisja',
+    'fields' => [['name' => 'archive', 'label' => 'Archiwum: tekst nad listą transmisji', 'type' => 'textarea', 'i18n' => true]],
+ ],
+];
+
+// Strony, które istnieją zawsze (mają stały adres i własny układ). Pozostałe można dodawać i usuwać.
+$SYSTEM_PAGES = [
+  ['slug' => 'home', 'template' => 'home', 'title' => 'Strona główna'],
+  ['slug' => 'aktualnosci', 'template' => 'listing', 'title' => 'Aktualności'],
+  ['slug' => 'wydarzenia', 'template' => 'listing', 'title' => 'Wydarzenia'],
+  ['slug' => 'koncert', 'template' => 'content', 'title' => 'Historia koncertu'],
+  ['slug' => 'ludzie', 'template' => 'listing', 'title' => 'Ludzie koncertu'],
+  ['slug' => 'reportaze', 'template' => 'listing', 'title' => 'Filmy o koncercie'],
+  ['slug' => 'dolacz', 'template' => 'join', 'title' => 'Dołącz do rodziny JSJD'],
+  ['slug' => 'wesprzyj', 'template' => 'content', 'title' => 'Wesprzyj koncert'],
+  ['slug' => 'transmisja', 'template' => 'live', 'title' => 'Transmisja na żywo'],
+  ['slug' => 'plyty', 'template' => 'listing', 'title' => 'Płyty muzyczne'],
+  ['slug' => 'teksty', 'template' => 'content', 'title' => 'Teksty pieśni'],
+  ['slug' => 'nuty', 'template' => 'content', 'title' => 'Nuty'],
+  ['slug' => 'utwory', 'template' => 'listing', 'title' => 'Utwory wideo'],
+  ['slug' => 'galeria', 'template' => 'listing', 'title' => 'Galeria'],
+  ['slug' => 'sklep', 'template' => 'listing', 'title' => 'Sklep'],
+  ['slug' => 'kontakt', 'template' => 'content', 'title' => 'Kontakt'],
+  ['slug' => 'polityka-prywatnosci', 'template' => 'content', 'title' => 'Polityka prywatności'],
+  ['slug' => 'regulamin-sklepu', 'template' => 'content', 'title' => 'Regulamin sklepu'],
+];
+
+return ['COMMON' => $COMMON, 'TEMPLATES' => $TEMPLATES, 'SYSTEM_PAGES' => $SYSTEM_PAGES];

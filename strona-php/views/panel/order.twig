@@ -1,0 +1,25 @@
+{% extends "panel/layout.twig" %}
+{% from "panel/macros.twig" import header %}
+{% block main %}
+{{ header('Zamówienia', title, (order.created_at |fdate('pl')) ~ ' · ' ~ (order.total | money), '<a class="pn-btn" href="/panel/zamowienia">← Lista</a>') }}
+<div class="pn-edit">
+  <div class="pn-card">
+    <table class="pn-tbl"><thead><tr><th>Produkt</th><th>Cena</th><th>Ilość</th><th>Razem</th></tr></thead>
+    <tbody>{% for i in items %}<tr><td>{{ i.name }}</td><td>{{ i.price | money }}</td><td>{{ i.qty }}</td><td>{{ (i.price * i.qty) | money }}</td></tr>{% endfor %}
+    <tr><td colspan="3">Dostawa: {{ order.shipping }}</td><td>{{ order.shipping_cost | money }}</td></tr>
+    <tr><td colspan="3"><b>Do zapłaty</b> ({{ order.payment }})</td><td><b>{{ order.total | money }}</b></td></tr></tbody></table>
+    <p class="pn-box-title">Klient</p>
+    <p>{{ order.name }}<br><a href="mailto:{{ order.email }}">{{ order.email }}</a> · {{ order.phone }}<br>{{ order.street }}<br>{{ order.zip }} {{ order.city }}, {{ order.country }}</p>
+    {% if order.notes %}<p class="pn-box-title">Uwagi</p><p>{{ order.notes }}</p>{% endif %}
+  </div>
+  <aside class="pn-card pn-side-box">
+    <p class="pn-box-title">Status</p>
+    <form method="post"><input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+      <select class="pn-in" name="status">{% for st in statuses %}<option value="{{ st[0] }}"{% if order.status == st[0] %} selected{% endif %}>{{ st[1] }}</option>{% endfor %}</select>
+      <label class="pn-check"><input type="checkbox" name="notify" checked> Wyślij klientowi e-mail o zmianie</label>
+      <button class="pn-btn pn-btn-primary" type="submit">Zmień status</button>
+    </form>
+    <p class="pn-hint">Anulowanie zwraca produkty na stan magazynowy.</p>
+  </aside>
+</div>
+{% endblock %}

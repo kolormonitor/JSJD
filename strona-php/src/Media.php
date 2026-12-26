@@ -1,0 +1,188 @@
+<?php
+declare(strict_types=1);
+
+namespace Jsjd;
+
+/**
+ * Zdjęcia: oryginał zostaje w storage/originals, a na stronę trafiają trzy rozmiary WebP
+ * (lg 2400 px, md 1200 px, sm 480 px) w public_html/uploads/media.
+ * Używa Imagick, jeśli serwer go ma, a w przeciwnym razie GD.
+ */
+final class Media
+{
+    public const SIZES = ['lg' => 2400, 'md' => 1200, 'sm' => 480];
+
+    public static function mediaDir(): string
+    {
+        return Env::get('UPLOAD_DIR', PUBLIC_DIR . '/uploads') . '/media';
+    }
+
+    public static function originalsDir(): string
+    {
+        return Env::get('ORIGINALS_DIR', APP_ROOT . '/storage/originals');
+    }
+
+    public static function url(?array $media, string $size = 'lg'): string
+    {
+        if (!$media || empty($media['file'])) {
+            return '';
+        }
+        return '/uploads/media/' . $media['file'] . '-' . $size . '.webp';
+    }
+
+    public static function slugName(?string $name): string
+    {
+        return Util::slugify((string) $name, 60) ?: 'zdjecie';
+    }
+
+    /**
+     * Zamienia wgrany plik na rozmiary do strony.
+     * @return array{file: string, width: int, height: int}
+     */
+    public static function process(string $path, string $originalName): array
+    {
+        @ini_set('memory_limit', '1024M');
+        @set_time_limit(300);
+        $info = @getimagesize($path);
+        if (!$info || empty($info[0])) {
+            throw new \RuntimeException('To nie jest obraz.');
+        }
+        foreach ([self::mediaDir(), self::originalsDir()] as $d) {
+            if (!is_dir($d)) {
+                mkdir($d, 0775, true);
+            }
+        }
+        $base = self::slugName($originalName) . '-' . bin2hex(random_bytes(4));
+        $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION)) ?: 'jpg';
+        $ext = preg_match('/^[a-z0-9]{2,5}$/', $ext) ? $ext : 'jpg';
+        copy($path, self::originalsDir() . "/$base.$ext");
+
+        $dims = class_exists(\Imagick::class) ? self::withImagick($path, $base) : self::withGd($path, $base, $info);
+        return ['file' => $base, 'width' => $dims[0], 'height' => $dims[1]];
+    }
+
+    /** @return array{0:int,1:int} */
+    private static function withImagick(string $path, string $base): array
+    {
+        $img = new \Imagick();
+        $img->setOption('jpeg:size', '4800x4800');
+        $img->readImage($path);
+        $img = $img->coalesceImages()->getImage();
+        if (method_exists($img, 'autoOrient')) {
+            $img->autoOrient();
+        }
+        $img->setImageColorspace(\Imagick::COLORSPACE_SRGB);
+        $w = $img->getImageWidth();
+        $h = $img->getImageHeight();
+        $origW = $w;
+        $origH = $h;
+        foreach (self::SIZES as $size => $max) {
+            $c = clone $img;
+            if ($w > $max || $h > $max) {
+                $c->thumbnailImage($max, $max, true);
+            }
+            $c->stripImage();
+            $c->setImageFormat('webp');
+            $c->setImageCompressionQuality($size === 'sm' ? 75 : 82);
+            $c->writeImage(self::mediaDir() . "/$base-$size.webp");
+            $c->destroy();
+        }
+        $img->destroy();
+        return [$origW, $origH];
+    }
+
+    /** @return array{0:int,1:int} */
+    private static function withGd(string $path, string $base, array $info): array
+    {
+        if (!function_exists('imagewebp')) {
+            throw new \RuntimeException('Serwer nie obsługuje zapisu zdjęć WebP (brak GD z WebP).');
+        }
+        $src = match ($info[2]) {
+            IMAGETYPE_JPEG => imagecreatefromjpeg($path),
+            IMAGETYPE_PNG => imagecreatefrompng($path),
+            IMAGETYPE_GIF => imagecreatefromgif($path),
+            IMAGETYPE_WEBP => imagecreatefromwebp($path),
+            IMAGETYPE_BMP => imagecreatefrombmp($path),
+            default => false,
+        };
+        if (!$src) {
+            throw new \RuntimeException('Nie udało się odczytać zdjęcia. Wgraj JPG, PNG albo WebP.');
+        }
+        if ($info[2] === IMAGETYPE_JPEG && function_exists('exif_read_data')) {
+            $exif = @exif_read_data($path);
+            $o = (int) ($exif['Orientation'] ?? 1);
+            $rot = [3 => 180, 6 => -90, 8 => 90][$o] ?? 0;
+            if ($rot) {
+                $r = imagerotate($src, $rot, 0);
+                if ($r) {
+                    imagedestroy($src);
+                    $src = $r;
+                }
+            }
+        }
+        $w = imagesx($src);
+        $h = imagesy($src);
+        imagepalettetotruecolor($src);
+        imagealphablending($src, true);
+        imagesavealpha($src, true);
+        // Od największego do najmniejszego: każdy mniejszy rozmiar powstaje z poprzedniego (mniej pamięci).
+        $cur = $src;
+        foreach (self::SIZES as $size => $max) {
+            $scale = min(1, $max / max($w, $h));
+            $nw = max(1, (int) round($w * $scale));
+            $nh = max(1, (int) round($h * $scale));
+            if ($nw !== imagesx($cur)) {
+                $dst = imagecreatetruecolor($nw, $nh);
+                imagealphablending($dst, false);
+                imagesavealpha($dst, true);
+                imagecopyresampled($dst, $cur, 0, 0, 0, 0, $nw, $nh, imagesx($cur), imagesy($cur));
+                if ($cur !== $src) {
+                    imagedestroy($cur);
+                } else {
+                    imagedestroy($src);
+                }
+                $cur = $dst;
+            }
+            imagewebp($cur, self::mediaDir() . "/$base-$size.webp", $size === 'sm' ? 75 : 82);
+        }
+        imagedestroy($cur);
+        return [$w, $h];
+    }
+
+    public static function removeFiles(?string $base): void
+    {
+        if (!$base || !preg_match('/^[a-z0-9-]+$/', $base)) {
+            return;
+        }
+        foreach (array_keys(self::SIZES) as $size) {
+            @unlink(self::mediaDir() . "/$base-$size.webp");
+        }
+        foreach (glob(self::originalsDir() . "/$base.*") ?: [] as $f) {
+            @unlink($f);
+        }
+    }
+
+    /** Wiersze media dla podanych id: [id => wiersz]. */
+    public static function map(array $ids): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        if (!$ids) {
+            return [];
+        }
+        $out = [];
+        foreach (Db::all('SELECT * FROM media WHERE id IN (' . Db::in($ids) . ')', $ids) as $r) {
+            $out[(int) $r['id']] = $r;
+        }
+        return $out;
+    }
+
+    /** Dodaje do każdego wiersza klucz z wierszem zdjęcia (domyślnie media_id → media). */
+    public static function attach(array $rows, string $field = 'media_id', string $as = 'media'): array
+    {
+        $map = self::map(array_column($rows, $field));
+        foreach ($rows as &$r) {
+            $r[$as] = $map[(int) ($r[$field] ?? 0)] ?? null;
+        }
+        return $rows;
+    }
+}

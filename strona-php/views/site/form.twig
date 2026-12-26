@@ -1,0 +1,37 @@
+{% extends "site/layout.twig" %}
+{% from "site/macros.twig" import field %}
+{% block content %}
+{% if formKey == 'kontakt' %}{% include "partials/page-hero.twig" %}{% else %}
+<section class="page-hero"><div class="wrap"><p class="kicker kicker-light">{{ t('join.kicker') }}</p><h1 class="h-xxl">{{ t('form.application') }}: {{ title }}</h1></div></section>
+{% endif %}
+<section class="sec sec-tint">
+  <div class="wrap form-wrap">
+    {% if sent %}
+      <div class="notice" role="status"><p class="h-lg">{{ t('form.thanks') }}</p><p>{{ (formKey != 'kontakt') ? t('form.thanksText') : t('form.thanksContact') }}</p></div>
+    {% elseif form.recruit and not recruitments|length %}
+      <div class="notice"><p class="h-lg">{{ t('form.closed') }}</p><p>{{ t('form.closedText') }}</p></div>
+    {% else %}
+    {% if formKey == 'kontakt' and f('body') %}<div class="prose contact-info">{{ f('body') |raw }}</div>{% endif %}
+    <form method="post" class="big-form" novalidate>
+      <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+      <input type="hidden" name="started_at" value="{{ startedAt }}">
+      <div class="hp" aria-hidden="true"><label>Strona www <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      {% if errors | length %}<p class="err-box" role="alert">{{ t('form.fix') }}</p>{% endif %}
+      {% if form.recruit %}
+      <fieldset class="fs"><legend>{{ t('form.event') }} *</legend>
+        <div class="chips">{% for r in recruitments %}<label class="chip"><input type="radio" name="recruitment_id" value="{{ r.id }}"{% if values.recruitment_id == (r.id | string) or recruitments|length == 1 %} checked{% endif %}><span>{{ r.name }}{% if r.until %} · {{ t('form.until') }} {{ r.until |fdate(lang) }}{% endif %}</span></label>{% endfor %}</div>
+        {% if errors.recruitment_id %}<p class="err">{{ errors.recruitment_id }}</p>{% endif %}
+      </fieldset>
+      {% endif %}
+      <div class="fs-grid">
+      {% for f in form.fields %}
+        {% if f.section %}</div><h2 class="fs-title"{% if f.minorOnly %} data-minor{% endif %}>{{ label(f) }}</h2><div class="fs-grid">
+        {% else %}{{ field(f, values, errors, label, optLabel, t) }}{% endif %}
+      {% endfor %}
+      </div>
+      <button type="submit" class="btn btn-blue btn-lg">{{ t('form.send') }} →</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

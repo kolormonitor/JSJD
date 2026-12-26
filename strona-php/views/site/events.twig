@@ -1,0 +1,23 @@
+{% extends "site/layout.twig" %}
+{% from "site/macros.twig" import eventRow %}
+{% block content %}
+{% include "partials/page-hero.twig" %}
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h-lg">{{ t('events.upcoming') }}</h2>
+    <div class="ev-list">{% for e in upcoming %}{{ eventRow(e, lang, t) }}{% else %}<p class="muted">{{ t('events.none') }}</p>{% endfor %}</div>
+  </div>
+</section>
+{% if byYear|length %}
+<section class="sec sec-tint">
+  <div class="wrap">
+    <h2 class="h-lg">{{ t('events.archive') }}</h2>
+    {% for pair in byYear %}
+    <details class="year"{% if loop.first %} open{% endif %}><summary>{{ pair[0] }} <span class="muted">({{ pair[1]|length }})</span></summary>
+      <div class="ev-list">{% for e in pair[1] %}{{ eventRow(e, lang, t) }}{% endfor %}</div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

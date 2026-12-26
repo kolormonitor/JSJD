@@ -1,0 +1,38 @@
+{% extends "panel/layout.twig" %}
+{% from "panel/macros.twig" import header, sortLink %}
+{% block main %}
+{% set exp = '?' ~ qs %}
+{{ header('Zgłoszenia', 'Zgłoszenia', 'Zgłoszenia z formularzy „Dołącz”, akredytacji i kontaktu. Kliknij nagłówek kolumny, aby sortować. Eksport bierze pod uwagę aktywne filtry.', '<a class="pn-btn" href="/panel/zgloszenia/eksport.xlsx' ~ exp ~ '">⬇ Excel (.xlsx)</a><a class="pn-btn" href="/panel/zgloszenia/eksport.csv' ~ exp ~ '">⬇ CSV</a><a class="pn-btn" target="_blank" href="/panel/zgloszenia/lista' ~ exp ~ '">🖨 Lista obecności</a>') }}
+<form class="pn-filters" method="get">
+  <input class="pn-in" type="search" name="q" value="{{ query.q }}" placeholder="Szukaj: nazwisko, e-mail, miejscowość…">
+  <select class="pn-in" name="form" data-autosubmit><option value="">Wszystkie formularze</option>{% for f in forms %}<option value="{{ f[0] }}"{% if query.form == f[0] %} selected{% endif %}>{{ f[1] }}</option>{% endfor %}</select>
+  <select class="pn-in" name="nabor" data-autosubmit><option value="">Każdy nabór</option>{% for r in recruitments %}<option value="{{ r.id }}"{% if query.nabor == (r.id | string) %} selected{% endif %}>{{ r.name }}</option>{% endfor %}</select>
+  <select class="pn-in" name="status" data-autosubmit><option value="">Każdy status</option>{% for s in statuses %}<option value="{{ s[0] }}"{% if query.status == s[0] %} selected{% endif %}>{{ s[1] }}</option>{% endfor %}</select>
+  <button class="pn-btn" type="submit">Szukaj</button>
+</form>
+<form method="post" action="/panel/zgloszenia-zbiorczo" class="pn-card">
+  <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="back" value="/panel/zgloszenia?{{ qs }}">
+  <table class="pn-tbl">
+    <thead><tr><th><input type="checkbox" data-all aria-label="Zaznacz wszystkie"></th><th>{{ sortLink('Data', 'data', query, qs) }}</th><th>{{ sortLink('Nazwisko', 'nazwisko', query, qs) }}</th><th>{{ sortLink('Imię', 'imie', query, qs) }}</th><th>{{ sortLink('Formularz', 'rola', query, qs) }}</th><th>Szczegóły</th><th>Wiek</th><th>{{ sortLink('Status', 'status', query, qs) }}</th></tr></thead>
+    <tbody>
+    {% for s in rows %}
+      <tr>
+        <td><input type="checkbox" name="ids" value="{{ s.id }}"></td>
+        <td>{{ s.created_at |fdate('pl', { short: true }) }}</td>
+        <td><a href="/panel/zgloszenia/{{ s.id }}"><b>{{ s.last_name ?: s.email ?: '—' }}</b></a></td>
+        <td>{{ s.first_name }}</td>
+        <td>{{ s.formLabel }}{% if s.recruitment_name %}<br><span class="pn-hint">{{ s.recruitment_name }}</span>{% endif %}</td>
+        <td>{{ s.detail }}</td>
+        <td>{% if s.age %}{{ s.age }}{% if s.minor %} · {{ (s.parentOk) ? 'zgoda rodzica ✓' : 'brak zgody' }}{% endif %}{% endif %}</td>
+        <td>{% for st in statuses %}{% if st[0] == s.status %}<span class="pn-pill pn-pill-{{ {'new':'warn','accepted':'ok','reserve':'info','rejected':'off'}[s.status] }}">{{ st[1] }}</span>{% endif %}{% endfor %}</td>
+      </tr>
+    {% else %}<tr><td colspan="8">Brak zgłoszeń.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <div class="pn-foot">
+    <span>{{ total }} zgłoszeń · {{ newCount }} nowych</span>
+    <span class="pn-bulk">Zaznaczone: <select class="pn-in" name="action"><option value="">— wybierz —</option>{% for st in statuses %}<option value="{{ st[0] }}">{{ st[1] }}</option>{% endfor %}{% if user.role == 'admin' %}<option value="usun">Usuń</option>{% endif %}</select><button class="pn-btn" type="submit">Zastosuj</button></span>
+    {% include "panel/pager.twig" %}
+  </div>
+</form>
+{% endblock %}
