@@ -1,0 +1,14 @@
+{% extends "panel/layout.twig" %}
+{% block login %}
+<div class="pn-login">
+  <form method="post" action="/panel/instalacja" class="pn-login-box">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+    <div class="pn-login-brand"><img src="/static/img/logo-kolo.jpg" alt="Logo JSJD"><span>Jednego Serca<br>Jednego Ducha</span></div>
+    <div><h1>Pierwsze uruchomienie</h1><p class="pn-desc">Baza danych jest gotowa. Załóż konto administratora panelu. Ta strona działa tylko raz, dopóki w panelu nie ma żadnego konta.</p></div>
+    <label class="pn-label">Imię i nazwisko<input class="pn-in" name="name" value="{{ v.name }}" required autofocus></label>{% if errors.name %}<p class="pn-err">{{ errors.name }}</p>{% endif %}
+    <label class="pn-label">E-mail (login)<input class="pn-in" type="email" name="email" value="{{ v.email }}" autocomplete="username" required></label>{% if errors.email %}<p class="pn-err">{{ errors.email }}</p>{% endif %}
+    <label class="pn-label">Hasło (min. 10 znaków)<input class="pn-in" type="password" name="password" autocomplete="new-password" required minlength="10"></label>{% if errors.password %}<p class="pn-err">{{ errors.password }}</p>{% endif %}
+    <button type="submit" class="pn-btn pn-btn-primary pn-btn-big">Załóż konto administratora</button>
+  </form>
+</div>
+{% endblock %}

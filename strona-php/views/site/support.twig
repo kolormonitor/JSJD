@@ -1,0 +1,26 @@
+{% extends "site/layout.twig" %}
+{% block content %}
+{% include "partials/page-hero.twig" %}
+<section class="sec">
+  <div class="wrap support-cols">
+    <div class="box">
+      <h2 class="h-lg">{{ t('support.transfer') }}</h2>
+      <p>{{ settings.foundation_name }}<br>{{ settings.address }}</p>
+      {% if settings.bank_account %}<p class="h-sm copy" data-copy="{{ settings.bank_account }}">{{ settings.bank_account }}</p>{% endif %}
+      {% if settings.transfer_title %}<p><span class="meta">{{ t('support.title') }}:</span> {{ settings.transfer_title }}</p>{% endif %}
+      {% if amounts|length %}<p class="chips">{% for a in amounts %}<span class="chip-static">{{ a }} zł</span>{% endfor %}</p>{% endif %}
+      <p class="muted">{{ t('support.online') }}</p>
+    </div>
+    <div class="box" id="podatek">
+      <h2 class="h-lg">{{ t('support.tax') }}</h2>
+      <p>{{ t('support.taxText') }}</p>
+      <p class="h-md">KRS {{ settings.krs }}</p>
+    </div>
+    {% if settings.donation_show_progress and settings.donation_goal %}
+    <div class="box progress-box"><p class="h-xxl">{{ progress }}%</p><div class="bar"><span style="width:{{ progress }}%"></span></div><p>{{ t('home.progress', { goal: settings.donation_goal | string }) }}</p></div>
+    {% endif %}
+  </div>
+  {% if f('body') %}<div class="wrap prose">{{ f('body') |raw }}</div>{% endif %}
+  <div class="wrap btn-row"><a class="btn btn-outline" href="{{ url('/dolacz') }}">{{ t('cta.join') }}</a></div>
+</section>
+{% endblock %}

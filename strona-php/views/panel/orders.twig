@@ -1,0 +1,16 @@
+{% extends "panel/layout.twig" %}
+{% from "panel/macros.twig" import header %}
+{% block main %}
+{{ header('Sklep', 'Zamówienia', 'Zamówienia ze sklepu. Zmiana statusu może wysłać klientowi e-mail.') }}
+<form class="pn-filters" method="get">
+  <input class="pn-in" type="search" name="q" value="{{ query.q }}" placeholder="Numer, nazwisko, e-mail…">
+  <select class="pn-in" name="status" data-autosubmit><option value="">Każdy status</option>{% for s in statuses %}<option value="{{ s[0] }}"{% if query.status == s[0] %} selected{% endif %}>{{ s[1] }}</option>{% endfor %}</select>
+  <button class="pn-btn" type="submit">Szukaj</button>
+</form>
+<div class="pn-card">
+  <table class="pn-tbl">
+    <thead><tr><th>Zamówienie</th><th>Data</th><th>Klient</th><th>Produkty</th><th>Kwota</th><th>Status</th></tr></thead>
+    <tbody>{% for o in orders %}<tr><td><a href="/panel/zamowienia/{{ o.id }}"><b>#{{ o.number }}</b></a></td><td>{{ o.created_at |fdate('pl', { short: true }) }}</td><td>{{ o.name }}<br><span class="pn-hint">{{ o.email }}</span></td><td>{{ o.items }}</td><td>{{ o.total | money }}</td><td>{% for st in statuses %}{% if st[0] == o.status %}<span class="pn-pill pn-pill-{{ {'new':'warn','paid':'ok','shipped':'info','done':'off','cancelled':'off'}[o.status] }}">{{ st[1] }}</span>{% endif %}{% endfor %}</td></tr>{% else %}<tr><td colspan="6">Brak zamówień.</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

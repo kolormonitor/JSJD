@@ -1,0 +1,15 @@
+{% extends "site/layout.njk" %}
+{% block content %}
+{% include "partials/page-hero.njk" %}
+<section class="sec">
+  <div class="wrap">
+    {% if f('body') %}<div class="prose">{{ f('body') | safe }}</div>{% endif %}
+    {% for pair in years %}
+    <div class="album-year">
+      <h2 class="h-lg">{{ pair[0] }}</h2>
+      <div class="products">{% for p in pair[1] %}{% include "partials/product-card.njk" %}{% endfor %}</div>
+    </div>
+    {% else %}<p class="muted">{{ t('shop.none') }}</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

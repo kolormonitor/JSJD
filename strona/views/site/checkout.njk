@@ -1,0 +1,41 @@
+{% extends "site/layout.njk" %}
+{% macro inp(name, label, type='text', req=true, ac='') %}
+<div class="fld{% if errors[name] %} has-err{% endif %}"><label for="c-{{ name }}">{{ label }}{% if req %} *{% endif %}</label><input id="c-{{ name }}" type="{{ type }}" name="{{ name }}" value="{{ values[name] }}"{% if ac %} autocomplete="{{ ac }}"{% endif %}>{% if errors[name] %}<p class="err">{{ errors[name] }}</p>{% endif %}</div>
+{% endmacro %}
+{% block content %}
+<section class="page-hero"><div class="wrap"><h1 class="h-xxl">{{ t('checkout.title') }}</h1></div></section>
+<section class="sec sec-tint">
+  <div class="wrap checkout">
+    <form method="post" action="{{ url('/zamowienie') }}" class="big-form" novalidate>
+      <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+      {% if errors | length %}<p class="err-box" role="alert">{{ t('form.fix') }}</p>{% endif %}
+      <h2 class="fs-title">{{ t('checkout.buyer') }}</h2>
+      <div class="fs-grid">
+        {{ inp('name', t('checkout.name'), 'text', true, 'name') }}
+        {{ inp('email', t('form.email'), 'email', true, 'email') }}
+        {{ inp('phone', t('checkout.phone'), 'tel', true, 'tel') }}
+      </div>
+      <h2 class="fs-title">{{ t('checkout.shipping') }}</h2>
+      <div class="chips">{% for o in shippingOptions %}<label class="chip"><input type="radio" name="shipping" value="{{ o.id }}"{% if values.shipping == o.id %} checked{% endif %}><span>{{ o.name }} · {{ o.cost | money }}</span></label>{% endfor %}</div>
+      {% if errors.shipping %}<p class="err">{{ errors.shipping }}</p>{% endif %}
+      <div class="fs-grid">
+        {{ inp('street', t('checkout.street'), 'text', false, 'street-address') }}
+        {{ inp('zip', t('checkout.zip'), 'text', false, 'postal-code') }}
+        {{ inp('city', t('checkout.city'), 'text', false, 'address-level2') }}
+        {{ inp('country', t('checkout.country'), 'text', false, 'country-name') }}
+      </div>
+      <div class="fld fld-wide"><label for="c-notes">{{ t('checkout.notes') }}</label><textarea id="c-notes" name="notes" rows="3">{{ values.notes }}</textarea></div>
+      <h2 class="fs-title">{{ t('checkout.payment') }}</h2>
+      <p>{{ t('checkout.paymentText') }}</p>
+      <div class="fld fld-wide{% if errors.terms %} has-err{% endif %}"><label class="check"><input type="checkbox" name="terms"{% if values.terms %} checked{% endif %}> <span>{{ t('checkout.terms') }} <a href="{{ url('/regulamin-sklepu') }}" target="_blank">{{ t('footer.terms') }}</a> *</span></label>{% if errors.terms %}<p class="err">{{ errors.terms }}</p>{% endif %}</div>
+      <button type="submit" class="btn btn-blue btn-lg">{{ t('checkout.place') }} →</button>
+    </form>
+    <aside class="box summary">
+      <h2 class="h-md">{{ t('checkout.summary') }}</h2>
+      {% for i in items %}<p class="sum-line"><span>{{ i.product.name | pick(lang) }} × {{ i.qty }}</span><b>{{ i.sum | money }}</b></p>{% endfor %}
+      <p class="sum-line"><span>{{ t('cart.items') }}</span><b>{{ itemsTotal | money }}</b></p>
+      <p class="muted">{{ t('checkout.shippingNote') }}</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

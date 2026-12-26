@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Wersja testowa · Jednego Serca Jednego Ducha</title><link rel="icon" href="/static/img/logo-kolo.jpg"><link rel="stylesheet" href="/static/css/panel.css"></head>
+<body><div class="pn-login"><form method="post" class="pn-login-box">
+<input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+<div class="pn-login-brand"><img src="/static/img/logo-kolo.jpg" alt="Logo JSJD"><span>Jednego Serca<br>Jednego Ducha</span></div>
+<div><h1>Wersja testowa strony</h1><p class="pn-desc">Strona jest w przygotowaniu. Podaj hasło, które dostałeś od zespołu.</p></div>
+{% if error %}<p class="pn-err" role="alert">Nieprawidłowe hasło.</p>{% endif %}
+<label class="pn-label">Hasło<input class="pn-in" type="password" name="site_password" required autofocus></label>
+<button type="submit" class="pn-btn pn-btn-primary pn-btn-big">Wejdź</button>
+</form></div></body></html>

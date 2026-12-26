@@ -1,0 +1,12 @@
+{% extends "panel/layout.twig" %}
+{% from "panel/macros.twig" import header %}
+{% block main %}
+{{ header('Moje konto', 'Moje konto', user.email) }}
+<form method="post" class="pn-card pn-fields pn-narrow">
+  <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+  {% if error %}<p class="pn-err">{{ error }}</p>{% endif %}
+  <label class="pn-label">Obecne hasło<input class="pn-in" type="password" name="current" autocomplete="current-password" required></label>
+  <label class="pn-label">Nowe hasło (min. 10 znaków)<input class="pn-in" type="password" name="password" autocomplete="new-password" required minlength="10"></label>
+  <button class="pn-btn pn-btn-primary" type="submit">Zmień hasło</button>
+</form>
+{% endblock %}

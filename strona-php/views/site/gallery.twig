@@ -1,0 +1,13 @@
+{% extends "site/layout.twig" %}
+{% block content %}
+<section class="page-hero"><div class="wrap"><p class="kicker kicker-light">{{ g.year }}{% if g.author %} · {{ t('gallery.photos') }}: {{ g.author }}{% endif %}</p><h1 class="h-xxl">{{ g.title | pick(lang) }}</h1>{% if g.description | pick(lang) %}<p class="lead-light">{{ g.description | pick(lang) }}</p>{% endif %}</div></section>
+<section class="sec">
+  <div class="wrap">
+    <div class="masonry">
+      {% for i in items %}<a href="{{ i.media | img('lg') }}" class="lb" data-lb><img src="{{ i.media | img('md') }}" alt="{{ i.media.alt | pick(lang) }}" loading="lazy" width="{{ i.media.width }}" height="{{ i.media.height }}"></a>{% endfor %}
+    </div>
+    <p><a class="more" href="{{ url('/galeria') }}">← {{ t('gallery.back') }}</a></p>
+  </div>
+</section>
+<div class="lightbox" hidden><button type="button" class="lb-close" aria-label="{{ t('common.close') }}">×</button><button type="button" class="lb-prev" aria-label="{{ t('home.prev') }}">‹</button><img alt=""><button type="button" class="lb-next" aria-label="{{ t('home.next') }}">›</button></div>
+{% endblock %}

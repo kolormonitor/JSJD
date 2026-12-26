@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="csrf" content="{{ csrfToken() }}">
+<title>{{ title }} · Panel JSJD</title>
+<link rel="icon" href="/static/img/logo-kolo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+{% block head %}{% endblock %}
+<link rel="stylesheet" href="/static/css/panel.css">
+</head>
+<body>
+{% if user %}
+<div class="pn-wrap">
+  <aside class="pn-side">
+    <a class="pn-brand" href="/panel"><img src="/static/img/logo-kolo.jpg" alt=""><span>Panel JSJD</span></a>
+    <button type="button" class="pn-burger" aria-expanded="false" aria-controls="pn-nav">Menu</button>
+    <nav class="pn-nav" id="pn-nav">
+      {% for n in nav %}
+        {% if n.head %}<span class="pn-head">{{ n.head }}</span>
+        {% else %}<a href="/panel{% if n.key != 'pulpit' %}/{{ n.key }}{% endif %}"{% if section == n.key or (section == '' and n.key == 'pulpit') %} aria-current="page"{% endif %}>{{ n.label }}{% if n.count %}<span class="pn-badge">{{ n.count }}</span>{% endif %}</a>{% endif %}
+      {% endfor %}
+    </nav>
+    <div class="pn-user">Zalogowano: <b>{{ user.name }}</b><br>Rola: {{ ROLES[user.role] }}<br>
+      <a href="/panel/konto">Moje konto</a> · <a href="/" target="_blank">Zobacz stronę ↗</a>
+      <form method="post" action="/panel/wyloguj"><input type="hidden" name="_csrf" value="{{ csrfToken() }}"><button type="submit" class="pn-link">Wyloguj →</button></form>
+    </div>
+  </aside>
+  <main class="pn-main">
+    {% if pflash %}<div class="pn-flash" role="status">{{ pflash }}</div>{% endif %}
+    {% block main %}{% endblock %}
+  </main>
+</div>
+{% else %}
+{% block login %}{% endblock %}
+{% endif %}
+<script src="/static/js/panel.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

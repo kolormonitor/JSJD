@@ -1,0 +1,32 @@
+{% extends "panel/layout.twig" %}
+{% from "panel/macros.twig" import header %}
+{% block main %}
+{{ header('Administracja', 'Treści startowe', 'Jednorazowe wczytanie treści ze starej strony i zdjęć z makiety. Można uruchomić ponownie: to, co już jest w bazie, zostanie pominięte.') }}
+{% if result %}<div class="pn-card"><p class="pn-box-title">Wynik</p>{% for l in result %}<p>{{ l }}</p>{% endfor %}</div>{% endif %}
+<div class="pn-stats">
+  <div class="pn-stat"><span>Aktualności</span><b>{{ status.posts }}</b><span>w bazie (do wczytania: {{ status.srcPosts }})</span></div>
+  <div class="pn-stat"><span>Wydarzenia</span><b>{{ status.events }}</b><span>w bazie (do wczytania: {{ status.srcEvents }})</span></div>
+  <div class="pn-stat"><span>Produkty</span><b>{{ status.products }}</b><span>w bazie (do wczytania: {{ status.srcProducts }})</span></div>
+  <div class="pn-stat"><span>Zdjęcia</span><b>{{ status.media }}</b><span>w bibliotece</span></div>
+</div>
+<div class="pn-card pn-fields">
+  <form method="post" data-busy="Wczytuję, to może potrwać minutę…">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="what" value="tresci">
+    <p class="pn-box-title">1. Treści ze starej strony</p>
+    <p class="pn-hint">Aktualności z lat 2017–2026 (bez spamu), wydarzenia i produkty sklepu. Zdjęcia wpisów i produktów na razie wyświetlają się ze starej strony jednegoserca.pl.</p>
+    <button class="pn-btn pn-btn-primary" type="submit">Wczytaj treści</button>
+  </form>
+  <form method="post" data-busy="Zmniejszam zdjęcia, to może potrwać kilka minut…">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="what" value="zdjecia">
+    <p class="pn-box-title">2. Zdjęcia z makiety</p>
+    <p class="pn-hint">{{ status.srcPhotos }} zdjęć koncertu trafia do biblioteki, a strona główna dostaje slider i zdjęcia sekcji (tylko jeśli slider jest jeszcze pusty).</p>
+    <button class="pn-btn pn-btn-primary" type="submit">Wczytaj zdjęcia</button>
+  </form>
+  <form method="post" data-busy="Pobieram zdjęcia ze starej strony…">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="what" value="zdjecia-wpisow"><input type="hidden" name="limit" value="25">
+    <p class="pn-box-title">3. Przenieś zdjęcia wpisów i produktów ze starej strony</p>
+    <p class="pn-hint">Pobiera je z jednegoserca.pl do biblioteki, żeby nie zależały od starej strony. Jedno kliknięcie przenosi do 25 zdjęć; zostało: {{ status.remoteImages }}.</p>
+    <button class="pn-btn" type="submit"{% if not status.remoteImages %} disabled{% endif %}>Przenieś kolejne 25</button>
+  </form>
+</div>
+{% endblock %}

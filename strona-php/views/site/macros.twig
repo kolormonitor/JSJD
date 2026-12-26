@@ -1,0 +1,49 @@
+{% macro kicker(num, text, light=false) %}<p class="kicker{% if light %} kicker-light{% endif %}">{{ num }} — {{ text }}</p>{% endmacro %}
+
+{% macro newsCard(p, n, lang, url, t) %}
+<a class="card" href="{{ url('/aktualnosci/' ~ p.slug) }}">
+  <span class="card-img">{% if p.media %}<img src="{{ p.media | img('md') }}" alt="{{ p.media.alt | pick(lang) }}" loading="lazy">{% elseif p.image_url %}<img src="{{ p.image_url }}" alt="" loading="lazy">{% else %}<span class="card-ph"></span>{% endif %}{% if n %}<span class="card-num">{{ n | pad }}</span>{% endif %}</span>
+  <span class="card-body">
+    <span class="meta">{{ p.published_at |fdate(lang) }}</span>
+    <span class="h-md">{{ p.title | pick(lang) }}</span>
+    <span class="muted">{{ (p.lead | pick(lang) ?: p.body | pick(lang)) | strip | truncate_words(28) }}</span>
+    <span class="more">{{ t('news.readMore') }} ↗</span>
+  </span>
+</a>
+{% endmacro %}
+
+{% macro eventRow(e, lang, t) %}
+<div class="ev">
+  <span class="ev-date"><b>{{ e.starts_at | day }}</b><span>{{ e.starts_at | month(lang) }}<br>{{ e.starts_at | year }}</span></span>
+  <span class="ev-main"><span class="h-sm">{{ e.title | pick(lang) }}</span><span class="muted">{% if e.city %}{{ e.city }}{% endif %}{% if e.place %}, {{ e.place }}{% endif %}{% if (e.starts_at | time) != '00:00' %} · {{ t('events.at') }} {{ e.starts_at | time }}{% endif %}</span></span>
+  <span class="ev-side">
+    <span class="tag{% if e.admission == 'free' %} tag-blue{% endif %}">{{ t('events.' ~ (e.admission ?: 'free')) }}</span>
+    {% if e.place or e.city %}<a class="more" href="https://www.google.com/maps/search/?api=1&query={{ ((e.place ?: '') ~ ', ' ~ (e.city ?: '')) |url_encode }}">{{ t('events.map') }} ↗</a>{% endif %}
+    {% if e.link %}<a class="more" href="{{ e.link }}">{{ t('events.more') }} ↗</a>{% endif %}
+  </span>
+</div>
+{% endmacro %}
+
+{% macro field(f, values, errors, label, optLabel, t) %}
+{% set v = values[f.name] %}
+<div class="fld{% if errors[f.name] %} has-err{% endif %}{% if f.type == 'textarea' or f.type == 'consent' or f.type == 'checkboxes' or f.type == 'radio' %} fld-wide{% endif %}"{% if f.requiredIfMinor %} data-minor{% endif %}>
+{% if f.type == 'checkboxes' or f.type == 'radio' %}
+  <fieldset><legend>{{ label(f) }}{% if f.required %} *{% endif %}</legend>
+  <div class="chips">{% for o in f.options %}
+    <label class="chip"><input type="{{ (f.type == 'checkboxes') ? 'checkbox' : 'radio' }}" name="{{ f.name }}{% if f.type == 'checkboxes' %}[]{% endif %}" value="{{ o.value }}"{% if (f.type == 'radio' and v == o.value) or (f.type == 'checkboxes' and v and (o.value in v)) %} checked{% endif %}><span>{{ optLabel(o) }}</span></label>
+  {% endfor %}</div></fieldset>
+{% elseif f.type == 'consent' %}
+  <label class="check"><input type="checkbox" name="{{ f.name }}"{% if v %} checked{% endif %}{% if f.required %} required{% endif %}> <span>{{ label(f) }}{% if f.required or f.requiredIfMinor %} *{% endif %}</span></label>
+{% elseif f.type == 'select' %}
+  <label for="f-{{ f.name }}">{{ label(f) }}{% if f.required %} *{% endif %}</label>
+  <select id="f-{{ f.name }}" name="{{ f.name }}"{% if f.required %} required{% endif %}><option value="">—</option>{% for o in f.options %}<option value="{{ o.value }}"{% if v == o.value %} selected{% endif %}>{{ optLabel(o) }}</option>{% endfor %}</select>
+{% elseif f.type == 'textarea' %}
+  <label for="f-{{ f.name }}">{{ label(f) }}{% if f.required %} *{% endif %}</label>
+  <textarea id="f-{{ f.name }}" name="{{ f.name }}" rows="5"{% if f.required %} required{% endif %}>{{ v }}</textarea>
+{% else %}
+  <label for="f-{{ f.name }}">{{ label(f) }}{% if f.required or f.requiredIfMinor %} *{% endif %}</label>
+  <input id="f-{{ f.name }}" type="{{ f.type }}" name="{{ f.name }}" value="{{ v }}"{% if f.min is defined %} min="{{ f.min }}"{% endif %}{% if f.max is defined %} max="{{ f.max }}"{% endif %}{% if f.required %} required{% endif %}{% if f.type == 'email' %} autocomplete="email"{% elseif f.type == 'tel' %} autocomplete="tel"{% endif %}>
+{% endif %}
+{% if errors[f.name] %}<p class="err">{{ errors[f.name] }}</p>{% endif %}
+</div>
+{% endmacro %}

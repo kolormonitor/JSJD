@@ -1,0 +1,21 @@
+{% extends "site/layout.twig" %}
+{% block content %}
+{% include "partials/page-hero.twig" %}
+<section class="sec">
+  <div class="wrap">
+    <div class="join-tiles">
+      {% for k in [['chor', 'choir'], ['orkiestra', 'orchestra'], ['wolontariusz', 'volunteer']] %}
+      {% set img = page.m[k[1] ~ '_image'] %}
+      <a class="join-tile" href="{{ url('/dolacz/' ~ k[0]) }}">
+        <span class="card-img">{% if img %}<img src="{{ img | img('md') }}" alt="" loading="lazy">{% else %}<span class="card-ph"></span>{% endif %}</span>
+        <span class="card-body"><span class="h-md">{{ t('join.' ~ k[0]) }}</span><span class="muted">{{ f(k[1] ~ '_text') ?: t('join.' ~ k[0] ~ 'Text') }}</span>
+        <span class="tag{% if open[k[0]] %} tag-blue{% endif %}">{{ (open[k[0]]) ? t('join.open') : t('join.closed') }}</span>
+        <span class="more">{{ t('join.apply') }} ↗</span></span>
+      </a>
+      {% endfor %}
+    </div>
+    {% if f('body') %}<div class="prose">{{ f('body') |raw }}</div>{% endif %}
+    <p class="muted">{{ t('join.press') }} <a href="{{ url('/akredytacje') }}">{{ t('join.pressLink') }} ↗</a></p>
+  </div>
+</section>
+{% endblock %}

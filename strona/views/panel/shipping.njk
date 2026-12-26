@@ -1,0 +1,16 @@
+{% extends "panel/layout.njk" %}
+{% from "panel/macros.njk" import header %}
+{% block main %}
+{{ header('Sklep', 'Wysyłka', 'Metody dostawy i ich koszt. Puste pole nazwy usuwa metodę.') }}
+<form method="post" class="pn-card pn-fields">
+  <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+  <table class="pn-tbl"><thead><tr><th>Metoda dostawy</th><th>Koszt (zł)</th></tr></thead><tbody>
+  {% for o in s.shipping %}<tr><td><input type="hidden" name="ship_id" value="{{ o.id }}"><input class="pn-in" name="ship_name" value="{{ o.name }}"></td><td><input class="pn-in" name="ship_cost" value="{{ (o.cost / 100) | string | replace('.', ',') }}"></td></tr>{% endfor %}
+  <tr><td><input type="hidden" name="ship_id" value=""><input class="pn-in" name="ship_name" placeholder="Nowa metoda…"></td><td><input class="pn-in" name="ship_cost" placeholder="0"></td></tr>
+  </tbody></table>
+  <label class="pn-label">Darmowa dostawa od kwoty (zł, 0 = wyłączona)<input class="pn-in" name="free_shipping_from" value="{{ (s.free_shipping_from / 100) | string | replace('.', ',') }}"></label>
+  <label class="pn-label">Powiadomienia o zamówieniach na e-mail<input class="pn-in" type="email" name="shop_notify_email" value="{{ s.shop_notify_email }}"></label>
+  <label class="pn-check"><input type="checkbox" name="shop_open"{% if s.shop_open %} checked{% endif %}> Sklep przyjmuje zamówienia</label>
+  <button class="pn-btn pn-btn-primary" type="submit">Zapisz</button>
+</form>
+{% endblock %}

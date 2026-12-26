@@ -1,0 +1,67 @@
+{% from "partials/icons.twig" import icon %}
+{% set menu = [
+  { label: t('nav.news'), href: '/aktualnosci' },
+  { label: t('nav.concert'), href: '/koncert', kids: [
+    { label: t('nav.history'), href: '/koncert' },
+    { label: t('nav.people'), href: '/ludzie' },
+    { label: t('nav.reports'), href: '/reportaze' },
+    { label: t('nav.join'), href: '/dolacz' },
+    { label: t('nav.support'), href: '/wesprzyj' },
+    { label: t('nav.live'), href: '/transmisja' }
+  ]},
+  { label: t('nav.events'), href: '/wydarzenia' },
+  { label: t('nav.music'), href: '/plyty', kids: [
+    { label: t('nav.albums'), href: '/plyty' },
+    { label: t('nav.lyrics'), href: '/teksty' },
+    { label: t('nav.scores'), href: '/nuty' },
+    { label: t('nav.videos'), href: '/utwory' }
+  ]},
+  { label: t('nav.gallery'), href: '/galeria' },
+  { label: t('nav.shop'), href: '/sklep' },
+  { label: t('nav.contact'), href: '/kontakt' }
+] %}
+<header class="jh-bar{% if not isHome %} jh-solid{% endif %}">
+  <div class="jh-row">
+    <a href="{{ url('/') }}" class="jh-brand">
+      <span class="jh-logo"><img src="/static/img/logo-kolo.jpg" alt="{{ t('site.logoAlt') }}" width="64" height="64"></span>
+      <span class="jh-word">Jednego Serca<br><span>Jednego Ducha</span></span>
+    </a>
+    <span class="jh-div" aria-hidden="true"></span>
+    <nav class="jh-nav" aria-label="{{ t('nav.main') }}">
+      {% for item in menu %}
+      <div class="jh-dd">
+        <a href="{{ url(item.href) }}" class="jh-link"{% if item.kids %} aria-haspopup="true"{% endif %}>{{ item.label }}{% if item.kids %}{{ icon('chevron') |raw }}{% endif %}</a>
+        {% if item.kids %}<div class="jh-sub" role="menu">{% for k in item.kids %}<a href="{{ url(k.href) }}" role="menuitem" class="jh-sublink">{{ k.label }}</a>{% endfor %}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </nav>
+    <span class="jh-div" aria-hidden="true"></span>
+    <div class="jh-tools">
+      <span class="jh-social">
+        {% if settings.social_facebook %}<a href="{{ settings.social_facebook }}" aria-label="Facebook">{{ icon('facebook') |raw }}</a>{% endif %}
+        {% if settings.social_instagram %}<a href="{{ settings.social_instagram }}" aria-label="Instagram">{{ icon('instagram') |raw }}</a>{% endif %}
+        {% if settings.social_spotify %}<a href="{{ settings.social_spotify }}" aria-label="Spotify">{{ icon('spotify') |raw }}</a>{% endif %}
+        {% if settings.social_youtube %}<a href="{{ settings.social_youtube }}" aria-label="YouTube">{{ icon('youtube', 26) |raw }}</a>{% endif %}
+      </span>
+      <div class="jh-dd jh-lang">
+        <button type="button" class="jh-langbtn" aria-label="{{ t('nav.language') }}" aria-haspopup="true">{{ icon('flag-' ~ lang) |raw }}<span>{{ lang | upper }}</span>{{ icon('chevron') |raw }}</button>
+        <div class="jh-sub" role="menu">
+          {% for l in LANGS %}<a href="{{ langUrls[l] }}" lang="{{ l }}" hreflang="{{ l }}" class="jh-sublink"{% if l == lang %} aria-current="true"{% endif %}>{{ icon('flag-' ~ l, 20 + loop.index) |raw }}<b>{{ l | upper }}</b>{{ LANG_NAMES[l] }}{% if l == lang %} ✓{% endif %}</a>{% endfor %}
+        </div>
+      </div>
+      <a href="{{ url('/koszyk') }}" class="jh-cart" aria-label="{{ t('nav.cart') }}">{{ icon('cart', 25) |raw }}{% if cartCount %}<span class="jh-count">{{ cartCount }}</span>{% endif %}</a>
+      <button type="button" class="jh-burger" aria-label="{{ t('nav.menu') }}" aria-expanded="false" aria-controls="jh-menu">{{ icon('burger') |raw }}</button>
+    </div>
+  </div>
+  <div id="jh-menu" class="jh-panel" hidden>
+    <nav aria-label="{{ t('nav.main') }}">
+      {% for item in menu %}
+        {% if item.kids %}
+        <details><summary>{{ item.label }}</summary>{% for k in item.kids %}<a href="{{ url(k.href) }}">{{ k.label }} <span aria-hidden="true">→</span></a>{% endfor %}</details>
+        {% else %}<a href="{{ url(item.href) }}">{{ item.label }} <span aria-hidden="true">→</span></a>{% endif %}
+      {% endfor %}
+    </nav>
+    <div class="jh-panel-btns"><a href="{{ url('/wesprzyj') }}" class="btn btn-white">{{ t('cta.support') }}</a><a href="{{ url('/dolacz') }}" class="btn btn-outline-white">{{ t('cta.join') }}</a></div>
+    <div class="jh-panel-langs">{% for l in LANGS %}<a href="{{ langUrls[l] }}" lang="{{ l }}"{% if l == lang %} aria-current="true"{% endif %}>{{ icon('flag-' ~ l, 40 + loop.index) |raw }} {{ l | upper }}</a>{% endfor %}</div>
+  </div>
+</header>

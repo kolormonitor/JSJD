@@ -1,0 +1,10 @@
+{% extends "panel/layout.njk" %}
+{% from "panel/macros.njk" import header %}
+{% block main %}
+{{ header('Pulpit', 'Pulpit', 'Najważniejsze liczby i ostatnie zmiany na stronie.', '<a class="pn-btn pn-btn-primary" href="/panel/aktualnosci/nowy">+ Nowa aktualność</a><a class="pn-btn" href="/" target="_blank">Zobacz stronę ↗</a>' if user.role in ['admin', 'editor'] else '') }}
+<div class="pn-stats">{% for st in stats %}<div class="pn-stat"><span>{{ st.l }}</span><b>{{ st.v }}</b><span>{{ st.s }}</span></div>{% endfor %}</div>
+<div class="pn-card">
+  <table class="pn-tbl"><thead><tr><th>Ostatnie zmiany</th><th>Dział</th><th>Kto</th><th>Kiedy</th></tr></thead>
+  <tbody>{% for a in activity %}<tr><td><b>{{ a.what }}</b></td><td>{{ a.section }}</td><td>{{ a.who }}</td><td>{{ a.created_at | date('pl', { short: true }) }} {{ a.created_at | time }}</td></tr>{% else %}<tr><td colspan="4">Na razie brak zmian.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

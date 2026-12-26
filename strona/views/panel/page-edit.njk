@@ -1,0 +1,35 @@
+{% extends "panel/layout.njk" %}
+{% from "panel/macros.njk" import header, field %}
+{% block head %}<link rel="stylesheet" href="/vendor/quill/quill.snow.css">{% endblock %}
+{% block main %}
+{% set addr = '/' if page.slug == 'home' else '/' + (page.slug or '') %}
+{{ header('Strony', title, 'Edytor strony' + (' · ' + addr if page.slug else ''), '<a class="pn-btn" href="/panel/strony">← Wszystkie strony</a>') }}
+<form method="post" class="pn-form" data-form>
+  <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+  <div class="pn-edit">
+    <div class="pn-card pn-fields">
+      {{ field({ name: 'title', label: 'Tytuł strony', type: 'text', i18n: true, required: true }, values, errors, previews) }}
+      {% for f in fields %}
+        {% if f.group %}<h2 class="pn-group">{{ f.group }}</h2>{% else %}{{ field(f, values, errors, previews) }}{% endif %}
+      {% endfor %}
+    </div>
+    <aside class="pn-card pn-side-box">
+      <p class="pn-box-title">Publikacja</p>
+      <label class="pn-label">Status<select class="pn-in" name="status"><option value="published"{% if page.status == 'published' %} selected{% endif %}>Opublikowana</option><option value="draft"{% if page.status == 'draft' %} selected{% endif %}>Szkic</option></select></label>
+      {% if not page.system %}<label class="pn-label">Adres strony<input class="pn-in" type="text" name="slug" value="{{ page.slug or '' }}" placeholder="np. o-fundacji"></label>{% endif %}
+      {% if page.updated_at %}<p class="pn-hint">Ostatnia zmiana: {{ page.updated_at | date('pl', { short: true }) }} {{ page.updated_at | time }}{% if page.updated_by %}, {{ page.updated_by }}{% endif %}</p>{% endif %}
+      <p class="pn-hint">Wersje językowe: {% for l in LANGS %}{{ l | upper }} {{ '✓' if values.title[l] else '✗' }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      <button type="submit" class="pn-btn pn-btn-primary pn-btn-big">Zapisz zmiany</button>
+      {% if page.id %}<a class="pn-btn" href="{{ addr }}{% if page.status != 'published' %}?podglad=1{% endif %}" target="_blank">Podgląd ↗</a>{% endif %}
+      <p class="pn-box-title">SEO</p>
+      {{ field({ name: 'seo_title', label: 'Tytuł w Google', type: 'text', i18n: true }, values, errors, previews) }}
+      {{ field({ name: 'seo_desc', label: 'Opis w Google', type: 'textarea', i18n: true }, values, errors, previews) }}
+    </aside>
+  </div>
+</form>
+{% if page.id and not page.system %}
+<form method="post" action="/panel/strony/{{ page.id }}/usun" class="pn-danger" data-confirm="Na pewno usunąć stronę?"><input type="hidden" name="_csrf" value="{{ csrfToken() }}"><button class="pn-btn pn-btn-danger" type="submit">Usuń stronę</button></form>
+{% endif %}
+{% include "panel/picker.njk" %}
+{% endblock %}
+{% block scripts %}<script src="/vendor/quill/quill.js" defer></script>{% endblock %}

@@ -1,0 +1,1 @@
+{% if pages > 1 %}<span class="pn-pager">{% if p > 1 %}<a href="?{{ qs }}{% if qs %}&{% endif %}strona={{ p - 1 }}">‹</a>{% endif %} {{ p }} / {{ pages }} {% if p < pages %}<a href="?{{ qs }}{% if qs %}&{% endif %}strona={{ p + 1 }}">›</a>{% endif %}</span>{% endif %}

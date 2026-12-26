@@ -1,0 +1,26 @@
+{% extends "panel/layout.twig" %}
+{% from "panel/macros.twig" import header, sortLink %}
+{% block main %}
+{{ header(r.title, r.title, r.desc, '<a class="pn-btn pn-btn-primary" href="/panel/' ~ r.route ~ '/nowy">+ Dodaj ' ~ r.single ~ '</a>') }}
+<form class="pn-filters" method="get">
+  <input class="pn-in" type="search" name="q" value="{{ query.q }}" placeholder="Szukaj…">
+  {% for f in r.filters %}<select class="pn-in" name="{{ f.name }}" data-autosubmit><option value="">{{ f.label }}: wszystkie</option>{% for o in f.options %}<option value="{{ o[0] }}"{% if query[f.name] == o[0] %} selected{% endif %}>{{ o[1] }}</option>{% endfor %}</select>{% endfor %}
+  <button class="pn-btn" type="submit">Szukaj</button>
+</form>
+<div class="pn-card">
+  <table class="pn-tbl">
+    <thead><tr>{% if hasThumbs %}<th></th>{% endif %}{% for c in r.list %}<th>{{ sortLink(c[1], c[0], query, qs) }}</th>{% endfor %}<th>Języki</th><th></th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>
+        {% if hasThumbs %}<td class="pn-td-thumb">{% if row.thumb %}<img src="{{ row.thumb }}" alt="">{% endif %}</td>{% endif %}
+        {% for c in row.cells %}<td>{% if loop.first %}<a href="/panel/{{ r.route }}/{{ row.id }}"><b>{{ c }}</b></a>{% elseif c == 'Opublikowane' or c == 'Szkic' %}<span class="pn-pill pn-pill-{{ (c == 'Opublikowane') ? 'ok' : 'warn' }}">{{ c }}</span>{% else %}{{ c }}{% endif %}</td>{% endfor %}
+        <td class="pn-langs-cell">{% for l in LANGS %}<span class="{% if l in row.langs %}is-on{% endif %}">{{ l | upper }}</span>{% endfor %}</td>
+        <td class="pn-td-act"><a href="/panel/{{ r.route }}/{{ row.id }}">Edytuj</a></td>
+      </tr>
+    {% else %}<tr><td colspan="9">Brak pozycji.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <div class="pn-foot"><span>{{ total }} pozycji</span>{% include "panel/pager.twig" %}</div>
+</div>
+{% endblock %}

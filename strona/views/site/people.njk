@@ -1,0 +1,24 @@
+{% extends "site/layout.njk" %}
+{% block content %}
+{% include "partials/page-hero.njk" %}
+{% if sections.length > 1 %}<nav class="subnav wrap" aria-label="{{ t('people.sections') }}">{% for s in sections %}<a href="#{{ s.key }}">{{ t('people.' + s.key) }}</a>{% endfor %}</nav>{% endif %}
+{% for s in sections %}
+<section id="{{ s.key }}" class="sec{% if loop.index is even %} sec-tint{% endif %}">
+  <div class="wrap">
+    <h2 class="h-xl">{{ t('people.' + s.key) }}</h2>
+    <div class="people">
+      {% for p in s.people %}
+      <div class="person">
+        <span class="person-img">{% if p.media %}<img src="{{ p.media | img('md') }}" alt="{{ p.name }}" loading="lazy">{% else %}<span class="card-ph"></span>{% endif %}</span>
+        <span class="h-sm">{{ p.name }}</span>
+        {% if p.role | pick(lang) %}<span class="meta">{{ p.role | pick(lang) }}</span>{% endif %}
+        {% if p.bio | pick(lang) %}<details><summary>{{ t('people.bio') }}</summary><div class="prose">{{ p.bio | pick(lang) | safe }}</div></details>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="sec"><div class="wrap prose">{{ f('body') | safe }}</div></section>
+{% endfor %}
+{% endblock %}
