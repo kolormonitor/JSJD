@@ -111,7 +111,7 @@
 {% endmacro %}
 
 {#- Kadr portretu osoby w poziomie (procent) z panelu jako styl zdjęcia -#}
-{% macro pfx(p) %}{% set x = (((p.photo_pos ?? '') ?: '50')|split(','))[0] %}object-position: {{ x }}% 50%;{% endmacro %}
+{% macro pfx(p) %}{% set raw = p.photo_pos ?? null %}{% set x = ((raw is not null and raw != '') ? raw : '50')|split(',')|first %}object-position: {{ x }}% 50%;{% endmacro %}
 
 {#- Ludzie: duża karta (portret obok, biogram) -#}
 {% macro personBig(p, lang, bg = '#EEF6FB', slotBg = '#DCE6F2', dark = false) %}

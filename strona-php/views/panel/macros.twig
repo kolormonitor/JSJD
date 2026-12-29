@@ -46,7 +46,7 @@
   {% elseif f.type == 'richtext' %}
     <div class="pn-rte" data-rte="{{ f.name }}"></div><textarea name="{{ f.name }}" class="pn-rte-src" hidden>{{ v }}</textarea>
   {% elseif f.type == 'focus' %}
-    {% set src = values[f.for] ?? null %}{% set pp = (v ?: '50')|split(',') %}<div class="pn-pfocus" data-pfocus="{{ f.for }}">
+    {% set src = values[f.for] ?? null %}{% set pp = ((v is not null and v != '') ? v : '50')|split(',') %}<div class="pn-pfocus" data-pfocus="{{ f.for }}">
       <div class="pn-pfocus-box" style="aspect-ratio: {{ f.ratio ?? '4 / 5' }}">{% if src and previews[src] %}<img src="{{ previews[src].url }}" alt="">{% else %}<span>Najpierw wybierz zdjęcie</span>{% endif %}</div>
       <div class="pn-pfocus-ctl">
         <label>W poziomie <b data-pfocus-out="x"></b><input type="range" name="{{ f.name }}[x]" min="0" max="100" step="1" value="{{ pp[0] ?? 50 }}" data-pfocus-in="x"></label>
