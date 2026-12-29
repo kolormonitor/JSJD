@@ -150,9 +150,9 @@ check('powiadomienie Tpay bez podpisu odrzucone', req('POST', '/tpay/powiadomien
 
 // Transmisja jako pierwszy slajd strony głównej i BLIK na Wesprzyj
 $pdo->exec("INSERT INTO settings (`key`, value) VALUES ('home_live_from', '\"2020-01-01 00:00:00\"'), ('home_live_to', '\"2099-01-01 00:00:00\"') ON DUPLICATE KEY UPDATE value = VALUES(value)");
-check('slajd z transmisją na stronie głównej', str_contains(req('GET', '/')['body'], 'hero-live'));
+check('slajd z transmisją na stronie głównej', str_contains(req('GET', '/')['body'], 'data-live'));
 $pdo->exec("UPDATE settings SET value = '\"2020-01-02 00:00:00\"' WHERE `key` = 'home_live_to'");
-check('po terminie wraca slider', !str_contains(req('GET', '/')['body'], 'hero-live'));
+check('po terminie wraca slider', !str_contains(req('GET', '/')['body'], 'data-live'));
 check('BLIK na telefon na Wesprzyj', str_contains(req('GET', '/wesprzyj')['body'], '510 370 000'));
 
 // Zdjęcia
