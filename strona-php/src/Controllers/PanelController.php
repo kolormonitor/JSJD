@@ -455,6 +455,9 @@ final class PanelController extends Controller
                 return in_array($raw, ['on', '1', 'true'], true) ? 1 : 0;
             case 'select':
                 if ($s === '') {
+                    if (isset($f['default'])) {
+                        return $f['default'];
+                    }
                     if ($req) {
                         $errors[$name] = 'Wybierz wartość.';
                     }
@@ -1591,7 +1594,7 @@ final class PanelController extends Controller
             return $this->render('panel/form.twig', ['title' => 'Popraw błędy', 'r' => $r, 'row' => $existing ?: [], 'values' => $values, 'previews' => $this->imagePreviews($r['fields'], $values), 'errors' => $errors, 'isNew' => $isNew, 'gallery' => !empty($r['gallery']) && $existing ? $this->galleryItems((int) $existing['id']) : null], 422);
         }
         if ($isNew) {
-            $id = (string) Db::insert($r['table'], $data);
+            $id = (string) Db::insert($r['table'], array_filter($data, fn ($v) => $v !== null));
         } else {
             Db::update($r['table'], [...$data, 'updated_at' => Util::now()], 'id = ?', [$id]);
         }

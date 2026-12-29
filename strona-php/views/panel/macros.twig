@@ -38,7 +38,7 @@
       {% endfor %}
     </div>
   {% elseif f.type == 'select' %}
-    <select class="pn-in" name="{{ f.name }}"><option value="">—</option>{% for o in f.options %}<option value="{{ o[0] }}"{% if v == o[0] %} selected{% endif %}>{{ o[1] }}</option>{% endfor %}</select>
+    {% set v = v ?: (f.default ?? v) %}<select class="pn-in" name="{{ f.name }}">{% if f.default is not defined %}<option value="">—</option>{% endif %}{% for o in f.options %}<option value="{{ o[0] }}"{% if v == o[0] %} selected{% endif %}>{{ o[1] }}</option>{% endfor %}</select>
   {% elseif f.type == 'textarea' %}
     <textarea class="pn-in" name="{{ f.name }}" rows="4">{{ v }}</textarea>
   {% elseif f.type == 'richtext' %}
