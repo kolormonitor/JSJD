@@ -721,7 +721,7 @@ final class PanelController extends Controller
                 continue;
             }
             try {
-                $out = Media::process($file['tmp_name'], $name);
+                $out = Media::process($file['tmp_name'], $name, (string) ($extra['dir'] ?? ''));
                 $id = Db::insert('media', [...$out, 'original_name' => $name, 'author' => ($extra['author'] ?? '') ?: null, 'folder' => $extra['folder'] ?? null]);
                 $saved[] = ['id' => $id, 'url' => '/uploads/media/' . $out['file'] . '-sm.webp', 'name' => $name];
             } catch (\Throwable $e) {
@@ -746,7 +746,8 @@ final class PanelController extends Controller
         if (!$this->can('media')) {
             return $this->json(['error' => 'Brak dostępu'], 403);
         }
-        [$saved, $failed] = $this->saveUploads($this->req->uploaded('files'), ['author' => $this->req->str('author', 120)]);
+        $dir = Media::dirFor($this->req->str('section', 40), $this->req->str('date', 40), $this->req->str('slug', 60));
+        [$saved, $failed] = $this->saveUploads($this->req->uploaded('files'), ['author' => $this->req->str('author', 120), 'dir' => $dir]);
         if ($this->req->wantsJson()) {
             return $this->json(['saved' => $saved, 'failed' => $failed]);
         }
@@ -813,7 +814,7 @@ final class PanelController extends Controller
             return $this->redirect("/panel/media/{$m['id']}");
         }
         try {
-            $out = Media::process($file['tmp_name'], (string) $file['name']);
+            $out = Media::process($file['tmp_name'], (string) $file['name'], str_contains((string) $m['file'], '/') ? dirname((string) $m['file']) : Media::dirFor('biblioteka'));
         } catch (\Throwable $e) {
             $this->pflash('Nie udało się wgrać zdjęcia: ' . $e->getMessage());
             return $this->redirect("/panel/media/{$m['id']}");
@@ -854,7 +855,7 @@ final class PanelController extends Controller
         if (!$g) {
             return false;
         }
-        [$saved, $failed] = $this->saveUploads($this->req->uploaded('files'), ['author' => $g['author'], 'folder' => 'galeria-' . $g['id']]);
+        [$saved, $failed] = $this->saveUploads($this->req->uploaded('files'), ['author' => $g['author'], 'folder' => 'galeria-' . $g['id'], 'dir' => Media::dirFor('galeria', '', (string) ($g['slug'] ?: 'galeria-' . $g['id']))]);
         $i = (int) Db::val('SELECT COALESCE(MAX(sort), 0) FROM gallery_items WHERE gallery_id = ?', [$g['id']]);
         foreach ($saved as $s) {
             Db::insert('gallery_items', ['gallery_id' => $g['id'], 'media_id' => $s['id'], 'sort' => ++$i]);

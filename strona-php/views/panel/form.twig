@@ -3,7 +3,7 @@
 {% block head %}<link rel="stylesheet" href="/vendor/quill/quill.snow.css">{% endblock %}
 {% block main %}
 {{ header(r.title, title, null, '<a class="pn-btn" href="/panel/' ~ r.route ~ '">← Lista</a>') }}
-<form method="post" class="pn-form" data-form>
+<form method="post" class="pn-form" data-form data-upload-dir="{{ r.route }}">
   <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
   <div class="pn-edit">
     <div class="pn-card pn-fields">

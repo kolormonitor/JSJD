@@ -33,10 +33,21 @@
 
   // Wysyłanie plików
   // Zdjęcia wysyłamy po jednym, żeby nie przekroczyć limitów serwera (rozmiar żądania, czas).
+  // Podkatalog na serwerze: dział (data-upload-dir na formularzu), rok z daty w formularzu i adres galerii.
+  function uploadHints(fd) {
+    var f = document.querySelector('[data-upload-dir]');
+    if (!f) return;
+    fd.append('section', f.dataset.uploadDir);
+    var d = f.querySelector('[name=starts_at], [name=published_at]');
+    fd.append('date', d && d.value ? d.value : '');
+    var sl = f.querySelector('[name=slug]');
+    fd.append('slug', sl && sl.value ? sl.value : '');
+  }
   function uploadOne(url, file, onProgress) {
     var fd = new FormData();
     fd.append('_csrf', csrf);
     fd.append('files[]', file);
+    uploadHints(fd);
     return new Promise(function (resolve, reject) {
       var x = new XMLHttpRequest();
       x.open('POST', url);

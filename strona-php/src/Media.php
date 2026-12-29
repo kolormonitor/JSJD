@@ -30,6 +30,32 @@ final class Media
         return '/uploads/media/' . $media['file'] . '-' . $size . '.webp';
     }
 
+    /**
+     * Podkatalog na nowe pliki: galeria/nazwa-galerii, wydarzenia/2027, aktualnosci/2027, ludzie, sklep, biblioteka/2027.
+     * Pliki wgrane wcześniej zostają tam, gdzie były, i mają te same adresy.
+     */
+    public static function cleanDir(string $dir): string
+    {
+        $parts = array_values(array_filter(array_map(fn ($p) => Util::slugify($p, 60), explode('/', $dir))));
+        return implode('/', array_slice($parts, 0, 3));
+    }
+
+    /** Podkatalog dla działu panelu (adres działu, np. wydarzenia) i daty z formularza. */
+    public static function dirFor(string $section, string $date = '', string $slug = ''): string
+    {
+        $year = preg_match('/^(20\d\d)/', $date, $m) ? $m[1] : date('Y');
+        return self::cleanDir(match ($section) {
+            'wydarzenia' => "wydarzenia/$year",
+            'aktualnosci' => "aktualnosci/$year",
+            'galerie', 'galeria' => 'galeria/' . ($slug ?: 'bez-nazwy'),
+            'ludzie' => 'ludzie',
+            'produkty', 'sklep' => 'sklep',
+            'strony' => 'strony',
+            'filmy' => 'filmy',
+            default => "biblioteka/$year",
+        });
+    }
+
     public static function slugName(?string $name): string
     {
         return Util::slugify((string) $name, 60) ?: 'zdjecie';
@@ -39,8 +65,9 @@ final class Media
      * Zamienia wgrany plik na rozmiary do strony.
      * @return array{file: string, width: int, height: int}
      */
-    public static function process(string $path, string $originalName): array
+    public static function process(string $path, string $originalName, string $dir = ''): array
     {
+        $dir = self::cleanDir($dir);
         @ini_set('memory_limit', '1024M');
         @set_time_limit(300);
         $info = @getimagesize($path);
@@ -48,11 +75,12 @@ final class Media
             throw new \RuntimeException('To nie jest obraz.');
         }
         foreach ([self::mediaDir(), self::originalsDir()] as $d) {
+            $d .= $dir !== '' ? "/$dir" : '';
             if (!is_dir($d)) {
                 mkdir($d, 0775, true);
             }
         }
-        $base = self::slugName($originalName) . '-' . bin2hex(random_bytes(4));
+        $base = ($dir !== '' ? "$dir/" : '') . self::slugName($originalName) . '-' . bin2hex(random_bytes(4));
         $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION)) ?: 'jpg';
         $ext = preg_match('/^[a-z0-9]{2,5}$/', $ext) ? $ext : 'jpg';
         copy($path, self::originalsDir() . "/$base.$ext");
@@ -151,7 +179,7 @@ final class Media
 
     public static function removeFiles(?string $base): void
     {
-        if (!$base || !preg_match('/^[a-z0-9-]+$/', $base)) {
+        if (!$base || !preg_match('#^[a-z0-9-]+(/[a-z0-9-]+){0,3}$#', $base)) {
             return;
         }
         foreach (array_keys(self::SIZES) as $size) {

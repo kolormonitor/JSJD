@@ -172,7 +172,11 @@ $j = json_decode($r['body'], true);
 check('wgranie zdjęcia', $r['code'] === 200 && count($j['saved'] ?? []) === 1, $r['body']);
 $file = $pdo->query('SELECT file, width FROM media ORDER BY id DESC LIMIT 1')->fetch(PDO::FETCH_ASSOC);
 check('zdjęcie zmniejszone do 3 rozmiarów WebP', is_file($env['UPLOAD_DIR'] . "/media/{$file['file']}-lg.webp") && getimagesize($env['UPLOAD_DIR'] . "/media/{$file['file']}-lg.webp")[0] === 2400 && getimagesize($env['UPLOAD_DIR'] . "/media/{$file['file']}-sm.webp")[0] === 480);
-check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 1);
+check('nowe zdjęcie w podkatalogu biblioteka/rok', str_starts_with($file['file'], 'biblioteka/' . date('Y') . '/'), $file['file']);
+$r = req('POST', '/panel/media/upload', ['_csrf' => $t, 'section' => 'wydarzenia', 'date' => '2027-01-24T15:00', 'files[]' => new CURLFile($jpg, 'image/jpeg', 'Plakat.jpg')], ['Accept: application/json', "X-CSRF-Token: $t"], true);
+$f2 = $pdo->query('SELECT file FROM media ORDER BY id DESC LIMIT 1')->fetchColumn();
+check('zdjęcie wydarzenia w wydarzenia/2027', str_starts_with((string) $f2, 'wydarzenia/2027/') && is_file($env['UPLOAD_DIR'] . "/media/$f2-sm.webp"), (string) $f2);
+check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 2);
 
 // Nabór i zgłoszenie do chóru
 $t = csrf('/panel/nabory/nowy');
