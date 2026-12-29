@@ -10,7 +10,7 @@ $STATUS = [['published', 'Opublikowane'], ['draft', 'Szkic']];
 $PEOPLE_SECTIONS = [
   ['tworcy', 'Twórcy'], ['pomyslodawcy', 'Pomysłodawcy'], ['muzycy', 'Muzycy i soliści'],
   ['orkiestra', 'Orkiestra'], ['kompozytorzy', 'Kompozytorzy'], ['chor', 'Chór'],
-  ['duszpasterze', 'Duszpasterze'], ['organizatorzy', 'Organizatorzy'], ['bez-nich', 'Bez nich nie byłoby koncertu'], ['media', 'Media'],
+  ['duszpasterze', 'Duszpasterze'], ['organizatorzy', 'Organizatorzy'], ['bez-nich', 'Bez nich nie byłoby koncertu'], ['media', 'Media'], ['dawni', 'Byli z nami (dawni współtwórcy)'],
 ];
 
 $PRODUCT_CATEGORIES = [['muzyka', 'Muzyka'], ['film', 'Film'], ['budziaszek', 'Jan Budziaszek']];
@@ -18,7 +18,7 @@ $PRODUCT_FORMATS = [['cd', 'CD audio'], ['dvd', 'DVD wideo'], ['pendrive', 'Pend
 $VIDEO_KINDS = [['utwor', 'Utwór wideo (Muzyka)'], ['reportaz', 'Reportaż / film o koncercie'], ['transmisja', 'Transmisja']];
 $POST_CATEGORIES = [['wydarzenia', 'Wydarzenia'], ['koncert', 'Koncert'], ['chor', 'Chór'], ['plyty', 'Płyty'], ['fundacja', 'Fundacja']];
 $DONOR_STATUS = [['published', 'Widoczny'], ['hidden', 'Ukryty']];
-$DONOR_KINDS = [['partner', 'Partner'], ['sponsor', 'Sponsor'], ['patron', 'Patron']];
+$DONOR_KINDS = [['organizator', 'Organizator'], ['partner-strategiczny', 'Partner strategiczny'], ['wspolorganizator', 'Współorganizator'], ['wspolpraca', 'Współpraca'], ['wsparcie', 'Wsparcie koncertu'], ['partner', 'Partner (stary rodzaj)'], ['sponsor', 'Sponsor (stary rodzaj)'], ['patron', 'Patron (stary rodzaj)']];
 $FORMS = [['chor', 'Chór'], ['orkiestra', 'Orkiestra'], ['wolontariusz', 'Wolontariusz'], ['akredytacja', 'Akredytacja prasowa']];
 
 return [

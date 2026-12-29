@@ -114,10 +114,10 @@ final class PublicController extends Controller
         return $rows;
     }
 
-    /** Darczyńcy w kolejności: Partnerzy, Sponsorzy, Patroni; nieprzypisani na końcu. */
+    /** Darczyńcy w kolejności rodzajów (Grzegorz, 29.12.2026); stare rodzaje Partner/Sponsor/Patron po nowych, nieprzypisani na końcu. */
     public static function donorGroups(array $donors): array
     {
-        $defs = [['partner', 'partnerzy', 'Partnerzy'], ['sponsor', 'sponsorzy', 'Sponsorzy'], ['patron', 'patroni', 'Patroni']];
+        $defs = [['organizator', 'organizator', 'Organizator'], ['partner-strategiczny', 'partner-strategiczny', 'Partner strategiczny'], ['wspolorganizator', 'wspolorganizatorzy', 'Współorganizatorzy'], ['wspolpraca', 'wspolpraca', 'Współpraca'], ['wsparcie', 'wsparcie-koncertu', 'Wsparcie koncertu'], ['partner', 'partnerzy', 'Partnerzy'], ['sponsor', 'sponsorzy', 'Sponsorzy'], ['patron', 'patroni', 'Patroni']];
         $groups = [];
         foreach ($defs as [$kind, $id, $label]) {
             $items = array_values(array_filter($donors, fn ($d) => ($d['kind'] ?? '') === $kind));
@@ -125,7 +125,7 @@ final class PublicController extends Controller
                 $groups[] = ['id' => $id, 'label' => $label, 'items' => $items];
             }
         }
-        $rest = array_values(array_filter($donors, fn ($d) => !in_array($d['kind'] ?? '', ['patron', 'sponsor', 'partner'], true)));
+        $rest = array_values(array_filter($donors, fn ($d) => !in_array($d['kind'] ?? '', array_column($defs, 0), true)));
         if ($rest) {
             $groups[] = ['id' => 'darczyncy-lista', 'label' => $groups ? 'Pozostali darczyńcy' : 'Darczyńcy', 'items' => $rest];
         }
@@ -866,7 +866,7 @@ final class PublicController extends Controller
             return $out;
         };
         return match ($slug) {
-            'koncert' => ['founders' => $byName(['Jan Budziaszek', 'ks. Mariusz Mik', 'ks. Andrzej Cypryś'])],
+            'koncert' => ['founders' => $byName(['Jan Budziaszek', 'ks. Mariusz Mik', 'ks. Andrzej Cypryś', 'Zespół New Life’M'])],
             'nuty' => ['materials' => self::materials((string) I18n::pick(Content::page('nuty')['c']['materials'] ?? '', 'pl'))],
             'teksty' => ['lyrics' => json_decode((string) @file_get_contents(APP_ROOT . '/config/lyrics.json'), true) ?: []],
             default => [],
