@@ -207,6 +207,38 @@ final class Events
         echo 'TRUE';
     }
 
+    /**
+     * Po zapisie w panelu: godziny wydarzenia z pól „Początek” i „Godzina drugiego koncertu”.
+     * Nazwy, godziny końca i limity zapisane wcześniej przy tych samych godzinach zostają.
+     */
+    public static function normalizeTimes(int $eventId): void
+    {
+        $e = Db::one('SELECT * FROM events WHERE id = ?', [$eventId]);
+        if (!$e) {
+            return;
+        }
+        $t2 = '';
+        if (preg_match('/^(\d{1,2})[:.]?(\d{2})$/', trim((string) ($e['time2'] ?? '')), $m) && (int) $m[1] < 24 && (int) $m[2] < 60) {
+            $t2 = sprintf('%02d:%s', $m[1], $m[2]);
+        }
+        $start = Util::fmtTime($e['starts_at']);
+        $old = [];
+        foreach (preg_split('/\R/u', (string) ($e['times'] ?? '')) as $line) {
+            foreach (self::times($line) as $t) {
+                $old[str_pad(substr($t['time'], 0, 5), 5, '0', STR_PAD_LEFT)] = trim($line);
+            }
+        }
+        $times = null;
+        if ($t2 !== '' && $t2 !== $start) {
+            $lines = [];
+            foreach ([$start, $t2] as $h) {
+                $lines[] = $old[$h] ?? $h;
+            }
+            $times = implode("\n", $lines);
+        }
+        Db::update('events', ['times' => $times, 'time2' => $t2 ?: null], 'id = ?', [$eventId]);
+    }
+
     /** Kafelek wydarzenia w Aktualnościach: wpis tworzony, aktualizowany albo usuwany razem z wydarzeniem. */
     public static function syncNews(int $eventId): void
     {
@@ -218,6 +250,7 @@ final class Events
             }
             return;
         }
+        $thumb = ($e['tile'] ?? 'thumb') !== 'poster' && !empty($e['thumb_id']);
         $desc = json_decode((string) ($e['description'] ?? ''), true) ?: [];
         $lead = [];
         foreach ((array) $desc as $l => $html) {
@@ -225,7 +258,8 @@ final class Events
         }
         $data = [
             'title' => $e['title'], 'lead' => $lead ? json_encode($lead, JSON_UNESCAPED_UNICODE) : null, 'body' => null,
-            'media_id' => $e['media_id'], 'image_url' => $e['image_url'] ?? null, 'link' => self::path($e),
+            'media_id' => $thumb ? $e['thumb_id'] : $e['media_id'], 'image_url' => $thumb ? null : ($e['image_url'] ?? null), 'link' => self::path($e),
+            'img_fit' => ($e['tile'] ?? '') === 'poster' ? 'contain' : null,
             'category' => 'wydarzenia', 'status' => $e['status'], 'updated_at' => Util::now(),
         ];
         if ($post) {

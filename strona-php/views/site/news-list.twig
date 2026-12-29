@@ -8,7 +8,7 @@
 {% if featured %}
 {% set fimg = ui.src(featured, 'lg', '')|trim %}
 <a href="{{ postUrl(featured) }}" style="display: flex; flex-wrap: wrap; background: #FFFFFF; color: #0B1B3F; text-decoration: none; box-shadow: 0 10px 30px rgba(0,60,140,0.10); margin-bottom: 56px">
-{% if fimg %}<img src="{{ fimg }}" alt="" style="flex: 0 1 380px; min-width: 0; width: 380px; aspect-ratio: 707 / 1000; object-fit: cover; display: block">{% endif %}
+{% if fimg %}<img src="{{ fimg }}" alt="" style="flex: 0 1 380px; min-width: 0; width: 380px; aspect-ratio: 707 / 1000; object-fit: {{ (featured.img_fit ?? '') == 'contain' ? 'contain' : 'cover' }}; background: #0A2A7A; display: block">{% endif %}
 <span style="flex: 1 1 420px; padding: 40px 44px; display: flex; flex-direction: column; gap: 16px; justify-content: center">
 <span style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><span style="background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 16px; letter-spacing: 0.08em; padding: 6px 12px">Wyróżnione</span>{% for c in cats %}{% if c[0] == featured.category %}<span style="background: #D6F0FA; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 16px; letter-spacing: 0.08em; padding: 6px 12px">{{ c[1] }}</span>{% endif %}{% endfor %}</span>
 <span style="font-weight: 700; font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase; color: #0050C8">{{ featured.published_at | fdate(lang) }}</span>

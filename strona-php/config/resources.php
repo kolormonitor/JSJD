@@ -50,8 +50,7 @@ return [
     'fields' => [
       ['name' => 'title', 'label' => 'Nazwa', 'type' => 'text', 'i18n' => true, 'required' => true],
       ['name' => 'starts_at', 'label' => 'Początek', 'type' => 'datetime', 'required' => true],
-      ['name' => 'ends_at', 'label' => 'Koniec', 'type' => 'datetime'],
-      ['name' => 'times', 'label' => 'Godziny (gdy wydarzenie jest kilka razy tego samego dnia)', 'type' => 'textarea', 'hint' => 'Każda godzina w osobnej linii: godzina | nazwa | limit miejsc, np. „15:00–17:00 | Kolędowanie I | 300”. Nazwa i limit nie są obowiązkowe.'],
+      ['name' => 'time2', 'label' => 'Godzina drugiego koncertu tego samego dnia (opcjonalnie, np. 18:30)', 'type' => 'text', 'hint' => 'Wpisz, gdy wydarzenie jest dwa razy jednego dnia (jak Wieczór Kolęd o 15:00 i 18:30). Puste = jedna godzina z pola „Początek”.'],
       ['name' => 'place', 'label' => 'Miejsce (np. Park Sybiraków)', 'type' => 'text'],
       ['name' => 'city', 'label' => 'Miejscowość', 'type' => 'text'],
       ['name' => 'admission', 'label' => 'Wstęp', 'type' => 'select', 'options' => [['free', 'Wstęp wolny'], ['tickets', 'Bilety'], ['invite', 'Zaproszenia'], ['registration', 'Wymagana rejestracja']]],
@@ -62,6 +61,8 @@ return [
       ['name' => 'reg_max', 'label' => 'Najwięcej osób lub biletów w jednym zgłoszeniu', 'type' => 'number', 'hint' => 'Puste = 5 osób.'],
       ['name' => 'description', 'label' => 'Opis', 'type' => 'richtext', 'i18n' => true],
       ['name' => 'media_id', 'label' => 'Zdjęcie lub plakat', 'type' => 'image'],
+      ['name' => 'thumb_id', 'label' => 'Miniatura na kafelki (opcjonalnie)', 'type' => 'image', 'hint' => 'Kafelek w Aktualnościach. Gdy plakat źle wygląda po przycięciu, wgraj tu osobny obrazek.'],
+      ['name' => 'tile', 'label' => 'Na kafelku pokazuj', 'type' => 'select', 'default' => 'thumb', 'options' => [['thumb', 'Miniaturę (bez miniatury: przycięty plakat)'], ['poster', 'Cały plakat, bez przycinania']]],
       ['name' => 'image_url', 'label' => 'Plakat z linku (gdy nie ma zdjęcia z biblioteki)', 'type' => 'url'],
       ['name' => 'featured', 'label' => 'Wyróżnij na stronie głównej', 'type' => 'bool'],
       ['name' => 'in_news', 'label' => 'Pokaż w Aktualnościach (kafelek z tytułem, opisem i plakatem prowadzi na stronę wydarzenia)', 'type' => 'bool', 'default' => true],

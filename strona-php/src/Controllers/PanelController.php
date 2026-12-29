@@ -1707,6 +1707,7 @@ final class PanelController extends Controller
             Db::update($r['table'], [...$data, 'updated_at' => Util::now()], 'id = ?', [$id]);
         }
         if ($r['table'] === 'events') {
+            Events::normalizeTimes((int) $id);
             Events::syncNews((int) $id);
         }
         $first = $r['fields'][0]['name'];

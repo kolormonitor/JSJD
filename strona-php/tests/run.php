@@ -125,12 +125,12 @@ check('wydarzenie na stronie', str_contains(req('GET', '/wydarzenia')['body'], '
 // Wydarzenie z dwiema godzinami i biletami (płatność przelewem, bez Tpay w .env)
 $t = csrf('/panel/wydarzenia/nowy');
 $r = req('POST', '/panel/wydarzenia/nowy', ['_csrf' => $t, 'title__pl' => 'Koncert biletowany', 'starts_at' => '2027-01-24T15:00', 'place' => 'Hotel', 'city' => 'Rzeszów', 'admission' => 'tickets',
-    'times' => "15:00–17:00 | Koncert I\n18:30–21:00 | Koncert II", 'tickets' => "15:00 | Bilet zwykły | 69,99 | 3\n18:30 | Bilet zwykły | 69,99 | 10", 'registration' => 'on', 'reg_max' => '5', 'status' => 'published']);
+    'time2' => '18.30', 'tickets' => "15:00 | Bilet zwykły | 69,99 | 3\n18:30 | Bilet zwykły | 69,99 | 10", 'registration' => 'on', 'reg_max' => '5', 'status' => 'published']);
 check('wydarzenie z biletami w panelu', $r['code'] === 303, $r['body']);
 $evId = (int) $pdo->query("SELECT id FROM events WHERE title LIKE '%Koncert biletowany%'")->fetchColumn();
 $t = csrf("/wydarzenia/$evId");
 $page = req('GET', "/wydarzenia/$evId")['body'];
-check('strona wydarzenia z godzinami i biletami', str_contains($page, 'Koncert II') && str_contains($page, 'qty[t1]'));
+check('strona wydarzenia z godzinami i biletami', str_contains($page, '18:30') && str_contains($page, 'qty[t1]'));
 $order = ['_csrf' => $t, 'started_at' => (string) (int) ((microtime(true) - 10) * 1000), 'slot' => '0', 'qty' => ['t0' => '4'], 'first_name' => 'Ewa', 'last_name' => 'Kowal', 'email' => 'ewa@example.com', 'phone' => '600', 'consent' => '1'];
 check('nie sprzeda więcej niż pula', req('POST', "/wydarzenia/$evId", $order)['code'] === 422);
 $order['qty'] = ['t0' => '2'];
