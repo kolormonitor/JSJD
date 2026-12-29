@@ -1122,7 +1122,10 @@
 "Dołożyli swoje serce": "They gave their heart",
 "Współtworzyli koncert": "They helped build the concert",
 "Ludzie, którzy przez lata budowali ten koncert i pełnili przy nim ważne role. Ich praca i serce są w nim do dziś. Dziękujemy!": "People who built this concert over the years and held important roles in it. Their work and heart are still part of it today. Thank you!",
-"Współorganizator": "Co-organiser"
+"Współorganizator": "Co-organiser",
+"Dziękujemy": "Thank you",
+"Darczyńcy koncertu": "Concert donors",
+"Zobacz wszystkich →": "See them all →"
 },
 "de": {
 "Zdjęcia z koncertów": "Fotos von den Konzerten",
@@ -2247,7 +2250,10 @@
 "Dołożyli swoje serce": "Sie haben ihr Herz gegeben",
 "Współtworzyli koncert": "Sie haben das Konzert mitgestaltet",
 "Ludzie, którzy przez lata budowali ten koncert i pełnili przy nim ważne role. Ich praca i serce są w nim do dziś. Dziękujemy!": "Menschen, die dieses Konzert über Jahre aufgebaut und wichtige Aufgaben übernommen haben. Ihre Arbeit und ihr Herz stecken bis heute darin. Danke!",
-"Współorganizator": "Mitveranstalter"
+"Współorganizator": "Mitveranstalter",
+"Dziękujemy": "Danke",
+"Darczyńcy koncertu": "Spender des Konzerts",
+"Zobacz wszystkich →": "Alle ansehen →"
 },
 "es": {
 "Zdjęcia z koncertów": "Fotos de los conciertos",
@@ -3378,6 +3384,9 @@
 "Dołożyli swoje serce": "Pusieron su corazón",
 "Współtworzyli koncert": "Ayudaron a crear el concierto",
 "Ludzie, którzy przez lata budowali ten koncert i pełnili przy nim ważne role. Ich praca i serce są w nim do dziś. Dziękujemy!": "Personas que durante años construyeron este concierto y desempeñaron en él papeles importantes. Su trabajo y su corazón siguen en él hoy. ¡Gracias!",
-"Współorganizator": "Coorganizador"
+"Współorganizator": "Coorganizador",
+"Dziękujemy": "Gracias",
+"Darczyńcy koncertu": "Donantes del concierto",
+"Zobacz wszystkich →": "Verlos a todos →"
 }
 }

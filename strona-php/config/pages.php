@@ -67,6 +67,7 @@ $SYSTEM_PAGES = [
   ['slug' => 'reportaze', 'template' => 'listing', 'title' => 'Filmy o koncercie'],
   ['slug' => 'dolacz', 'template' => 'join', 'title' => 'Dołącz do rodziny JSJD'],
   ['slug' => 'wesprzyj', 'template' => 'content', 'title' => 'Wesprzyj koncert'],
+  ['slug' => 'darczyncy', 'template' => 'content', 'title' => 'Darczyńcy'],
   ['slug' => 'transmisja', 'template' => 'live', 'title' => 'Transmisja na żywo'],
   ['slug' => 'plyty', 'template' => 'listing', 'title' => 'Płyty muzyczne'],
   ['slug' => 'teksty', 'template' => 'content', 'title' => 'Teksty pieśni'],

@@ -8,7 +8,7 @@
 <div style="position: relative; width: 100%; background: rgba(0,35,105,0.62)">
 <div style="max-width: 1360px; margin: 0 auto; padding: 36px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 640px">
-{% if donorGroups ?? [] %}<nav aria-label="{{ 'Darczyńcy' | mk(lang) }}" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px">{% for g in donorGroups %}<a href="#{{ g.id }}" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">{{ g.label | mk(lang) }}</a>{% endfor %}</nav>{% endif %}
+
 <p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #7FD3F2">Zostań darczyńcą</p>
 <h1 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(56px, 8vw, 120px); line-height: 0.86">Koncert {{ settings.concert_date | year }}<br><span style="color: #7FD3F2">dzięki Tobie</span></h1>
 <p style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; max-width: 640px">Wstęp na koncert jest bezpłatny. Koszt organizacji to około 500 000 zł: muzyka, próby, pozwolenia, scena, nagłośnienie, światło, telebimy i honoraria artystów.</p>
@@ -88,6 +88,13 @@
 </div>
 </section>
 
+<section style="background: #0050C8; padding: 0 32px">
+<a href="{{ url('/darczyncy') }}" style="max-width: 1360px; margin: 0 auto; min-height: 120px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; color: #FFFFFF; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #7FD3F2">Dziękujemy</span><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 48px; line-height: 0.9">Darczyńcy koncertu</span></span>
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; padding: 14px 26px; background: #FFFFFF; color: #0050C8">Zobacz wszystkich →</span>
+</a>
+</section>
+
 <section style="position: relative; color: #FFFFFF; padding: 96px 32px; overflow: hidden">
 <img src="/static/mk/dron-tlum-czerwony.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
 <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,40,120,0.72)"></div>
@@ -108,38 +115,7 @@
 </div>
 </section>
 
-<section id="darczyncy" style="background: #EEF6FB; padding: 88px 32px">
-<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 520px">
-<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #0050C8">Darczyńcy</p>
-<h2 style="margin: 0 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 56px; line-height: 0.9">Dziękujemy wszystkim darczyńcom</h2>
-<p style="margin: 0; font-size: 17px; color: #4A5878; line-height: 1.6">Lista darczyńców indywidualnych, którzy zgodzili się na publikację. Kontakt w sprawie sponsoringu: <a href="mailto:fundacja@jednegoserca.pl">fundacja@jednegoserca.pl</a>, ks. Andrzej Cypryś, ks. Mariusz Mik, Stanisław Futyma.</p>
-</div>
-<a href="#partnerzy" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; padding: 14px 26px; display: inline-block; background: #0050C8; color: #FFFFFF">Zobacz partnerów</a>
-</div>
-<div style="max-width: 1360px; margin: 64px auto 0">
-<h3 id="partnerzy" style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.95">Partnerzy, patroni i sponsorzy</h3>
-<p style="margin: 0 0 24px; font-size: 17px; color: #4A5878; line-height: 1.6">Instytucje, media i firmy, które wspierały koncerty JSJD. Dziękujemy!</p>
-{% if donors ?? [] %}
-{{ ui.donorStyles() }}
-{% set top = donorGroups|filter(g => g.top ?? false) %}
-{% if top %}<div class="dn-top">{% for g in top %}<div id="{{ g.id }}" class="dn-top-col">
-<div class="dn-top-logos">{% for d in g.items %}{{ ui.donor(d, lang) }}{% endfor %}</div>
-<p class="dn-top-cap">{{ g.label | mk(lang) }}</p>
-</div>{% endfor %}</div>{% endif %}
-{% for g in donorGroups|filter(g => not (g.top ?? false)) %}
-{% if donorGroups|length > 1 %}<h4 id="{{ g.id }}" style="margin: 40px 0 16px; scroll-margin-top: 110px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 30px; color: #0050C8">{{ g.label | mk(lang) }}</h4>{% endif %}
-<div class="dn-grid">{% for d in g.items %}{{ ui.donor(d, lang) }}{% endfor %}</div>
-{% endfor %}
-{% else %}
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
-{% for p in partners %}
-<li style="background: #FFFFFF; border: 1px solid #DCE6F2; padding: 10px 14px; font-size: 15px; font-weight: 700">{{ p }}</li>
-{% endfor %}
-</ul>
-{% endif %}
-</div>
-</section>
+
 
 {% if f('body') %}<section style="padding: 0 32px 72px"><div class="prose" style="max-width: 900px; margin: 0 auto">{{ f('body')|raw }}</div></section>{% endif %}
 {% endblock %}

@@ -1,0 +1,41 @@
+{% extends "site/mk.twig" %}
+{% import "mk/ui.twig" as ui %}
+{% block page %}
+{% set heronav %}{% if donorGroups ?? [] %}<nav aria-label="{{ 'Darczyńcy' | mk(lang) }}" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0">{% for g in donorGroups %}<a href="#{{ g.id }}" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">{{ g.label | mk(lang) }}</a>{% endfor %}</nav>{% endif %}{% endset %}
+{{ ui.hero('Dziękujemy', 'Darczyńcy', 'koncertu', ui.pimg(page, 'hero', 'dron-park.jpg')|trim, 'Koncert JSJD w Parku Sybiraków', 520, heronav) }}
+
+<section id="darczyncy" style="background: #EEF6FB; padding: 88px 32px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #0050C8">Darczyńcy</p>
+<h2 style="margin: 0 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 56px; line-height: 0.9">Dziękujemy wszystkim darczyńcom</h2>
+<p style="margin: 0; font-size: 17px; color: #4A5878; line-height: 1.6">Lista darczyńców indywidualnych, którzy zgodzili się na publikację. Kontakt w sprawie sponsoringu: <a href="mailto:fundacja@jednegoserca.pl">fundacja@jednegoserca.pl</a>, ks. Andrzej Cypryś, ks. Mariusz Mik, Stanisław Futyma.</p>
+</div>
+<a href="{{ url('/wesprzyj') }}" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; padding: 14px 26px; display: inline-block; background: #0050C8; color: #FFFFFF">Wesprzyj koncert</a>
+</div>
+<div style="max-width: 1360px; margin: 64px auto 0">
+<h3 id="partnerzy" style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.95">Partnerzy, patroni i sponsorzy</h3>
+<p style="margin: 0 0 24px; font-size: 17px; color: #4A5878; line-height: 1.6">Instytucje, media i firmy, które wspierały koncerty JSJD. Dziękujemy!</p>
+{% if donors ?? [] %}
+{{ ui.donorStyles() }}
+{% set top = donorGroups|filter(g => g.top ?? false) %}
+{% if top %}<div class="dn-top">{% for g in top %}<div id="{{ g.id }}" class="dn-top-col">
+<div class="dn-top-logos">{% for d in g.items %}{{ ui.donor(d, lang) }}{% endfor %}</div>
+<p class="dn-top-cap">{{ g.label | mk(lang) }}</p>
+</div>{% endfor %}</div>{% endif %}
+{% for g in donorGroups|filter(g => not (g.top ?? false)) %}
+{% if donorGroups|length > 1 %}<h4 id="{{ g.id }}" style="margin: 40px 0 16px; scroll-margin-top: 110px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 30px; color: #0050C8">{{ g.label | mk(lang) }}</h4>{% endif %}
+<div class="dn-grid">{% for d in g.items %}{{ ui.donor(d, lang) }}{% endfor %}</div>
+{% endfor %}
+{% else %}
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+{% for p in partners %}
+<li style="background: #FFFFFF; border: 1px solid #DCE6F2; padding: 10px 14px; font-size: 15px; font-weight: 700">{{ p }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+</div>
+</section>
+
+{% if f('body') %}<section style="padding: 0 32px 72px"><div class="prose" style="max-width: 900px; margin: 0 auto">{{ f('body')|raw }}</div></section>{% endif %}
+{% endblock %}

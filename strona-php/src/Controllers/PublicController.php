@@ -50,6 +50,7 @@ final class PublicController extends Controller
             ['POST', '/kontakt', 'contactSubmit'],
             ['POST', '/newsletter', 'newsletter'],
             ['GET', '/wesprzyj', 'support'],
+            ['GET', '/darczyncy', 'donorsPage'],
             ['POST', '/wesprzyj', 'donate'],
             ['GET', '/{slug}', 'page'],
         ];
@@ -778,6 +779,12 @@ final class PublicController extends Controller
     }
 
     // --- Wesprzyj ---
+    protected function donorsPage(): bool
+    {
+        $donors = self::donors();
+        return $this->listPage('darczyncy', 'site/donors.twig', ['partners' => self::partners(true), 'donors' => $donors, 'donorGroups' => self::donorGroups($donors)], 'Darczyńcy');
+    }
+
     protected function support(array $extra = []): bool
     {
         $s = Settings::all();
@@ -786,7 +793,7 @@ final class PublicController extends Controller
         $amounts = array_values(array_filter(array_map('trim', explode(',', (string) ($s['donation_amounts'] ?? '')))));
         return $this->listPage('wesprzyj', 'site/support.twig', [
             'progress' => $progress, 'amounts' => $amounts ?: ['10', '30', '50', '100', '300', '500', '1000', '3000'],
-            'partners' => self::partners(true), 'donors' => $donors = self::donors(), 'donorGroups' => self::donorGroups($donors), 'tpay' => Tpay::enabled(), 'donated' => $this->req->q('darowizna') ? ($this->req->q('platnosc') === 'blad' ? 'blad' : 'ok') : null, ...$extra,
+            'tpay' => Tpay::enabled(), 'donated' => $this->req->q('darowizna') ? ($this->req->q('platnosc') === 'blad' ? 'blad' : 'ok') : null, ...$extra,
         ], 'Wesprzyj');
     }
 

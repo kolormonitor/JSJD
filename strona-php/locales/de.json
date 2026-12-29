@@ -201,5 +201,6 @@
  "common.pages": "Seiten",
  "notFound.title": "Seite nicht gefunden",
  "notFound.text": "Die Adresse hat sich beim Umzug auf die neue Seite vielleicht geändert.",
- "notFound.home": "Startseite"
+ "notFound.home": "Startseite",
+ "nav.donors": "Spender"
 }

@@ -71,7 +71,7 @@ function csrf(string $path): string
 }
 
 echo "Strona publiczna\n";
-foreach (['/', '/en', '/de', '/es', '/aktualnosci', '/wydarzenia', '/ludzie', '/utwory', '/reportaze', '/transmisja', '/plyty', '/galeria', '/dolacz', '/dolacz/chor', '/dolacz/orkiestra', '/dolacz/wolontariusz', '/akredytacje', '/kontakt', '/wesprzyj', '/koncert', '/sklep', '/koszyk', '/en/kontakt'] as $p) {
+foreach (['/', '/en', '/de', '/es', '/aktualnosci', '/wydarzenia', '/ludzie', '/utwory', '/reportaze', '/transmisja', '/plyty', '/galeria', '/dolacz', '/dolacz/chor', '/dolacz/orkiestra', '/dolacz/wolontariusz', '/akredytacje', '/kontakt', '/wesprzyj', '/darczyncy', '/koncert', '/sklep', '/koszyk', '/en/kontakt'] as $p) {
     $r = req('GET', $p);
     check("GET $p", $r['code'] === 200 && !str_contains($r['body'], '<pre>'), "kod {$r['code']}");
 }
@@ -198,9 +198,11 @@ check('zbiorcze przypisanie rodzaju darczyńców', (int) $pdo->query("SELECT COU
 check('panel: filtr nieprzypisanych', str_contains(req('GET', '/panel/darczyncy?kind=-')['body'], 'Nieprzypisanych: 168'));
 req('POST', '/panel/darczyncy/zbiorczo', ['_csrf' => $t, 'status' => 'hidden', 'ids' => [$ids[0]]]);
 $hid = $pdo->query("SELECT name FROM donors WHERE id = " . (int) $ids[0])->fetchColumn();
-check('ukryty darczyńca znika z Wesprzyj, zostaje w panelu', !str_contains(req('GET', '/wesprzyj')['body'], 'alt="' . htmlspecialchars($hid) . '"') && str_contains(req('GET', '/panel/darczyncy?status=hidden')['body'], 'Ukryty'));
+check('ukryty darczyńca znika z Wesprzyj, zostaje w panelu', !str_contains(req('GET', '/darczyncy')['body'], 'alt="' . htmlspecialchars($hid) . '"') && str_contains(req('GET', '/panel/darczyncy?status=hidden')['body'], 'Ukryty'));
+$w = req('GET', '/darczyncy')['body'];
+check('Darczyńcy: link do patronów u góry i grupa', str_contains($w, 'href="#patroni"') && str_contains($w, 'id="patroni"'));
 $w = req('GET', '/wesprzyj')['body'];
-check('Wesprzyj: link do patronów u góry i grupa', str_contains($w, 'href="#patroni"') && str_contains($w, 'id="patroni"'));
+check('Wesprzyj: belka do Darczyńców, bez listy logotypów', str_contains($w, 'href="/darczyncy"') && !str_contains($w, 'class="dn-grid"'));
 req('POST', "/panel/media/$looseId", ['_csrf' => $t, 'focus_y' => '20']);
 $r = req('POST', "/panel/media/$looseId", ['_csrf' => $t, 'focus_y' => '30', 'wroc' => '/panel/strony/1']);
 check('po zapisie kadru zostaje powrót do edycji strony', str_contains($r['location'], 'wroc=%2Fpanel%2Fstrony%2F1') && str_contains(req('GET', "/panel/media/$looseId?wroc=/panel/strony/1")['body'], 'Wróć do edycji strony'));

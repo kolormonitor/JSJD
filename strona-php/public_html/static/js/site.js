@@ -65,6 +65,11 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
 
+  // Stare odnośniki do darczyńców na Wesprzyj prowadzą teraz do strony Darczyńcy
+  if (/\/wesprzyj\/?$/.test(location.pathname) && /^#(darczyncy|partnerzy|patroni|sponsorzy|organizator|partner-strategiczny|wspolorganizator|wspolpraca|wsparcie-koncertu|darczyncy-lista)$/.test(location.hash)) {
+    location.replace(location.pathname.replace(/wesprzyj\/?$/, 'darczyncy') + (location.hash === '#darczyncy' ? '' : location.hash));
+  }
+
   // Galeria: powiększenie zdjęć
   var lb = document.querySelector('.lightbox');
   var links = [].slice.call(document.querySelectorAll('[data-lb]'));

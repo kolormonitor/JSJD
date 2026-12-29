@@ -230,7 +230,7 @@
 {% else %}
 <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 28px; background: #EEF6FB">{% for p in partners|slice(0, 40) %}<span style="padding: 6px 10px; background: #FFFFFF; border: 1px solid #DCE6F2; font-size: 13px; font-weight: 700">{{ p }}</span>{% endfor %}</div>
 {% endif %}
-<p style="margin: 20px 0 0">{{ ui.more('Lista darczyńców ↗', url('/wesprzyj') ~ '#darczyncy') }}</p>
+<p style="margin: 20px 0 0">{{ ui.more('Lista darczyńców ↗', url('/darczyncy')) }}</p>
 </div>
 </section>
 {% include "partials/yt-modal.twig" %}
