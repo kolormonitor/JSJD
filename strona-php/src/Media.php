@@ -33,7 +33,9 @@ final class Media
         if ($size === 'xl' && empty($media['xl'])) {
             $size = 'lg'; // zdjęcie sprzed wersji 4K
         }
-        return '/uploads/media/' . $media['file'] . '-' . $size . '.webp';
+        // Wersja w adresie: po podmianie pliku przeglądarka i serwer nie pokażą starej kopii z pamięci.
+        $v = (int) ($media['version'] ?? 1);
+        return '/uploads/media/' . $media['file'] . '-' . $size . '.webp' . ($v > 1 ? '?v=' . $v : '');
     }
 
     /**
