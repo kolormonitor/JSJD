@@ -25,7 +25,7 @@ html{scroll-behavior:smooth}
 <a href="#duszpasterze" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Duszpasterze</a>
 <a href="#zespol" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Organizatorzy</a>
 <a href="#bez-nich" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Bez nich nie byłoby koncertu</a>
-<a href="#media" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Media</a>{% if people.dawni ?? [] %}<a href="#dawni" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Byli z nami</a>{% endif %}
+<a href="#media" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Media</a>{% if people.dawni ?? [] %}<a href="#dawni" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Dołożyli swoje serce</a>{% endif %}
 </nav>
 </div>
 </section>
@@ -228,9 +228,9 @@ html{scroll-behavior:smooth}
 {% if people.dawni ?? [] %}
 <section id="dawni" style="background: #EEF6FB; padding: 96px 32px">
 <div style="max-width: 1360px; margin: 0 auto">
-<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #0050C8; font-weight: 600">Współtwórcy z poprzednich lat</p>
-<h2 style="margin: 12px 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Byli z nami</h2>
-<p style="margin: 0 0 40px; font-size: 18px; color: #4A5878; max-width: 680px; line-height: 1.6">Osoby, które przez lata pełniły ważne funkcje przy koncercie, choć dziś już w nim nie uczestniczą. Dziękujemy za wszystko, co wnieśli.</p>
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #0050C8; font-weight: 600">Współtworzyli koncert</p>
+<h2 style="margin: 12px 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Dołożyli swoje serce</h2>
+<p style="margin: 0 0 40px; font-size: 18px; color: #4A5878; max-width: 680px; line-height: 1.6">Ludzie, którzy przez lata budowali ten koncert i pełnili przy nim ważne role. Ich praca i serce są w nim do dziś. Dziękujemy!</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px">
 {% if people.dawni ?? [] %}{% for p in people.dawni %}{{ ui.personCard(p, lang, '#EEF6FB') }}{% endfor %}{% else %}
 <p style="margin: 0; grid-column: 1 / -1; color: #4A5878; font-size: 16px">{{ 'Lista w przygotowaniu.' | mk(lang) }}</p>

@@ -10,7 +10,7 @@ $STATUS = [['published', 'Opublikowane'], ['draft', 'Szkic']];
 $PEOPLE_SECTIONS = [
   ['tworcy', 'Twórcy'], ['pomyslodawcy', 'Pomysłodawcy'], ['muzycy', 'Muzycy i soliści'],
   ['orkiestra', 'Orkiestra'], ['kompozytorzy', 'Kompozytorzy'], ['chor', 'Chór'],
-  ['duszpasterze', 'Duszpasterze'], ['organizatorzy', 'Organizatorzy'], ['bez-nich', 'Bez nich nie byłoby koncertu'], ['media', 'Media'], ['dawni', 'Byli z nami (dawni współtwórcy)'],
+  ['duszpasterze', 'Duszpasterze'], ['organizatorzy', 'Organizatorzy'], ['bez-nich', 'Bez nich nie byłoby koncertu'], ['media', 'Media'], ['dawni', 'Dołożyli swoje serce (współtwórcy z poprzednich lat)'],
 ];
 
 $PRODUCT_CATEGORIES = [['muzyka', 'Muzyka'], ['film', 'Film'], ['budziaszek', 'Jan Budziaszek']];
