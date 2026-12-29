@@ -444,11 +444,14 @@ final class PanelController extends Controller
             }
             return $vals ? implode(',', $vals) : null;
         }
+        if (($f['type'] ?? '') === 'focus') {
+            $a = is_array($raw) ? $raw : [];
+            $x = max(0, min(100, (int) ($a['x'] ?? 50)));
+            return $x === 50 ? null : (string) $x;
+        }
         $s = is_scalar($raw) ? trim((string) $raw) : '';
         $req = !empty($f['required']);
         switch ($f['type'] ?? 'text') {
-            case 'focus':
-                return $s === '' || !is_numeric($s) ? null : max(0, min(100, (int) $s));
             case 'number':
                 if ($s === '') {
                     if ($req) {

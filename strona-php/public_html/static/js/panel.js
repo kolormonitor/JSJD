@@ -203,16 +203,37 @@
     });
   });
 
-  // Kadr portretu w pionie (np. osoba w Ludziach): podgląd w proporcjach karty, zdjęcie z pola obok
+  // Kadr portretu (np. osoba w Ludziach): podgląd w proporcjach karty, zdjęcie z pola obok
   $$('[data-pfocus]').forEach(function (box) {
-    var form = box.closest('form'), inp = $('input[type=range]', box), out = $('[data-pfocus-val]', box), frame = $('.pn-pfocus-box', box);
+    var form = box.closest('form'), frame = $('.pn-pfocus-box', box);
+    var ins = {}; $$('[data-pfocus-in]', box).forEach(function (i) { ins[i.dataset.pfocusIn] = i; });
     var src = form && form.querySelector('[name="' + box.dataset.pfocus + '"]');
     var prev = src && src.closest('[data-image]') ? $('.pn-img-prev', src.closest('[data-image]')) : null;
-    function upd() { var img = $('img', frame); if (img) img.style.objectPosition = '50% ' + inp.value + '%'; out.textContent = inp.value + '%'; }
+    var none = $('[data-pfocus-none]', box);
+    function upd() {
+      var x = ins.x.value, img = $('img', frame);
+      if (img) {
+        img.style.objectPosition = x + '% 50%';
+        var check = function () { var fr = frame.clientWidth / frame.clientHeight; var tight = img.naturalWidth / img.naturalHeight <= fr + 0.01; none.hidden = !tight; ins.x.disabled = tight; if (tight) { ins.x.value = 50; img.style.objectPosition = '50% 50%'; $$('[data-pfocus-out]', box).forEach(function (o) { o.textContent = '50%'; }); } };
+        if (img.complete && img.naturalWidth) check(); else img.onload = check;
+      } else { none.hidden = true; ins.x.disabled = false; }
+      $$('[data-pfocus-out]', box).forEach(function (o) { o.textContent = ins[o.dataset.pfocusOut].value + '%'; });
+    }
     function sync() { var i = prev && $('img', prev); frame.innerHTML = i ? '<img src="' + i.getAttribute('src') + '" alt="">' : '<span>Najpierw wybierz zdjęcie</span>'; upd(); }
-    inp.addEventListener('input', upd);
-    $('[data-pfocus-reset]', box).addEventListener('click', function () { inp.value = 50; upd(); });
+    Object.keys(ins).forEach(function (k) { ins[k].addEventListener('input', upd); });
+    $('[data-pfocus-reset]', box).addEventListener('click', function () { ins.x.value = 50; upd(); });
     if (prev) new MutationObserver(sync).observe(prev, { childList: true });
+    // Przeciąganie zdjęcia w podglądzie myszą lub palcem (tylko w poziomie)
+    var drag = null;
+    frame.style.cursor = 'grab'; frame.style.touchAction = 'none';
+    frame.addEventListener('pointerdown', function (e) { if (!$('img', frame) || ins.x.disabled) return; drag = { x: e.clientX, vx: +ins.x.value }; frame.setPointerCapture(e.pointerId); frame.style.cursor = 'grabbing'; });
+    frame.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var r = frame.getBoundingClientRect();
+      ins.x.value = Math.max(0, Math.min(100, Math.round(drag.vx - (e.clientX - drag.x) / r.width * 100)));
+      upd();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { frame.addEventListener(ev, function () { drag = null; frame.style.cursor = 'grab'; }); });
     upd();
   });
 

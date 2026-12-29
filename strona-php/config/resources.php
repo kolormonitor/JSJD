@@ -89,7 +89,7 @@ return [
       ['name' => 'role', 'label' => 'Funkcja', 'type' => 'text', 'i18n' => true],
       ['name' => 'bio', 'label' => 'Biogram', 'type' => 'richtext', 'i18n' => true],
       ['name' => 'media_id', 'label' => 'Portret', 'type' => 'image'],
-      ['name' => 'photo_y', 'label' => 'Kadr portretu w pionie', 'type' => 'focus', 'for' => 'media_id', 'ratio' => '4 / 5', 'hint' => 'Przesuń suwak, żeby postać była na środku karty. Dotyczy tylko tej osoby; kadr zdjęcia w sliderze się nie zmienia.'],
+      ['name' => 'photo_pos', 'label' => 'Kadr portretu w poziomie', 'type' => 'focus', 'for' => 'media_id', 'ratio' => '4 / 5', 'hint' => 'Przesuń suwak albo przeciągnij zdjęcie w podglądzie, żeby postać była na środku karty. Dotyczy tylko tej osoby; kadr zdjęcia w sliderze się nie zmienia.'],
       ['name' => 'years', 'label' => 'Lata udziału w koncercie', 'type' => 'checks', 'options' => $PEOPLE_YEARS, 'all' => true, 'compact' => true, 'hint' => 'Zaznacz edycje, w których osoba występowała. Na stronie pokażą się w skrócie (np. 2003–2010, 2026), a soliści z ostatniego koncertu i grający od początku będą na początku listy.'],
       ['name' => 'editions', 'label' => 'Edycje – opis słowny (opcjonalnie, np. „od 2003”)', 'type' => 'text'],
       ['name' => 'sort', 'label' => 'Kolejność', 'type' => 'number'],

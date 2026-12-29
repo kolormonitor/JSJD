@@ -104,16 +104,19 @@
 {% macro personCard(p, lang, bg = '#E3E8FF', dark = false) %}
 {% set more = (p.bio | pick(lang) | striptags | trim) != '' or (p.years ?? '') != '' %}
 {% if more %}<a href="{{ personUrl(p) }}" id="o-{{ p.id }}" class="pp-card" style="display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none">{% else %}<div id="o-{{ p.id }}" style="display: flex; flex-direction: column; gap: 6px">{% endif %}
-{% if p.media %}<img src="{{ p.media | img('md') }}" alt="{{ p.name }}" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 2px; background: {{ bg }}; object-fit: cover; object-position: 50% {{ p.photo_y ?? 50 }}%; display: block">{% else %}<div style="width: 100%; aspect-ratio: 4 / 5; border-radius: 2px; background: {{ bg }}; display: flex; align-items: center; justify-content: center; color: {{ dark ? '#BFEAFA' : '#4A5878' }}; font-size: 13px">Portret</div>{% endif %}
+{% if p.media %}{% import _self as me %}<div class="pp-ph" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 2px; background: {{ bg }}; overflow: hidden"><img src="{{ p.media | img('md') }}" alt="{{ p.name }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block; {{ me.pfx(p) }}"></div>{% else %}<div style="width: 100%; aspect-ratio: 4 / 5; border-radius: 2px; background: {{ bg }}; display: flex; align-items: center; justify-content: center; color: {{ dark ? '#BFEAFA' : '#4A5878' }}; font-size: 13px">Portret</div>{% endif %}
 <p style="margin: 10px 0 0; font-weight: 700; font-size: 17px;{% if dark %} color: #FFFFFF{% endif %}">{{ p.name }}</p>
 <p style="margin: 0; color: {{ dark ? '#BFEAFA' : '#4A5878' }}; font-size: 15px;{% if dark %} font-weight: 600{% endif %}">{{ p.role | pick(lang) }}</p>
 {% if more %}<span class="pp-more" style="margin-top: 2px; font-weight: 800; font-size: 14px; color: {{ dark ? '#7FD3F2' : '#0050C8' }}">{{ 'Poznaj bliżej →' | mk(lang) }}</span></a>{% else %}</div>{% endif %}
 {% endmacro %}
 
+{#- Kadr portretu osoby w poziomie (procent) z panelu jako styl zdjęcia -#}
+{% macro pfx(p) %}{% set x = (((p.photo_pos ?? '') ?: '50')|split(','))[0] %}object-position: {{ x }}% 50%;{% endmacro %}
+
 {#- Ludzie: duża karta (portret obok, biogram) -#}
 {% macro personBig(p, lang, bg = '#EEF6FB', slotBg = '#DCE6F2', dark = false) %}
 <article id="o-{{ p.id }}" style="display: flex; flex-wrap: wrap; gap: 24px; background: {{ bg }}; border-radius: 2px; padding: 24px">
-{% if p.media %}<img src="{{ p.media | img('md') }}" alt="{{ p.name }}" loading="lazy" style="flex: 0 0 180px; width: 180px; aspect-ratio: 4 / 5; border-radius: 2px; object-fit: cover; object-position: 50% {{ p.photo_y ?? 50 }}%; display: block">{% else %}<div style="flex: 0 0 180px; aspect-ratio: 4 / 5; border-radius: 2px; background: {{ slotBg }}; display: flex; align-items: center; justify-content: center; color: {{ dark ? '#C9D2FF' : '#4A5878' }}; font-size: 13px">Portret</div>{% endif %}
+{% if p.media %}{% import _self as me %}<div style="flex: 0 0 180px; width: 180px; aspect-ratio: 4 / 5; border-radius: 2px; overflow: hidden"><img src="{{ p.media | img('md') }}" alt="{{ p.name }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block; {{ me.pfx(p) }}"></div>{% else %}<div style="flex: 0 0 180px; aspect-ratio: 4 / 5; border-radius: 2px; background: {{ slotBg }}; display: flex; align-items: center; justify-content: center; color: {{ dark ? '#C9D2FF' : '#4A5878' }}; font-size: 13px">Portret</div>{% endif %}
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 32px; font-weight: 900">{{ p.name }}</h3>
 <p style="margin: 0; color: {{ dark ? '#BFEAFA' : '#0050C8' }}; font-weight: 600">{{ p.role | pick(lang) }}</p>
