@@ -115,6 +115,7 @@ $t = csrf("/panel/strony/$pid");
 $r = req('POST', "/panel/strony/$pid", ['_csrf' => $t, 'title__pl' => 'Strona główna', 'events_title__pl' => 'Śpiewamy przez cały rok', 'status' => 'published']);
 check('zapis strony głównej', $r['code'] === 303);
 check('nowy nagłówek na stronie głównej', str_contains(req('GET', '/')['body'], 'Śpiewamy przez cały rok'));
+check('przewijak darczyńców na stronie głównej', substr_count(req('GET', '/')['body'], 'class="dn-item"') >= 40);
 
 // Wydarzenie dodane w panelu tak, jak wysyła je formularz (puste pola opcjonalne)
 $t = csrf('/panel/wydarzenia/nowy');
@@ -188,6 +189,8 @@ $hasPerson = (int) $pdo->query("SELECT COUNT(*) FROM people WHERE media_id = $lo
 check('porządkowanie przenosi stare zdjęcie do katalogu', $nf === ($hasPerson ? 'ludzie/' : 'biblioteka/' . date('Y') . '/') . $loose && is_file($env['UPLOAD_DIR'] . "/media/$nf-md.webp") && !is_file($env['UPLOAD_DIR'] . "/media/$loose-md.webp"), (string) $nf);
 $r = req('GET', "/uploads/media/$loose-md.webp");
 check('stary adres zdjęcia przekierowuje na nowy', $r['code'] === 301 && $r['location'] === "/uploads/media/$nf-md.webp", json_encode(array_slice($r, 0, 2)));
+check('darczyńcy ze starej strony w bazie', (int) $pdo->query('SELECT COUNT(*) FROM donors')->fetchColumn() >= 170);
+check('panel: lista darczyńców', str_contains(req('GET', '/panel/darczyncy')['body'], 'Miasto Rzeszów'));
 check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 3);
 
 // Nabór i zgłoszenie do chóru

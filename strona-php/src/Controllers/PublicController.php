@@ -98,6 +98,22 @@ final class PublicController extends Controller
         return implode(' · ', $sorted);
     }
 
+    /** Darczyńcy z logo (panel: Darczyńcy). $random: losowa kolejność i najwyżej tyle pozycji. */
+    public static function donors(int $random = 0): array
+    {
+        $rows = Media::attach(Db::all("SELECT * FROM donors WHERE status = 'published' AND (media_id IS NOT NULL OR logo_url LIKE 'http%') ORDER BY sort, name"));
+        foreach ($rows as &$r) {
+            $r['logo'] = $r['media'] ? Media::url($r['media'], 'sm') : (string) $r['logo_url'];
+        }
+        unset($r);
+        $rows = array_values(array_filter($rows, fn ($r) => $r['logo'] !== ''));
+        if ($random) {
+            shuffle($rows);
+            $rows = array_slice($rows, 0, $random);
+        }
+        return $rows;
+    }
+
     /** Partnerzy i sponsorzy (panel: Wsparcie), jeden w linii. */
     public static function partners(bool $fallback = false): array
     {
@@ -197,7 +213,7 @@ final class PublicController extends Controller
         }
         unset($a);
         return $this->render('site/home.twig', [
-            'page' => $page, 'slides' => $slides, 'homeLive' => self::homeLive(), 'posts' => $posts, 'events' => $events, 'albums' => $albums, 'songs' => $songs, 'partners' => self::partners(),
+            'page' => $page, 'slides' => $slides, 'homeLive' => self::homeLive(), 'posts' => $posts, 'events' => $events, 'albums' => $albums, 'songs' => $songs, 'partners' => self::partners(), 'donors' => self::donors(40),
             ...$this->seo($page, 'Jednego Serca Jednego Ducha'), 'isHome' => true,
         ]);
     }
@@ -749,7 +765,7 @@ final class PublicController extends Controller
         $amounts = array_values(array_filter(array_map('trim', explode(',', (string) ($s['donation_amounts'] ?? '')))));
         return $this->listPage('wesprzyj', 'site/support.twig', [
             'progress' => $progress, 'amounts' => $amounts ?: ['10', '30', '50', '100', '300', '500', '1000', '3000'],
-            'partners' => self::partners(true), 'tpay' => Tpay::enabled(), 'donated' => $this->req->q('darowizna') ? ($this->req->q('platnosc') === 'blad' ? 'blad' : 'ok') : null, ...$extra,
+            'partners' => self::partners(true), 'donors' => self::donors(), 'tpay' => Tpay::enabled(), 'donated' => $this->req->q('darowizna') ? ($this->req->q('platnosc') === 'blad' ? 'blad' : 'ok') : null, ...$extra,
         ], 'Wesprzyj');
     }
 

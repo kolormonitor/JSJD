@@ -221,7 +221,10 @@
 <section style="background: #FFFFFF; padding: 80px 32px">
 <div style="max-width: 1360px; margin: 0 auto">
 {{ ui.kicker('Patroni i sponsorzy', '#0050C8') }}
-{% if page.m.partners_logos ?? [] %}
+{% if donors ?? [] %}
+{{ ui.donorStyles() }}
+<div class="dn-marquee" style="--dn-time: {{ max(40, donors|length * 4) }}s"><div class="dn-track">{% for d in donors %}{{ ui.donor(d, lang) }}{% endfor %}{% for d in donors %}{{ ui.donor(d, lang, true) }}{% endfor %}</div></div>
+{% elseif page.m.partners_logos ?? [] %}
 <div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; padding: 32px; background: #EEF6FB">{% for m in page.m.partners_logos %}<img src="{{ m | img('sm') }}" alt="{{ m.alt | pick(lang) }}" loading="lazy" style="height: 72px; width: auto; max-width: 200px; object-fit: contain; display: block">{% endfor %}</div>
 {% else %}
 <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 28px; background: #EEF6FB">{% for p in partners|slice(0, 40) %}<span style="padding: 6px 10px; background: #FFFFFF; border: 1px solid #DCE6F2; font-size: 13px; font-weight: 700">{{ p }}</span>{% endfor %}</div>

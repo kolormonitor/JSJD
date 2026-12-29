@@ -1073,7 +1073,8 @@
 "Odliczanie": "Countdown",
 "Płyty JSJD w sklepie": "JSJD albums in the shop",
 "Wszystkie płyty →": "All albums →",
-"Zamów →": "Order →"
+"Zamów →": "Order →",
+"Strona darczyńcy ↗": "Donor website ↗"
 },
 "de": {
 "Zdjęcia z koncertów": "Fotos von den Konzerten",
@@ -2149,7 +2150,8 @@
 "Odliczanie": "Countdown",
 "Płyty JSJD w sklepie": "JSJD-Alben im Shop",
 "Wszystkie płyty →": "Alle Alben →",
-"Zamów →": "Bestellen →"
+"Zamów →": "Bestellen →",
+"Strona darczyńcy ↗": "Website des Spenders ↗"
 },
 "es": {
 "Zdjęcia z koncertów": "Fotos de los conciertos",
@@ -3231,6 +3233,7 @@
 "Odliczanie": "Cuenta atrás",
 "Płyty JSJD w sklepie": "Discos de JSJD en la tienda",
 "Wszystkie płyty →": "Todos los discos →",
-"Zamów →": "Pedir →"
+"Zamów →": "Pedir →",
+"Strona darczyńcy ↗": "Web del donante ↗"
 }
 }

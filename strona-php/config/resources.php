@@ -89,6 +89,23 @@ return [
       ['name' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => $STATUS],
     ],
  ],
+  'donors' => [
+    'table' => 'donors', 'title' => 'Darczyńcy', 'single' => 'darczyńcę', 'roles' => ['admin', 'editor'],
+    'desc' => 'Logotypy darczyńców i partnerów. Na stronie głównej przewijają się w losowej kolejności; po najechaniu widać nazwę i opis, a logo z linkiem prowadzi do strony darczyńcy.',
+    'order' => [['sort', 'asc'], ['name', 'asc']],
+    'search' => ['name'],
+    'list' => [['name', 'Nazwa'], ['link', 'Strona'], ['since', 'Od']],
+    'fields' => [
+      ['name' => 'name', 'label' => 'Nazwa', 'type' => 'text', 'required' => true],
+      ['name' => 'media_id', 'label' => 'Logo (miniatura)', 'type' => 'image'],
+      ['name' => 'logo_url', 'label' => 'Logo z adresu (gdy nie wgrano pliku)', 'type' => 'url', 'hint' => 'Wypełnione przy imporcie ze starej strony. Przycisk „Przenieś kolejne 25” w Treściach startowych pobierze je do biblioteki.'],
+      ['name' => 'description', 'label' => 'Opis (widoczny po najechaniu na logo)', 'type' => 'textarea', 'i18n' => true],
+      ['name' => 'link', 'label' => 'Link do strony darczyńcy', 'type' => 'url'],
+      ['name' => 'since', 'label' => 'Wspiera od (rok)', 'type' => 'text'],
+      ['name' => 'sort', 'label' => 'Kolejność (na liście Wesprzyj)', 'type' => 'number'],
+      ['name' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => $STATUS],
+    ],
+  ],
   'videos' => [
     'table' => 'videos', 'title' => 'Filmy', 'single' => 'film', 'roles' => ['admin', 'editor'],
     'desc' => 'Utwory wideo (Muzyka) i filmy o koncercie. Wystarczy wkleić link z YouTube, miniatura pobierze się sama.',

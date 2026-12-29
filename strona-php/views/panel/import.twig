@@ -24,7 +24,7 @@
   </form>
   <form method="post" data-busy="Pobieram zdjęcia ze starej strony…">
     <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="what" value="zdjecia-wpisow"><input type="hidden" name="limit" value="25">
-    <p class="pn-box-title">3. Przenieś zdjęcia wpisów i produktów ze starej strony</p>
+    <p class="pn-box-title">3. Przenieś zdjęcia wpisów, produktów i logotypy darczyńców ze starej strony</p>
     <p class="pn-hint">Pobiera je z jednegoserca.pl do biblioteki, żeby nie zależały od starej strony. Jedno kliknięcie przenosi do 25 zdjęć; zostało: {{ status.remoteImages }}.</p>
     <button class="pn-btn" type="submit"{% if not status.remoteImages %} disabled{% endif %}>Przenieś kolejne 25</button>
   </form>

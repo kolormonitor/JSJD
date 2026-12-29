@@ -66,7 +66,8 @@ final class Importer
     public static function status(): array
     {
         $remote = (int) Db::val("SELECT COUNT(*) FROM posts WHERE media_id IS NULL AND image_url LIKE 'http%'")
-            + (int) Db::val("SELECT COUNT(*) FROM products WHERE media_id IS NULL AND image_url LIKE 'http%'");
+            + (int) Db::val("SELECT COUNT(*) FROM products WHERE media_id IS NULL AND image_url LIKE 'http%'")
+            + (int) Db::val("SELECT COUNT(*) FROM donors WHERE media_id IS NULL AND logo_url LIKE 'http%'");
         return [
             'posts' => (int) Db::val('SELECT COUNT(*) FROM posts'),
             'events' => (int) Db::val('SELECT COUNT(*) FROM events'),
@@ -251,6 +252,9 @@ final class Importer
         foreach (Db::all('SELECT media_id FROM products') as $r) {
             $put((int) $r['media_id'], 'sklep');
         }
+        foreach (Db::all('SELECT media_id FROM donors') as $r) {
+            $put((int) $r['media_id'], 'darczyncy');
+        }
         foreach (Db::all('SELECT slug, content FROM pages') as $r) {
             $walk = function ($v, string $k) use (&$walk, $put, $r): void {
                 if (is_array($v)) {
@@ -286,6 +290,10 @@ final class Importer
             $rest = $limit - count($rows);
             $rows = [...$rows, ...array_map(fn ($r) => ['products', ...$r], Db::all("SELECT id, image_url FROM products WHERE media_id IS NULL AND image_url LIKE 'http%' ORDER BY sort LIMIT $rest"))];
         }
+        if (count($rows) < $limit) {
+            $rest = $limit - count($rows);
+            $rows = [...$rows, ...array_map(fn ($r) => ['donors', ...$r], Db::all("SELECT id, logo_url AS image_url FROM donors WHERE media_id IS NULL AND logo_url LIKE 'http%' ORDER BY sort LIMIT $rest"))];
+        }
         $ok = 0;
         $fail = [];
         foreach ($rows as $r) {
@@ -299,9 +307,9 @@ final class Importer
             }
             try {
                 $name = rawurldecode(basename((string) parse_url($url, PHP_URL_PATH)));
-                $out = Media::process($tmp, $name, $table === 'posts' ? Media::dirFor('aktualnosci', (string) ($r['published_at'] ?? '')) : 'sklep');
+                $out = Media::process($tmp, $name, match ($table) { 'posts' => Media::dirFor('aktualnosci', (string) ($r['published_at'] ?? '')), 'donors' => 'darczyncy', default => 'sklep' });
                 $mid = Db::insert('media', [...$out, 'original_name' => mb_substr($name, 0, 250), 'folder' => 'import']);
-                Db::update($table, ['media_id' => $mid, 'image_url' => null], 'id = ?', [$id]);
+                Db::update($table, ['media_id' => $mid, $table === 'donors' ? 'logo_url' : 'image_url' => null], 'id = ?', [$id]);
                 $ok++;
             } catch (\Throwable $e) {
                 $fail[] = $url;

@@ -49,6 +49,7 @@ final class Media
             'aktualnosci' => "aktualnosci/$year",
             'galerie', 'galeria' => 'galeria/' . ($slug ?: 'bez-nazwy'),
             'ludzie' => 'ludzie',
+            'darczyncy' => 'darczyncy',
             'produkty', 'sklep' => 'sklep',
             'strony', 'strona' => 'strona/' . ($slug ?: 'inne'),
             'filmy' => 'filmy',

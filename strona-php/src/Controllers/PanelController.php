@@ -33,7 +33,7 @@ final class PanelController extends Controller
     private const ORDER_STATUS = [['new', 'Nowe'], ['paid', 'Opłacone'], ['shipped', 'Wysłane'], ['done', 'Zakończone'], ['cancelled', 'Anulowane']];
     private const SUB_STATUS = [['new', 'Nowe'], ['accepted', 'Zaakceptowane'], ['reserve', 'Lista rezerwowa'], ['rejected', 'Odrzucone']];
     // Adres w panelu -> dział w config/resources.php
-    private const ROUTE_RES = ['aktualnosci' => 'posts', 'wydarzenia' => 'events', 'ludzie' => 'people', 'filmy' => 'videos', 'galerie' => 'galleries', 'produkty' => 'products', 'nabory' => 'recruitments'];
+    private const ROUTE_RES = ['aktualnosci' => 'posts', 'wydarzenia' => 'events', 'ludzie' => 'people', 'filmy' => 'videos', 'galerie' => 'galleries', 'produkty' => 'products', 'nabory' => 'recruitments', 'darczyncy' => 'donors'];
     private const NAV = [
         ['key' => 'pulpit', 'label' => 'Pulpit', 'roles' => ['admin', 'editor', 'forms', 'shop']],
         ['head' => 'Treści'],
@@ -49,6 +49,7 @@ final class PanelController extends Controller
         ['key' => 'bilety', 'label' => 'Bilety i zapisy', 'roles' => ['admin', 'forms', 'shop']],
         ['key' => 'nabory', 'label' => 'Nabory', 'roles' => ['admin', 'forms']],
         ['key' => 'wsparcie', 'label' => 'Wsparcie', 'roles' => ['admin']],
+        ['key' => 'darczyncy', 'label' => 'Darczyńcy', 'roles' => ['admin', 'editor']],
         ['head' => 'Sklep'],
         ['key' => 'zamowienia', 'label' => 'Zamówienia', 'roles' => ['admin', 'shop'], 'badge' => 'orders'],
         ['key' => 'produkty', 'label' => 'Produkty', 'roles' => ['admin', 'shop']],
