@@ -4,7 +4,7 @@
 {% block main %}
 {% set addr =  (page.slug == 'home') ? '/' : '/' ~ (page.slug ?: '')  %}
 {{ header('Strony', title, 'Edytor strony' ~ (page.slug ? ' · ' ~ addr : ''), '<a class="pn-btn" href="/panel/strony">← Wszystkie strony</a>') }}
-<form method="post" class="pn-form" data-form>
+<form method="post" class="pn-form" data-form data-upload-dir="strona" data-upload-slug="{{ page.slug ?? '' }}">
   <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
   <div class="pn-edit">
     <div class="pn-card pn-fields">

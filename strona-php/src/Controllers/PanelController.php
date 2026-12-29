@@ -1386,6 +1386,7 @@ final class PanelController extends Controller
             'tresci' => Importer::content(),
             'zdjecia' => Importer::startPhotos(),
             'zdjecia-wpisow' => Importer::downloadImages((int) ($this->req->body['limit'] ?? 20)),
+            'porzadek' => Importer::tidyMedia(300),
             default => [],
         };
         $_SESSION['importResult'] = $lines;

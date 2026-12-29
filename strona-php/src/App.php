@@ -52,6 +52,17 @@ final class App
             return;
         }
         Migrator::ensure();
+        if (str_starts_with($req->fullPath, '/uploads/media/')) {
+            // Zdjęcie przeniesione do podkatalogu: stary adres prowadzi do nowego.
+            $to = Media::movedUrl($req->fullPath);
+            if ($to) {
+                header('Location: ' . $to, true, 301);
+                header('Cache-Control: public, max-age=2592000');
+            } else {
+                http_response_code(404);
+            }
+            return;
+        }
         if ($req->method === 'POST' && $req->fullPath === Tpay::NOTIFY_PATH) {
             Events::tpayNotification();
             return;

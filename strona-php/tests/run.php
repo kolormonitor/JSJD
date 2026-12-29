@@ -176,7 +176,19 @@ check('nowe zdjęcie w podkatalogu biblioteka/rok', str_starts_with($file['file'
 $r = req('POST', '/panel/media/upload', ['_csrf' => $t, 'section' => 'wydarzenia', 'date' => '2027-01-24T15:00', 'files[]' => new CURLFile($jpg, 'image/jpeg', 'Plakat.jpg')], ['Accept: application/json', "X-CSRF-Token: $t"], true);
 $f2 = $pdo->query('SELECT file FROM media ORDER BY id DESC LIMIT 1')->fetchColumn();
 check('zdjęcie wydarzenia w wydarzenia/2027', str_starts_with((string) $f2, 'wydarzenia/2027/') && is_file($env['UPLOAD_DIR'] . "/media/$f2-sm.webp"), (string) $f2);
-check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 2);
+// Porządkowanie starych zdjęć: plik leżący luzem trafia do katalogu, stary adres przekierowuje.
+$loose = 'stare-zdjecie-abcd1234';
+foreach (['lg', 'md', 'sm'] as $sz) { copy($env['UPLOAD_DIR'] . "/media/$f2-$sz.webp", $env['UPLOAD_DIR'] . "/media/$loose-$sz.webp"); }
+$pdo->exec("INSERT INTO media (file, original_name) VALUES ('$loose', 'stare.jpg')");
+$looseId = (int) $pdo->lastInsertId();
+$pdo->exec("UPDATE people SET media_id = $looseId ORDER BY id LIMIT 1");
+req('POST', '/panel/import', ['_csrf' => $t, 'what' => 'porzadek']);
+$nf = $pdo->query("SELECT file FROM media WHERE id = $looseId")->fetchColumn();
+$hasPerson = (int) $pdo->query("SELECT COUNT(*) FROM people WHERE media_id = $looseId")->fetchColumn();
+check('porządkowanie przenosi stare zdjęcie do katalogu', $nf === ($hasPerson ? 'ludzie/' : 'biblioteka/' . date('Y') . '/') . $loose && is_file($env['UPLOAD_DIR'] . "/media/$nf-md.webp") && !is_file($env['UPLOAD_DIR'] . "/media/$loose-md.webp"), (string) $nf);
+$r = req('GET', "/uploads/media/$loose-md.webp");
+check('stary adres zdjęcia przekierowuje na nowy', $r['code'] === 301 && $r['location'] === "/uploads/media/$nf-md.webp", json_encode(array_slice($r, 0, 2)));
+check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 3);
 
 // Nabór i zgłoszenie do chóru
 $t = csrf('/panel/nabory/nowy');

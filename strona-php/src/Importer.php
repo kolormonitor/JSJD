@@ -77,6 +77,7 @@ final class Importer
             'srcProducts' => count(self::json('produkty.json')),
             'srcPhotos' => count(glob(self::photosDir() . '/*.{jpg,jpeg,png,webp}', GLOB_BRACE) ?: []),
             'remoteImages' => $remote,
+            'looseMedia' => self::looseMedia(),
         ];
     }
 
@@ -184,7 +185,7 @@ final class Importer
                 $ids[$base] = (int) $exists;
                 continue;
             }
-            $out = Media::process($file, $name);
+            $out = Media::process($file, $name, 'strona/zdjecia');
             $ids[$base] = Db::insert('media', [...$out, 'original_name' => $name, 'folder' => 'makieta']);
             $added++;
         }
@@ -208,11 +209,78 @@ final class Importer
         return $lines;
     }
 
+    /** Ile zdjęć leży jeszcze luzem w uploads/media (sprzed podziału na katalogi). */
+    public static function looseMedia(): int
+    {
+        return (int) Db::val("SELECT COUNT(*) FROM media WHERE file NOT LIKE '%/%'");
+    }
+
+    /**
+     * Przenosi zdjęcia leżące luzem do katalogów według tego, gdzie są użyte:
+     * galeria/nazwa, wydarzenia/rok, aktualnosci/rok, ludzie, sklep, strona/nazwa, biblioteka/rok.
+     * Stare adresy dalej działają (przekierowanie w App).
+     */
+    public static function tidyMedia(int $limit = 300): array
+    {
+        $loose = Db::all("SELECT * FROM media WHERE file NOT LIKE '%/%' ORDER BY id LIMIT " . max(1, $limit));
+        if (!$loose) {
+            return ['Wszystkie zdjęcia są już w katalogach.'];
+        }
+        $dirs = [];
+        $put = function (int $id, string $dir) use (&$dirs): void {
+            if ($id && !isset($dirs[$id])) {
+                $dirs[$id] = $dir;
+            }
+        };
+        foreach (Db::all('SELECT gi.media_id, g.slug, g.id FROM gallery_items gi JOIN galleries g ON g.id = gi.gallery_id ORDER BY gi.id') as $r) {
+            $put((int) $r['media_id'], Media::dirFor('galeria', '', (string) ($r['slug'] ?: 'galeria-' . $r['id'])));
+        }
+        foreach (Db::all('SELECT media_id, thumb_id, starts_at FROM events') as $r) {
+            foreach ([$r['media_id'], $r['thumb_id']] as $mid) {
+                $put((int) $mid, Media::dirFor('wydarzenia', (string) $r['starts_at']));
+            }
+        }
+        foreach (Db::all('SELECT media_id, thumb_id, published_at FROM posts') as $r) {
+            foreach ([$r['media_id'], $r['thumb_id']] as $mid) {
+                $put((int) $mid, Media::dirFor('aktualnosci', (string) $r['published_at']));
+            }
+        }
+        foreach (Db::all('SELECT media_id FROM people') as $r) {
+            $put((int) $r['media_id'], 'ludzie');
+        }
+        foreach (Db::all('SELECT media_id FROM products') as $r) {
+            $put((int) $r['media_id'], 'sklep');
+        }
+        foreach (Db::all('SELECT slug, content FROM pages') as $r) {
+            $walk = function ($v, string $k) use (&$walk, $put, $r): void {
+                if (is_array($v)) {
+                    foreach ($v as $kk => $vv) {
+                        $walk($vv, is_string($kk) ? $kk : $k);
+                    }
+                } elseif (is_int($v) || (is_string($v) && ctype_digit($v))) {
+                    if (preg_match('/image|hero|slider|photo|media|cover|logo/i', $k)) {
+                        $put((int) $v, Media::dirFor('strona', '', (string) $r['slug']));
+                    }
+                }
+            };
+            $walk(json_decode((string) $r['content'], true) ?: [], '');
+        }
+        $moved = 0;
+        foreach ($loose as $m) {
+            $dir = $dirs[(int) $m['id']] ?? ($m['folder'] === 'makieta' ? 'strona/zdjecia' : Media::dirFor('biblioteka', (string) $m['created_at']));
+            if (Media::move($m, $dir)) {
+                $moved++;
+            }
+        }
+        $left = self::looseMedia();
+        return ["Przeniesiono do katalogów $moved zdjęć." . ($left ? " Zostało jeszcze $left, kliknij ponownie." : ' Wszystkie zdjęcia są już w katalogach.')];
+    }
+
     /** Pobiera do biblioteki zdjęcia wpisów i produktów, które jeszcze są linkami do starej strony. */
     public static function downloadImages(int $limit = 25): array
     {
         $rows = [
-            ...array_map(fn ($r) => ['posts', ...$r], Db::all("SELECT id, image_url FROM posts WHERE media_id IS NULL AND image_url LIKE 'http%' ORDER BY published_at DESC LIMIT $limit")),
+            ...array_map(fn ($r) => ['posts', ...$r], Db::all("SELECT id, image_url, published_at FROM posts WHERE media_id IS NULL AND image_url LIKE 'http%' ORDER BY published_at DESC LIMIT $limit")),
         ];
         if (count($rows) < $limit) {
             $rest = $limit - count($rows);
@@ -231,7 +299,7 @@ final class Importer
             }
             try {
                 $name = rawurldecode(basename((string) parse_url($url, PHP_URL_PATH)));
-                $out = Media::process($tmp, $name);
+                $out = Media::process($tmp, $name, $table === 'posts' ? Media::dirFor('aktualnosci', (string) ($r['published_at'] ?? '')) : 'sklep');
                 $mid = Db::insert('media', [...$out, 'original_name' => mb_substr($name, 0, 250), 'folder' => 'import']);
                 Db::update($table, ['media_id' => $mid, 'image_url' => null], 'id = ?', [$id]);
                 $ok++;

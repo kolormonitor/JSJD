@@ -50,7 +50,7 @@ final class Media
             'galerie', 'galeria' => 'galeria/' . ($slug ?: 'bez-nazwy'),
             'ludzie' => 'ludzie',
             'produkty', 'sklep' => 'sklep',
-            'strony' => 'strony',
+            'strony', 'strona' => 'strona/' . ($slug ?: 'inne'),
             'filmy' => 'filmy',
             default => "biblioteka/$year",
         });
@@ -188,6 +188,48 @@ final class Media
         foreach (glob(self::originalsDir() . "/$base.*") ?: [] as $f) {
             @unlink($f);
         }
+    }
+
+    /** Przenosi pliki zdjęcia (3 rozmiary i oryginał) do podkatalogu i zapisuje nową nazwę. */
+    public static function move(array $m, string $dir): ?string
+    {
+        $dir = self::cleanDir($dir);
+        $old = (string) $m['file'];
+        if ($dir === '' || !preg_match('#^[a-z0-9-]+(/[a-z0-9-]+){0,3}$#', $old)) {
+            return null;
+        }
+        $new = $dir . '/' . basename($old);
+        if ($new === $old) {
+            return null;
+        }
+        foreach ([self::mediaDir(), self::originalsDir()] as $d) {
+            if (!is_dir("$d/$dir")) {
+                mkdir("$d/$dir", 0775, true);
+            }
+        }
+        foreach (array_keys(self::SIZES) as $size) {
+            $from = self::mediaDir() . "/$old-$size.webp";
+            if (is_file($from)) {
+                rename($from, self::mediaDir() . "/$new-$size.webp");
+            }
+        }
+        foreach (glob(self::originalsDir() . "/$old.*") ?: [] as $f) {
+            rename($f, self::originalsDir() . "/$dir/" . basename($f));
+        }
+        Db::update('media', ['file' => $new], 'id = ?', [$m['id']]);
+        return $new;
+    }
+
+    /**
+     * Stary adres pliku sprzed porządkowania (/uploads/media/nazwa-md.webp): nowy adres albo null.
+     */
+    public static function movedUrl(string $path): ?string
+    {
+        if (!preg_match('#^/uploads/media/((?:[a-z0-9-]+/)*)([a-z0-9-]+)-(lg|md|sm)\.webp$#', $path, $x)) {
+            return null;
+        }
+        $file = Db::val('SELECT file FROM media WHERE file LIKE ? ORDER BY id LIMIT 1', ['%/' . $x[2]]);
+        return $file && $file !== $x[1] . $x[2] ? "/uploads/media/$file-{$x[3]}.webp" : null;
     }
 
     /** Wiersze media dla podanych id: [id => wiersz]. */

@@ -28,5 +28,11 @@
     <p class="pn-hint">Pobiera je z jednegoserca.pl do biblioteki, żeby nie zależały od starej strony. Jedno kliknięcie przenosi do 25 zdjęć; zostało: {{ status.remoteImages }}.</p>
     <button class="pn-btn" type="submit"{% if not status.remoteImages %} disabled{% endif %}>Przenieś kolejne 25</button>
   </form>
+  <form method="post" data-busy="Porządkuję zdjęcia…">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="what" value="porzadek">
+    <p class="pn-box-title">4. Uporządkuj zdjęcia w katalogach</p>
+    <p class="pn-hint">Przenosi zdjęcia wgrane wcześniej do katalogów: galeria/nazwa-galerii, wydarzenia/rok, aktualnosci/rok, ludzie, sklep, strona, biblioteka/rok. Stare adresy zdjęć dalej działają. Jedno kliknięcie przenosi do 300 zdjęć; luzem leży jeszcze: {{ status.looseMedia }}.</p>
+    <button class="pn-btn" type="submit"{% if not status.looseMedia %} disabled{% endif %}>Uporządkuj kolejne 300</button>
+  </form>
 </div>
 {% endblock %}

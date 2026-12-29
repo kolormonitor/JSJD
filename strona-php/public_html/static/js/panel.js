@@ -41,7 +41,7 @@
     var d = f.querySelector('[name=starts_at], [name=published_at]');
     fd.append('date', d && d.value ? d.value : '');
     var sl = f.querySelector('[name=slug]');
-    fd.append('slug', sl && sl.value ? sl.value : '');
+    fd.append('slug', f.dataset.uploadSlug || (sl && sl.value ? sl.value : ''));
   }
   function uploadOne(url, file, onProgress) {
     var fd = new FormData();
