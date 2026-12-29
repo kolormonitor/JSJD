@@ -13,6 +13,7 @@
   <span>{{ r.bulk.label }}:</span>
   <select class="pn-in" name="value">{% for o in r.bulk.options %}<option value="{{ o[0] }}">{{ o[1] }}</option>{% endfor %}<option value="">Nieprzypisany</option></select>
   <button class="pn-btn pn-btn-primary" type="submit">Zapisz dla zaznaczonych</button>
+  {% if r.bulk.hide ?? false %}<button class="pn-btn" type="submit" name="status" value="hidden">Ukryj zaznaczonych</button><button class="pn-btn" type="submit" name="status" value="published">Pokaż zaznaczonych</button>{% endif %}
   {% if unassigned %}<a href="/panel/{{ r.route }}?{{ r.bulk.field }}=-">Nieprzypisanych: {{ unassigned }}</a>{% endif %}
 </form>
 {% endif %}
@@ -24,7 +25,7 @@
       <tr>
         {% if r.bulk ?? false %}<td><input type="checkbox" name="ids[]" value="{{ row.id }}" form="pn-bulk" data-bulk-id aria-label="Zaznacz"></td>{% endif %}
         {% if hasThumbs %}<td class="pn-td-thumb">{% if row.thumb %}<img src="{{ row.thumb }}" alt="">{% endif %}</td>{% endif %}
-        {% for c in row.cells %}<td>{% if loop.first %}<a href="/panel/{{ r.route }}/{{ row.id }}"><b>{{ c }}</b></a>{% elseif c == 'Opublikowane' or c == 'Szkic' %}<span class="pn-pill pn-pill-{{ (c == 'Opublikowane') ? 'ok' : 'warn' }}">{{ c }}</span>{% else %}{{ c }}{% endif %}</td>{% endfor %}
+        {% for c in row.cells %}<td>{% if loop.first %}<a href="/panel/{{ r.route }}/{{ row.id }}"><b>{{ c }}</b></a>{% elseif c in ['Opublikowane', 'Szkic', 'Widoczny', 'Ukryty'] %}<span class="pn-pill pn-pill-{{ c in ['Opublikowane', 'Widoczny'] ? 'ok' : 'warn' }}">{{ c }}</span>{% else %}{{ c }}{% endif %}</td>{% endfor %}
         <td class="pn-langs-cell">{% for l in LANGS %}<span class="{% if l in row.langs %}is-on{% endif %}">{{ l | upper }}</span>{% endfor %}</td>
         <td class="pn-td-act"><a href="/panel/{{ r.route }}/{{ row.id }}">Edytuj</a></td>
       </tr>

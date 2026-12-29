@@ -17,6 +17,7 @@ $PRODUCT_CATEGORIES = [['muzyka', 'Muzyka'], ['film', 'Film'], ['budziaszek', 'J
 $PRODUCT_FORMATS = [['cd', 'CD audio'], ['dvd', 'DVD wideo'], ['pendrive', 'Pendrive MP3 + wideo'], ['ksiazka', 'Książka'], ['inne', 'Inne']];
 $VIDEO_KINDS = [['utwor', 'Utwór wideo (Muzyka)'], ['reportaz', 'Reportaż / film o koncercie'], ['transmisja', 'Transmisja']];
 $POST_CATEGORIES = [['wydarzenia', 'Wydarzenia'], ['koncert', 'Koncert'], ['chor', 'Chór'], ['plyty', 'Płyty'], ['fundacja', 'Fundacja']];
+$DONOR_STATUS = [['published', 'Widoczny'], ['hidden', 'Ukryty']];
 $DONOR_KINDS = [['partner', 'Partner'], ['sponsor', 'Sponsor'], ['patron', 'Patron']];
 $FORMS = [['chor', 'Chór'], ['orkiestra', 'Orkiestra'], ['wolontariusz', 'Wolontariusz'], ['akredytacja', 'Akredytacja prasowa']];
 
@@ -95,9 +96,9 @@ return [
     'desc' => 'Logotypy darczyńców i partnerów. Na stronie głównej przewijają się w losowej kolejności; po najechaniu widać nazwę i opis, a logo z linkiem prowadzi do strony darczyńcy.',
     'order' => [['sort', 'asc'], ['name', 'asc']],
     'search' => ['name'],
-    'filters' => [['name' => 'kind', 'label' => 'Rodzaj', 'options' => [...$DONOR_KINDS, ['-', 'Nieprzypisani']]]],
-    'bulk' => ['field' => 'kind', 'label' => 'Ustaw rodzaj zaznaczonym', 'options' => $DONOR_KINDS],
-    'list' => [['name', 'Nazwa'], ['kind', 'Rodzaj'], ['link', 'Strona'], ['since', 'Od']],
+    'filters' => [['name' => 'kind', 'label' => 'Rodzaj', 'options' => [...$DONOR_KINDS, ['-', 'Nieprzypisani']]], ['name' => 'status', 'label' => 'Widoczność', 'options' => $DONOR_STATUS]],
+    'bulk' => ['field' => 'kind', 'label' => 'Ustaw rodzaj zaznaczonym', 'options' => $DONOR_KINDS, 'hide' => true],
+    'list' => [['name', 'Nazwa'], ['kind', 'Rodzaj'], ['status', 'Widoczność'], ['link', 'Strona'], ['since', 'Od']],
     'fields' => [
       ['name' => 'name', 'label' => 'Nazwa', 'type' => 'text', 'required' => true],
       ['name' => 'kind', 'label' => 'Rodzaj', 'type' => 'select', 'options' => [['', 'Nieprzypisany'], ...$DONOR_KINDS]],
@@ -107,7 +108,7 @@ return [
       ['name' => 'link', 'label' => 'Link do strony darczyńcy', 'type' => 'url'],
       ['name' => 'since', 'label' => 'Wspiera od (rok)', 'type' => 'text'],
       ['name' => 'sort', 'label' => 'Kolejność (na liście Wesprzyj)', 'type' => 'number'],
-      ['name' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => $STATUS],
+      ['name' => 'status', 'label' => 'Widoczność na stronie', 'type' => 'select', 'options' => $DONOR_STATUS, 'hint' => 'Ukryty znika ze strony głównej i z Wesprzyj (np. gdy w tym roku nie wspiera), ale zostaje w panelu z logo i danymi.'],
     ],
   ],
   'videos' => [

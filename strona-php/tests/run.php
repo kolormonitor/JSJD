@@ -196,6 +196,9 @@ $ids = $pdo->query('SELECT id FROM donors ORDER BY id LIMIT 3')->fetchAll(PDO::F
 req('POST', '/panel/darczyncy/zbiorczo', ['_csrf' => $t, 'value' => 'patron', 'ids' => $ids]);
 check('zbiorcze przypisanie rodzaju darczyńców', (int) $pdo->query("SELECT COUNT(*) FROM donors WHERE kind = 'patron'")->fetchColumn() === 3);
 check('panel: filtr nieprzypisanych', str_contains(req('GET', '/panel/darczyncy?kind=-')['body'], 'Nieprzypisanych: 168'));
+req('POST', '/panel/darczyncy/zbiorczo', ['_csrf' => $t, 'status' => 'hidden', 'ids' => [$ids[0]]]);
+$hid = $pdo->query("SELECT name FROM donors WHERE id = " . (int) $ids[0])->fetchColumn();
+check('ukryty darczyńca znika z Wesprzyj, zostaje w panelu', !str_contains(req('GET', '/wesprzyj')['body'], 'alt="' . htmlspecialchars($hid) . '"') && str_contains(req('GET', '/panel/darczyncy?status=hidden')['body'], 'Ukryty'));
 $w = req('GET', '/wesprzyj')['body'];
 check('Wesprzyj: link do patronów u góry i grupa', str_contains($w, 'href="#patroni"') && str_contains($w, 'id="patroni"'));
 req('POST', "/panel/media/$looseId", ['_csrf' => $t, 'focus_y' => '20']);

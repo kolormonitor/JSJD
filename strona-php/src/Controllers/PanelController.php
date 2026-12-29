@@ -1624,10 +1624,15 @@ final class PanelController extends Controller
             return true;
         }
         $value = (string) ($this->req->body['value'] ?? '');
+        $field = $r['bulk']['field'];
         $allowed = array_column($r['bulk']['options'], 0);
+        $status = (string) ($this->req->body['status'] ?? '');
+        if (!empty($r['bulk']['hide']) && in_array($status, ['published', 'hidden'], true)) {
+            [$field, $value, $allowed] = ['status', $status, [$status]];
+        }
         $ids = array_values(array_filter(array_map('intval', (array) ($this->req->body['ids'] ?? []))));
         if ($ids && ($value === '' || in_array($value, $allowed, true))) {
-            Db::pdo()->prepare('UPDATE ' . Db::q($r['table']) . ' SET ' . Db::q($r['bulk']['field']) . ' = ? WHERE id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')')
+            Db::pdo()->prepare('UPDATE ' . Db::q($r['table']) . ' SET ' . Db::q($field) . ' = ? WHERE id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')')
                 ->execute([$value === '' ? null : $value, ...$ids]);
             $this->log('Zmieniono ' . count($ids) . ' poz.', $r['title']);
             $this->pflash('Zmieniono ' . count($ids) . ' poz.');
