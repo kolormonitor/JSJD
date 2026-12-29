@@ -122,12 +122,35 @@ final class PublicController extends Controller
         }
         $start = (string) ($s['home_live_start'] ?? '');
         $link = (string) ($s['home_live_link'] ?? '');
-        if ($link === '' && ($e = Db::one("SELECT * FROM events WHERE status = 'published' AND DATE(starts_at) = DATE(?) ORDER BY starts_at LIMIT 1", [$start ?: $now]))) {
+        $e = Db::one("SELECT * FROM events WHERE status = 'published' AND DATE(starts_at) = DATE(?) ORDER BY starts_at LIMIT 1", [$start ?: $now]);
+        if ($link === '' && $e) {
             $link = Events::path($e);
+        }
+        // Odliczanie do najbliższej godziny wydarzenia (np. 15:00, a po niej do 18:30).
+        $starts = [];
+        if ($e) {
+            $day = substr((string) $e['starts_at'], 0, 10);
+            foreach (Events::times($e['times'] ?? '') as $t) {
+                if (preg_match('/^(\d{1,2}):(\d{2})/', $t['time'], $m)) {
+                    $starts[] = sprintf('%s %02d:%s:00', $day, $m[1], $m[2]);
+                }
+            }
+            $starts[] = (string) $e['starts_at'];
+        }
+        if ($start !== '') {
+            $starts[] = $start;
+        }
+        sort($starts);
+        $countdown = null;
+        foreach ($starts as $t) {
+            if ($t > $now) {
+                $countdown = $t;
+                break;
+            }
         }
         return [
             'title' => (string) $s['home_live_title'], 'youtube' => (string) $s['home_live_youtube'], 'facebook' => (string) $s['home_live_facebook'],
-            'start' => $start, 'link' => $link, 'live' => $start !== '' && $now >= $start,
+            'start' => $start, 'link' => $link, 'live' => $start !== '' && $now >= $start, 'countdown' => $countdown,
         ];
     }
 
