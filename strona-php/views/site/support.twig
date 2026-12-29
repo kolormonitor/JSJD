@@ -122,7 +122,12 @@
 <p style="margin: 0 0 24px; font-size: 17px; color: #4A5878; line-height: 1.6">Instytucje, media i firmy, które wspierały koncerty JSJD. Dziękujemy!</p>
 {% if donors ?? [] %}
 {{ ui.donorStyles() }}
-{% for g in donorGroups %}
+{% set top = donorGroups|filter(g => g.top ?? false) %}
+{% if top %}<div class="dn-top">{% for g in top %}<div id="{{ g.id }}" class="dn-top-col">
+<div class="dn-top-logos">{% for d in g.items %}{{ ui.donor(d, lang) }}{% endfor %}</div>
+<p class="dn-top-cap">{{ g.label | mk(lang) }}</p>
+</div>{% endfor %}</div>{% endif %}
+{% for g in donorGroups|filter(g => not (g.top ?? false)) %}
 {% if donorGroups|length > 1 %}<h4 id="{{ g.id }}" style="margin: 40px 0 16px; scroll-margin-top: 110px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 30px; color: #0050C8">{{ g.label | mk(lang) }}</h4>{% endif %}
 <div class="dn-grid">{% for d in g.items %}{{ ui.donor(d, lang) }}{% endfor %}</div>
 {% endfor %}

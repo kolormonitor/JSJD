@@ -151,6 +151,11 @@
 .dn-marquee:hover .dn-track,.dn-marquee:focus-within .dn-track{animation-play-state:paused}
 @keyframes dn-scroll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.dn-track{animation:none;flex-wrap:wrap;width:auto;row-gap:24px}.dn-track [aria-hidden=true]{display:none}}
+.dn-top{display:flex;flex-wrap:wrap;gap:24px;margin:8px 0 16px}
+.dn-top-col{flex:1 1 260px;display:flex;flex-direction:column;align-items:center;gap:14px;background:#FFFFFF;border:1px solid #DCE6F2;padding:28px 20px 22px;scroll-margin-top:110px}
+.dn-top-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.dn-top-logos .dn-item{height:130px}.dn-top-logos .dn-item img{height:110px;max-width:240px}
+.dn-top-cap{margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:24px;letter-spacing:.04em;color:#0050C8;text-align:center}
 .dn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
 .dn-grid .dn-item{background:#FFFFFF;border:1px solid #DCE6F2;height:120px;padding:16px}
 .dn-grid .dn-item img{max-width:100%;height:84px}
