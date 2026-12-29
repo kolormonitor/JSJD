@@ -1,0 +1,26 @@
+{% extends "panel/layout.njk" %}
+{% from "panel/macros.njk" import header %}
+{% block main %}
+{{ header('Wsparcie', 'Wsparcie', 'Ustawienia darowizn: numer konta, 1,5% podatku i cel zbiórki pokazywany na stronie.') }}
+<form method="post" class="pn-cols3">
+  <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+  <div class="pn-card pn-fields">
+    <p class="pn-box-title">Przelew tradycyjny i 1,5%</p>
+    <label class="pn-label">Numer konta (z nazwą banku)<input class="pn-in" name="bank_account" value="{{ s.bank_account }}"></label>
+    <label class="pn-label">Tytuł przelewu<input class="pn-in" name="transfer_title" value="{{ s.transfer_title }}"></label>
+    <label class="pn-label">KRS do 1,5%<input class="pn-in" name="krs" value="{{ s.krs }}"></label>
+  </div>
+  <div class="pn-card pn-fields">
+    <p class="pn-box-title">Płatności online</p>
+    <label class="pn-label">Sugerowane kwoty (zł)<input class="pn-in" name="donation_amounts" value="{{ s.donation_amounts }}"></label>
+    <p class="pn-hint">BLIK i karty uruchomimy po wyborze operatora płatności (Przelewy24, PayU albo Tpay) i podpisaniu umowy przez Fundację.</p>
+  </div>
+  <div class="pn-card pn-fields">
+    <p class="pn-box-title">Cel zbiórki na stronie</p>
+    <label class="pn-label">Kwota docelowa (zł)<input class="pn-in" type="number" name="donation_goal" value="{{ s.donation_goal }}"></label>
+    <label class="pn-label">Zebrano (zł)<input class="pn-in" type="number" name="donation_collected" value="{{ s.donation_collected }}"></label>
+    <label class="pn-check"><input type="checkbox" name="donation_show_progress"{% if s.donation_show_progress %} checked{% endif %}> Pokazuj pasek postępu</label>
+  </div>
+  <div><button class="pn-btn pn-btn-primary pn-btn-big" type="submit">Zapisz ustawienia</button></div>
+</form>
+{% endblock %}

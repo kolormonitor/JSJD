@@ -1,0 +1,23 @@
+{% extends "panel/layout.njk" %}
+{% from "panel/macros.njk" import header %}
+{% block main %}
+{{ header('Strony', 'Strony', 'Edycja treści i zdjęć na każdej podstronie, wersje językowe. Strony z kłódką mają stały adres i własny układ.', '<a class="pn-btn pn-btn-primary" href="/panel/strony/nowa">+ Nowa strona</a>') }}
+<div class="pn-card">
+  <table class="pn-tbl">
+    <thead><tr><th>Strona</th><th>Adres</th><th>Układ</th><th>Status</th><th>Języki</th><th>Zmieniono</th></tr></thead>
+    <tbody>
+    {% for p in pages %}
+      <tr>
+        <td><a href="/panel/strony/{{ p.id }}"><b>{{ p.title | pick('pl') }}</b></a>{% if p.system %} <span title="Strona stała">🔒</span>{% endif %}</td>
+        <td><a href="{{ '/' if p.slug == 'home' else '/' + p.slug }}" target="_blank">{{ '/' if p.slug == 'home' else '/' + p.slug }}</a></td>
+        <td>{{ p.templateLabel }}</td>
+        <td><span class="pn-pill pn-pill-{{ 'ok' if p.status == 'published' else 'warn' }}">{{ 'Opublikowana' if p.status == 'published' else 'Szkic' }}</span></td>
+        <td class="pn-langs-cell">{% for l in LANGS %}<span class="{% if l in p.langs %}is-on{% endif %}">{{ l | upper }}</span>{% endfor %}</td>
+        <td>{{ p.updated_at | date('pl', { short: true }) }}{% if p.updated_by %} · {{ p.updated_by }}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="pn-foot"><span>{{ pages.length }} stron</span></div>
+</div>
+{% endblock %}

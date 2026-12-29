@@ -1,0 +1,51 @@
+{% extends "panel/layout.twig" %}
+{% from "panel/macros.twig" import header %}
+{% block main %}
+{{ header('Administracja', 'Treści startowe', 'Jednorazowe wczytanie treści ze starej strony i zdjęć z makiety. Można uruchomić ponownie: to, co już jest w bazie, zostanie pominięte.') }}
+{% if result %}<div class="pn-card"><p class="pn-box-title">Wynik</p>{% for l in result %}<p>{{ l }}</p>{% endfor %}</div>{% endif %}
+<div class="pn-stats">
+  <div class="pn-stat"><span>Aktualności</span><b>{{ status.posts }}</b><span>w bazie (do wczytania: {{ status.srcPosts }})</span></div>
+  <div class="pn-stat"><span>Wydarzenia</span><b>{{ status.events }}</b><span>w bazie (do wczytania: {{ status.srcEvents }})</span></div>
+  <div class="pn-stat"><span>Produkty</span><b>{{ status.products }}</b><span>w bazie (do wczytania: {{ status.srcProducts }})</span></div>
+  <div class="pn-stat"><span>Zdjęcia</span><b>{{ status.media }}</b><span>w bibliotece</span></div>
+</div>
+<div class="pn-card pn-fields">
+  <form method="post" data-busy="Wczytuję, to może potrwać minutę…">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="what" value="tresci">
+    <p class="pn-box-title">1. Treści ze starej strony</p>
+    <p class="pn-hint">Aktualności z lat 2017–2026 (bez spamu), wydarzenia i produkty sklepu. Zdjęcia wpisów i produktów na razie wyświetlają się ze starej strony jednegoserca.pl.</p>
+    <button class="pn-btn pn-btn-primary" type="submit">Wczytaj treści</button>
+  </form>
+  <form method="post" data-busy="Zmniejszam zdjęcia, to może potrwać kilka minut…">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="what" value="zdjecia">
+    <p class="pn-box-title">2. Zdjęcia z makiety</p>
+    <p class="pn-hint">{{ status.srcPhotos }} zdjęć koncertu trafia do biblioteki, a strona główna dostaje slider i zdjęcia sekcji (tylko jeśli slider jest jeszcze pusty).</p>
+    <button class="pn-btn pn-btn-primary" type="submit">Wczytaj zdjęcia</button>
+  </form>
+  <form method="post" data-busy="Pobieram zdjęcia ze starej strony…">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="what" value="zdjecia-wpisow"><input type="hidden" name="limit" value="25">
+    <p class="pn-box-title">3. Przenieś zdjęcia wpisów, produktów i logotypy darczyńców ze starej strony</p>
+    <p class="pn-hint">Pobiera je z jednegoserca.pl do biblioteki, żeby nie zależały od starej strony. Jedno kliknięcie przenosi do 25 zdjęć; zostało: {{ status.remoteImages }}.</p>
+    <button class="pn-btn" type="submit"{% if not status.remoteImages %} disabled{% endif %}>Przenieś kolejne 25</button>
+  </form>
+  <form method="post" data-busy="Porządkuję zdjęcia…">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="what" value="porzadek">
+    <p class="pn-box-title">4. Uporządkuj zdjęcia w katalogach</p>
+    <p class="pn-hint">Przenosi zdjęcia wgrane wcześniej do katalogów: galeria/nazwa-galerii, wydarzenia/rok, aktualnosci/rok, ludzie, sklep, strona, biblioteka/rok. Stare adresy zdjęć dalej działają. Jedno kliknięcie przenosi do 300 zdjęć; luzem leży jeszcze: {{ status.looseMedia }}.</p>
+    <button class="pn-btn" type="submit"{% if not status.looseMedia %} disabled{% endif %}>Uporządkuj kolejne 300</button>
+  </form>
+  <form method="post" data-busy="Robię wersje 4K…">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="what" value="xl">
+    <p class="pn-box-title">5. Zrób wersje 4K starszych zdjęć</p>
+    <p class="pn-hint">Nowe zdjęcia mają od razu wersję 4K (poziome do 3840 × 2160, pionowe do 2160 px wysokości). Zdjęciom wgranym wcześniej można ją zrobić z zachowanych oryginałów, zanim je usuniesz. Jedno kliknięcie robi do 20 zdjęć; zostało: {{ status.xlPending }}.</p>
+    <button class="pn-btn" type="submit"{% if not status.xlPending %} disabled{% endif %}>Zrób kolejne 20</button>
+  </form>
+  {% set mb = (status.originals[1] / 1048576) | round(1) %}
+  <form method="post" data-busy="Usuwam oryginały…" data-confirm="{% if status.xlPending %}Uwaga: {{ status.xlPending }} zdjęć nie ma jeszcze wersji 4K (krok 5). Po usunięciu oryginałów nie da się jej zrobić. {% endif %}Usunąć {{ status.originals[0] }} oryginałów ({{ mb }} MB)? Zdjęcia na stronie zostaną, ale pełnej rozdzielczości nie da się potem odzyskać z serwera.">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="what" value="oryginaly">
+    <p class="pn-box-title">6. Usuń stare oryginały zdjęć</p>
+    <p class="pn-hint">{% if status.xlPending %}<b>Najpierw dokończ krok 5 ({{ status.xlPending }} zdjęć bez wersji 4K).</b> {% endif %}Nowe zdjęcia nie zachowują już oryginału (strona używa wersji do 4K). Wcześniej wgrane oryginały leżą w storage/originals: {{ status.originals[0] }} plików, {{ mb }} MB. Usunięcie nie zmienia niczego na stronie.</p>
+    <button class="pn-btn pn-btn-danger" type="submit"{% if not status.originals[0] %} disabled{% endif %}>Usuń oryginały ({{ mb }} MB)</button>
+  </form>
+</div>
+{% endblock %}

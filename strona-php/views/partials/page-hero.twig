@@ -1,0 +1,8 @@
+<section class="page-hero{% if page and page.m and page.m.hero %} has-img{% endif %}"{% if page and page.m and page.m.hero %} style="background-image:linear-gradient(180deg,rgba(0,40,120,.35),rgba(0,40,120,.8)),url('{{ page.m.hero | img('lg') }}')"{% endif %}>
+  <div class="wrap">
+    {% if heroKicker %}<p class="kicker kicker-light">{{ heroKicker }}</p>{% endif %}
+    <h1 class="h-xxl">{{ heroTitle ?: (page.title | pick(lang)) ?: title }}</h1>
+    {% set leadText = heroLead ?: f('lead') %}
+    {% if leadText %}<p class="lead-light">{{ leadText }}</p>{% endif %}
+  </div>
+</section>

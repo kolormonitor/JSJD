@@ -1,0 +1,20 @@
+{% extends "site/layout.njk" %}
+{% block content %}
+<section class="page-hero"><div class="wrap"><p class="kicker kicker-light">{{ t('checkout.thanks') }}</p><h1 class="h-xxl">{{ t('checkout.order') }} {{ order.number }}</h1></div></section>
+<section class="sec">
+  <div class="wrap checkout">
+    <div class="box">
+      <h2 class="h-md">{{ t('checkout.transfer') }}</h2>
+      <p class="h-sm copy">{{ settings.bank_account }}</p>
+      <p><span class="meta">{{ t('checkout.transferTitle') }}:</span> {{ t('checkout.order') }} {{ order.number }}</p>
+      <p><span class="meta">{{ t('cart.total') }}:</span> <b>{{ order.total | money }}</b></p>
+      <p class="muted">{{ t('checkout.after') }}</p>
+    </div>
+    <aside class="box summary">
+      {% for i in items %}<p class="sum-line"><span>{{ i.name }} × {{ i.qty }}</span><b>{{ (i.price * i.qty) | money }}</b></p>{% endfor %}
+      <p class="sum-line"><span>{{ order.shipping }}</span><b>{{ order.shipping_cost | money }}</b></p>
+      <p class="sum-line"><span>{{ t('cart.total') }}</span><b>{{ order.total | money }}</b></p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

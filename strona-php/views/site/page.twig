@@ -1,0 +1,7 @@
+{% extends "site/layout.twig" %}
+{% block content %}
+{% include "partials/page-hero.twig" %}
+<section class="sec">
+  <div class="wrap prose">{{ f('body') |raw }}</div>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% if pages > 1 %}{% set base = '?' ~ qs ~ (qs ? '&' : '') ~ 'strona=' %}
+<nav class="pn-pager" aria-label="Strony">
+{% if p > 1 %}<a href="{{ base }}1" title="Pierwsza strona">«</a><a href="{{ base }}{{ p - 1 }}" title="Poprzednia strona">‹</a>{% else %}<span class="is-off">«</span><span class="is-off">‹</span>{% endif %}
+{% set from = max(1, p - 2) %}{% set to = min(pages, p + 2) %}
+{% if from > 1 %}<a href="{{ base }}1">1</a>{% if from > 2 %}<span class="is-gap">…</span>{% endif %}{% endif %}
+{% for n in from..to %}{% if n == p %}<span class="is-on" aria-current="page">{{ n }}</span>{% else %}<a href="{{ base }}{{ n }}">{{ n }}</a>{% endif %}{% endfor %}
+{% if to < pages %}{% if to < pages - 1 %}<span class="is-gap">…</span>{% endif %}<a href="{{ base }}{{ pages }}">{{ pages }}</a>{% endif %}
+{% if p < pages %}<a href="{{ base }}{{ p + 1 }}" title="Następna strona">›</a><a href="{{ base }}{{ pages }}" title="Ostatnia strona">»</a>{% else %}<span class="is-off">›</span><span class="is-off">»</span>{% endif %}
+<form class="pn-pager-go" data-pager-go="{{ base }}"><label>Strona {{ p }} z {{ pages }}. Przejdź do <input class="pn-in" type="number" name="strona" min="1" max="{{ pages }}" value="{{ p }}" inputmode="numeric"></label><button type="submit" class="pn-btn">Idź</button></form>
+</nav>{% endif %}

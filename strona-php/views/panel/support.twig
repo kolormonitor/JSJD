@@ -1,0 +1,41 @@
+{% extends "panel/layout.twig" %}
+{% from "panel/macros.twig" import header %}
+{% block main %}
+{{ header('Wsparcie', 'Wsparcie', 'Ustawienia darowizn: numer konta, 1,5% podatku i cel zbiórki pokazywany na stronie.') }}
+<form method="post" class="pn-cols3">
+  <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+  <div class="pn-card pn-fields">
+    <p class="pn-box-title">Przelew tradycyjny i 1,5%</p>
+    <label class="pn-label">Numer konta (z nazwą banku)<input class="pn-in" name="bank_account" value="{{ s.bank_account }}"></label>
+    <label class="pn-label">Tytuł przelewu<input class="pn-in" name="transfer_title" value="{{ s.transfer_title }}"></label>
+    <label class="pn-label">KRS do 1,5%<input class="pn-in" name="krs" value="{{ s.krs }}"></label>
+  </div>
+  <div class="pn-card pn-fields">
+    <p class="pn-box-title">Płatności online</p>
+    <label class="pn-label">Sugerowane kwoty (zł)<input class="pn-in" name="donation_amounts" value="{{ s.donation_amounts }}"></label>
+    <p class="pn-hint">{% if tpay %}Darowizny online działają przez Tpay{{ sandbox ? ' (tryb testowy)' : '' }}.{% else %}Darowizny online (BLIK, karta) włączą się po wpisaniu kluczy Tpay w pliku .env na serwerze.{% endif %}</p>
+    <label class="pn-label">BLIK na telefon: numer<input class="pn-in" name="blik_phone" value="{{ s.blik_phone }}" placeholder="+48 510 370 000"></label>
+    <label class="pn-label">BLIK na telefon: tytuł<input class="pn-in" name="blik_title" value="{{ s.blik_title }}"></label>
+    <p class="pn-hint">Puste pole numeru ukrywa ramkę BLIK na stronie Wesprzyj.</p>
+  </div>
+  <div class="pn-card pn-fields">
+    <p class="pn-box-title">Cel zbiórki na stronie</p>
+    <label class="pn-label">Kwota docelowa (zł)<input class="pn-in" type="number" name="donation_goal" value="{{ s.donation_goal }}"></label>
+    <label class="pn-label">Zebrano (zł)<input class="pn-in" type="number" name="donation_collected" value="{{ s.donation_collected }}"></label>
+    <label class="pn-check"><input type="checkbox" name="donation_show_progress"{% if s.donation_show_progress %} checked{% endif %}> Pokazuj pasek postępu</label>
+  </div>
+  <div class="pn-card pn-fields">
+    <p class="pn-box-title">Zrzutka i partnerzy</p>
+    <label class="pn-label">Link do zrzutki<input class="pn-in" name="zrzutka_url" value="{{ s.zrzutka_url }}" placeholder="https://zrzutka.pl/..."></label>
+    <label class="pn-label">Notka pod przyciskiem wpłaty<input class="pn-in" name="donation_online_note" value="{{ s.donation_online_note }}" placeholder="Płatności online (BLIK, karta) uruchomimy wkrótce…"></label>
+    <label class="pn-label">Partnerzy, patroni i sponsorzy (jeden w wierszu)<textarea class="pn-in" name="partners" rows="10" placeholder="Puste = lista z makiety">{{ s.partners }}</textarea></label>
+    <p class="pn-hint">Lista jest na stronie Wesprzyj. Gdy pole jest puste, pokazujemy listę z makiety ({{ defaultPartners }} nazw).</p>
+  </div>
+  <div><button class="pn-btn pn-btn-primary pn-btn-big" type="submit">Zapisz ustawienia</button></div>
+</form>
+<div class="pn-card" style="margin-top:20px">
+  <p class="pn-box-title">Darowizny online (ostatnie 100) · opłacone razem: {{ donationsSum | money }}</p>
+  <table class="pn-tbl"><thead><tr><th>Data</th><th>Kwota</th><th>Darczyńca</th><th>Status</th></tr></thead>
+  <tbody>{% for d in donations %}<tr><td>{{ d.created_at | fdate('pl', { short: true }) }} {{ d.created_at | time }}</td><td>{{ d.amount | money }}</td><td>{{ d.name ?: '—' }}<br><span class="pn-hint">{{ d.email }}</span></td><td>{{ {paid: 'Opłacona', new: 'Nieopłacona', refunded: 'Zwrócona'}[d.status] ?? d.status }}</td></tr>{% else %}<tr><td colspan="4" class="pn-hint">Brak darowizn online.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

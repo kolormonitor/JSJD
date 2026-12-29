@@ -1,0 +1,10 @@
+{% extends "panel/layout.twig" %}
+{% from "panel/macros.twig" import header %}
+{% block main %}
+{{ header('Użytkownicy', 'Użytkownicy i role', 'Konta zespołu. Każda rola widzi tylko swoje działy.', '<a class="pn-btn pn-btn-primary" href="/panel/uzytkownicy/nowy">+ Dodaj użytkownika</a>') }}
+<div class="pn-roles">{% for k, d in roleDesc %}<div class="pn-card"><b>{{ ROLES[k] }}</b><p class="pn-hint">{{ d }}</p></div>{% endfor %}</div>
+<div class="pn-card">
+  <table class="pn-tbl"><thead><tr><th>Osoba</th><th>E-mail</th><th>Rola</th><th>Ostatnie logowanie</th><th>Konto</th></tr></thead>
+  <tbody>{% for u in users %}<tr><td><a href="/panel/uzytkownicy/{{ u.id }}"><b>{{ u.name }}</b></a></td><td>{{ u.email }}</td><td><span class="pn-pill pn-pill-{{ (u.role == 'admin') ? 'ok' : 'info' }}">{{ ROLES[u.role] }}</span></td><td>{{ u.last_login |fdate('pl', { short: true }) ?: '—' }}</td><td>{{ (u.active) ? 'aktywne' : 'wyłączone' }}</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

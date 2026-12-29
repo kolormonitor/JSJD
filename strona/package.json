@@ -1,0 +1,42 @@
+{
+  "name": "jsjd-strona",
+  "version": "1.0.0",
+  "description": "Strona Jednego Serca Jednego Ducha z panelem, sklepem i formularzami",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "NODE_ENV=test node --test test/*.test.js",
+    "admin": "node scripts/admin.js",
+    "import": "node scripts/import-tresci.js",
+    "zdjecia-startowe": "node scripts/zdjecia-startowe.js",
+    "migrate": "knex migrate:latest"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-session-knex": "^5.0.0",
+    "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "knex": "^3.3.0",
+    "marked": "^18.4.2",
+    "multer": "^2.5.0",
+    "mysql2": "^3.27.0",
+    "nodemailer": "^10.6.8",
+    "nunjucks": "^3.2.4",
+    "quill": "^2.0.3",
+    "sanitize-html": "^2.19.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "better-sqlite3": "^13.2.0",
+    "supertest": "^7.3.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

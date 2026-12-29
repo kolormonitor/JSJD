@@ -1,0 +1,23 @@
+{% extends "panel/layout.twig" %}
+{% block login %}
+<div class="pn-login">
+  <form method="post" class="pn-login-box">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+    <h1>{{ title }}</h1>
+    {% if step == 'ask' %}
+      <p class="pn-desc">Podaj e-mail konta. Wyślemy link do ustawienia nowego hasła.</p>
+      <label class="pn-label">E-mail<input class="pn-in" type="email" name="email" required></label>
+      <button type="submit" class="pn-btn pn-btn-primary pn-btn-big">Wyślij link</button>
+    {% elseif step == 'sent' %}
+      <p>Jeśli konto istnieje, wysłaliśmy link na podany e-mail. Link działa przez godzinę.</p>
+    {% elseif step == 'new' %}
+      {% if error %}<p class="pn-err">{{ error }}</p>{% endif %}
+      <label class="pn-label">Nowe hasło (min. 10 znaków)<input class="pn-in" type="password" name="password" autocomplete="new-password" required minlength="10"></label>
+      <button type="submit" class="pn-btn pn-btn-primary pn-btn-big">Ustaw hasło</button>
+    {% else %}
+      <p>Link wygasł albo jest nieprawidłowy. <a href="/panel/haslo">Wyślij nowy</a>.</p>
+    {% endif %}
+    <a href="/panel/logowanie">← Logowanie</a>
+  </form>
+</div>
+{% endblock %}

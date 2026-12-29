@@ -1,0 +1,14 @@
+{% extends "panel/layout.njk" %}
+{% from "panel/macros.njk" import header %}
+{% block main %}
+{{ header('Użytkownicy', title, null, '<a class="pn-btn" href="/panel/uzytkownicy">← Lista</a>') }}
+<form method="post" class="pn-card pn-fields pn-narrow">
+  <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+  <label class="pn-label">Imię i nazwisko<input class="pn-in" name="name" value="{{ u.name }}" required></label>{% if errors.name %}<p class="pn-err">{{ errors.name }}</p>{% endif %}
+  <label class="pn-label">E-mail (login)<input class="pn-in" type="email" name="email" value="{{ u.email }}" required></label>{% if errors.email %}<p class="pn-err">{{ errors.email }}</p>{% endif %}
+  <label class="pn-label">Rola<select class="pn-in" name="role">{% for k, v in ROLES %}<option value="{{ k }}"{% if u.role == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>{% if errors.role %}<p class="pn-err">{{ errors.role }}</p>{% endif %}
+  <label class="pn-label">{{ 'Hasło (min. 10 znaków)' if isNew else 'Nowe hasło (zostaw puste, aby nie zmieniać)' }}<input class="pn-in" type="password" name="password" autocomplete="new-password"></label>{% if errors.password %}<p class="pn-err">{{ errors.password }}</p>{% endif %}
+  <label class="pn-check"><input type="checkbox" name="active"{% if u.active %} checked{% endif %}> Konto aktywne</label>
+  <button class="pn-btn pn-btn-primary pn-btn-big" type="submit">Zapisz</button>
+</form>
+{% endblock %}

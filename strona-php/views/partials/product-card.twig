@@ -1,0 +1,8 @@
+<div class="product">
+  <a href="{{ url('/sklep/' ~ p.slug) }}" class="product-img">{% if p.media %}<img src="{{ p.media | img('md') }}" alt="" loading="lazy">{% elseif p.image_url %}<img src="{{ p.image_url }}" alt="" loading="lazy">{% else %}<span class="card-ph"></span>{% endif %}</a>
+  <a href="{{ url('/sklep/' ~ p.slug) }}" class="product-name">{{ p.name | pick(lang) }}</a>
+  <span class="product-price">{{ p.price | money }}</span>
+  {% if p.stock is not null and p.stock <= 0 %}<span class="muted">{{ t('shop.soldOut') }}</span>{% else %}
+  <form method="post" action="{{ url('/koszyk/dodaj') }}"><input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="id" value="{{ p.id }}"><button class="btn btn-blue btn-sm" type="submit">{{ t('shop.add') }}</button></form>
+  {% endif %}
+</div>

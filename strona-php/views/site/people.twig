@@ -1,0 +1,233 @@
+{% extends "site/mk.twig" %}
+{% import "mk/ui.twig" as ui %}
+{% block mkstyle %}<style>
+.pp-card>div:first-child{transition:transform .2s,box-shadow .2s}.pp-card:hover>div:first-child{transform:translateY(-4px);box-shadow:0 12px 28px rgba(10,42,122,0.18)}.pp-card:hover .pp-more{text-decoration:underline}
+.jsjd-out-w{color:transparent;-webkit-text-stroke:2px #FFFFFF}
+.jsjd-out-y{color:transparent;-webkit-text-stroke:2px #45B8E2}
+@media (max-width: 800px){.lu-chor-strip{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+[id]{scroll-margin-top:110px}
+html{scroll-behavior:smooth}
+.lu-tw{cursor:pointer}.lu-tw span{transition:opacity .15s}.lu-tw:hover span{opacity:.7;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+</style>{% endblock %}
+{% block page %}
+<section style="position: relative; overflow: hidden; background: #07071A; color: #FFFFFF; padding: 200px 32px 56px">
+<img src="{{ ui.pimg(page, 'hero', 'zdjecie-grupowe.jpg')|trim }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center {{ page.m.hero.focus_y ?? 50 }}%; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,35,105,0.55)"></div>
+<div style="position: relative; z-index: 1; max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #45B8E2; font-weight: 600">Ludzie koncertu</p>
+<h1 style="margin: 16px 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: clamp(56px, 8.5vw, 128px); line-height: 0.86; text-transform: uppercase">Ludzie<br><span class="jsjd-out-w">koncertu</span></h1>
+<p style="margin: 0 0 36px; font-size: 18px; line-height: 1.6; color: #E3E8FF; max-width: 680px">Pomysłodawcy, muzycy z całej Polski, orkiestra, kompozytorzy, chór, duszpasterze, organizatorzy i wolontariusze. Poznaj tych, którzy co roku tworzą koncert.</p>
+<nav aria-label="Sekcje" style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#filary" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Filary koncertu</a>
+<a href="#muzycy" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Muzycy i soliści</a>
+<a href="#orkiestra" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Orkiestra</a>
+<a href="#kompozytorzy" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Kompozytorzy i aranżerzy</a>
+<a href="#chor" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Chór</a>
+<a href="#duszpasterze" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Duszpasterze</a>
+<a href="#zespol" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Zespół organizacyjny</a>
+<a href="#bez-nich" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Bez nich nie byłoby koncertu</a>
+<a href="#media" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Media</a>{% if people.dawni ?? [] %}<a href="#dawni" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Dołożyli swoje serce</a>{% endif %}
+</nav>
+</div>
+</section>
+
+<section style="background: #0050C8; color: #FFFFFF; padding: 96px 32px 112px">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 2px solid rgba(255,255,255,0.2); padding-bottom: 20px; margin-bottom: 40px">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #45B8E2">Twórcy</p>
+<a href="#muzycy" style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px; color: #FFFFFF">Poznaj artystów ↓</a>
+</div>
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: clamp(40px, 6.4vw, 96px); line-height: 1.02; text-transform: uppercase">
+{% set stl = ['', ' class="jsjd-out-w"', ' style="color: #45B8E2"'] %}{% for c in creators ?? [] %}{% set more = (c.bio | pick(lang) | striptags | trim) != '' or (c.years ?? '') != '' %}<a href="{{ more ? personUrl(c) : '#o-' ~ c.id }}" class="lu-tw" style="color: #FFFFFF; text-decoration: none"><span{{ stl[loop.index0 % 3]|raw }}>{{ c.name }}</span></a> <span style="color: #45B8E2">·</span> {% endfor %}<a href="#chor" class="lu-tw" style="color: #FFFFFF; text-decoration: none"><span{{ stl[(creators|length) % 3]|raw }}>Chór JSJD</span></a> <span style="color: #45B8E2">·</span> <a href="#muzycy" class="lu-tw" style="color: #FFFFFF; text-decoration: none"><span{{ stl[(creators|length + 1) % 3]|raw }}>Artyści z całej Polski</span></a>
+</p>
+
+</div>
+</section>
+
+<section id="filary" style="background: #EEF6FB; padding: 96px 32px; scroll-margin-top: 20px"><span id="pomyslodawcy"></span>
+<div style="max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #0050C8; font-weight: 600">Filary koncertu</p>
+<h2 style="margin: 12px 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Na nich opiera się koncert</h2>
+<p style="margin: 0 0 40px; font-size: 18px; color: #4A5878; max-width: 680px; line-height: 1.6">Pomysłodawcy i twórcy, którzy od lat niosą koncert Jednego Serca Jednego Ducha.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px">
+{% if people.pomyslodawcy ?? [] %}{% for p in people.pomyslodawcy %}{{ ui.personCard(p, lang, '#DCE6F2') }}{% endfor %}{% else %}
+<p style="margin: 0; grid-column: 1 / -1; color: #4A5878; font-size: 16px">{{ 'Lista w przygotowaniu.' | mk(lang) }}</p>
+{% endif %}
+</div>
+</div>
+</section>
+
+<section id="muzycy" style="padding: 96px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #0050C8; font-weight: 600">Muzycy i soliści</p>
+<h2 style="margin: 12px 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Na scenie</h2>
+<p style="margin: 0 0 40px; font-size: 18px; color: #4A5878; max-width: 680px; line-height: 1.6">Wokaliści, instrumentaliści i zespoły z całej Polski. Lista zmienia się co roku.</p></div>
+
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px">
+{% if people.muzycy ?? [] %}{% for p in people.muzycy %}{{ ui.personCard(p, lang, '#E3E8FF') }}{% endfor %}{% else %}
+<p style="margin: 0; grid-column: 1 / -1; color: #4A5878; font-size: 16px">{{ 'Lista w przygotowaniu.' | mk(lang) }}</p>
+{% endif %}
+</div>
+</div>
+</section>
+
+<section id="orkiestra" style="background: #0050C8; color: #EEF6FB; padding: 0 0 96px">
+<div style="position: relative; width: 100%; aspect-ratio: 21 / 9; max-height: 720px; min-height: 420px; overflow: hidden; background: #0A2A7A">
+<img src="{{ ui.pimg(page, 'orch_image', 'artysci-na-scenie.jpg', 'xl')|trim }}" alt="Orkiestra i artyści na scenie JSJD" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center {{ page.m.orch_image.focus_y ?? 45 }}%; display: block">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,80,200,0) 35%, rgba(0,80,200,0.9) 100%)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 32px 40px"><div style="max-width: 1360px; margin: 0 auto; color: #FFFFFF">
+<p style="margin: 0; font-size: 18px; letter-spacing: 0.24em; text-transform: uppercase; color: #BFEAFA; font-weight: 700">Wielu muzyków, jeden dźwięk</p>
+<h2 style="margin: 4px 0 0; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; font-weight: 900; font-size: clamp(96px, 14vw, 200px); line-height: 0.85; letter-spacing: 0">Orkiestra</h2>
+</div></div>
+</div>
+<div style="background: #45B8E2"><div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 200px; padding: 28px 24px; border-left: 1px solid rgba(11,27,63,0.18)"><span style="display: block; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #0B1B3F">Hubert Kowalski</span><span style="display: block; margin-top: 8px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #0B1B3F; font-weight: 700">dyrygent orkiestry</span></div><div style="flex: 1 1 200px; padding: 28px 24px; border-left: 1px solid rgba(11,27,63,0.18)"><span style="display: block; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #0B1B3F">Muzycy</span><span style="display: block; margin-top: 8px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #0B1B3F; font-weight: 700">z całej Polski</span></div>
+</div></div>
+<div style="max-width: 1360px; margin: 0 auto; padding: 64px 32px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: stretch">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 24px; line-height: 1.5; color: #FFFFFF; font-weight: 600">{{ f('orch_lead') ? (f('orch_lead')|nl2br) : 'Za orkiestrę odpowiada dziś Hubert Kowalski. Tworzą ją muzycy z całej Polski, a smyczki, dęte i perkusja grają na jednej scenie z zespołem.' }}</p>
+<p style="margin: 0; font-size: 18px; color: #E3E8FF; line-height: 1.6">{{ f('orch_text') ? (f('orch_text')|nl2br) : 'Na początku grali w niej muzycy Filharmonii Podkarpackiej i starsi uczniowie szkół muzycznych w Rzeszowie.' }}</p>
+<span style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto"><a href="{{ url('/utwory') }}" style="height: 52px; display: flex; align-items: center; padding: 0 24px; border: 1px solid rgba(255,255,255,0.6); color: #FFFFFF; text-decoration: none; font-weight: 700">Posłuchaj orkiestry</a></span>
+</div>
+<div style="flex: 1 1 420px; display: flex">
+{% set fp = (people.orkiestra ?? [])|filter(x => x.name == 'Hubert Kowalski')|first %}{% if fp %}<div style="flex: 1; display: flex">{{ ui.personBig(fp, lang, '#0A1FB8', '#0050C8', true) }}</div>{% else %}
+<article id="kowalski" style="flex: 1; display: flex; flex-wrap: wrap; gap: 24px; background: #0A1FB8; border-radius: 2px; padding: 24px"><div data-picture-slot style="flex: 0 0 180px; aspect-ratio: 4 / 5; border-radius: 2px; background: #0050C8; display: flex; align-items: center; justify-content: center; color: #BFEAFA; font-size: 13px">Portret</div><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 32px; font-weight: 900">Hubert Kowalski</h3><p style="margin: 0; color: #45B8E2; font-weight: 600">Dyrygent</p><p style="margin: 0; color: #E3E8FF; line-height: 1.6">Odpowiada za orkiestrę, a podczas koncertu dyryguje także chórem.</p></div></article>
+{% endif %}
+</div>
+</div>
+<div class="lu-chor-strip" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 56px">
+{% set op = page.m.orch_photos ?? [] %}{% if op %}{% for m in op|slice(0, 4) %}<img src="{{ m | img('md') }}" alt="{{ m.alt | pick(lang) ?: 'Orkiestra JSJD' }}" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center {{ m.focus_y ?? 50 }}%; display: block; border-radius: 2px; background: #0A1FB8">{% endfor %}{% else %}{% for f in ['artysci-na-scenie.jpg', 'basista.jpg', 'solistka.jpg', 'dron-tlum-zielony.jpg'] %}<img src="/static/mk/{{ f }}" alt="Orkiestra JSJD" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #0A1FB8">{% endfor %}{% endif %}
+</div>
+</div>
+</section>
+
+<section id="kompozytorzy" style="padding: 96px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #0050C8; font-weight: 600">Kompozytorzy i aranżerzy</p>
+<h2 style="margin: 12px 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Autorzy muzyki koncertu</h2>
+<p style="margin: 0 0 40px; font-size: 18px; color: #4A5878; max-width: 680px; line-height: 1.6">Twórcy piosenek i aranżacji na chór, orkiestrę i zespół.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px">
+{% if people.kompozytorzy ?? [] %}{% for p in people.kompozytorzy %}{{ ui.personCard(p, lang, '#EEF6FB') }}{% endfor %}{% else %}
+<p style="margin: 0; grid-column: 1 / -1; color: #4A5878; font-size: 16px">{{ 'Lista w przygotowaniu.' | mk(lang) }}</p>
+{% endif %}
+</div>
+</div>
+</section>
+
+<section id="chor" style="background: #EEF6FB; padding: 0 0 96px">
+<div style="position: relative; width: 100%; aspect-ratio: 21 / 9; max-height: 720px; min-height: 420px; overflow: hidden; background: #0A2A7A">
+<img src="{{ ui.pimg(page, 'choir_image', 'chor-grupa.jpg', 'xl')|trim }}" alt="Chór JSJD na scenie" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center {{ page.m.choir_image.focus_y ?? 40 }}%; display: block">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,42,122,0) 35%, rgba(10,42,122,0.85) 100%)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 32px 40px"><div style="max-width: 1360px; margin: 0 auto; color: #FFFFFF">
+<p style="margin: 0; font-size: 18px; letter-spacing: 0.24em; text-transform: uppercase; color: #BFEAFA; font-weight: 700">Serce koncertu</p>
+<h2 style="margin: 4px 0 0; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; font-weight: 900; font-size: clamp(96px, 14vw, 200px); line-height: 0.85; letter-spacing: 0">Chór</h2>
+</div></div>
+</div>
+<div style="background: #0050C8"><div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 200px; padding: 28px 24px; border-left: 1px solid rgba(255,255,255,0.22)"><span style="display: block; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #FFFFFF">Z całej Polski</span><span style="display: block; margin-top: 8px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #BFEAFA; font-weight: 700">chórzyści z wielu miast</span></div><div style="flex: 1 1 200px; padding: 28px 24px; border-left: 1px solid rgba(255,255,255,0.22)"><span style="display: block; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #FFFFFF">Przesłuchania</span><span style="display: block; margin-top: 8px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #BFEAFA; font-weight: 700">i próby przed koncertem</span></div><div style="flex: 1 1 200px; padding: 28px 24px; border-left: 1px solid rgba(255,255,255,0.22)"><span style="display: block; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #FFFFFF">Przed koncertem</span><span style="display: block; margin-top: 8px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #BFEAFA; font-weight: 700">dyryguje Grażyna Winiarz</span></div><div style="flex: 1 1 200px; padding: 28px 24px; border-left: 1px solid rgba(255,255,255,0.22)"><span style="display: block; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #FFFFFF">Na koncercie</span><span style="display: block; margin-top: 8px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #BFEAFA; font-weight: 700">dyryguje Hubert Kowalski</span></div>
+</div></div>
+<div style="max-width: 1360px; margin: 0 auto; padding: 64px 32px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: stretch">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 24px; line-height: 1.5; color: #0B1B3F; font-weight: 600">{{ f('choir_lead') ? (f('choir_lead')|nl2br) : 'Chór tworzą ludzie z całej Polski. Razem tworzą jeden wielki głos, który niesie cały koncert.' }}</p>
+<p style="margin: 0; font-size: 18px; color: #4A5878; line-height: 1.6">{{ f('choir_text') ? (f('choir_text')|nl2br) : 'Koordynatorką chóru jest Grażyna Winiarz. Ogłasza i prowadzi przesłuchania, koordynuje i przygotowuje próby. Pomaga jej Bartek Kalinka. Podczas koncertu chórem dyryguje Hubert Kowalski.' }}</p>
+<span style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto"><a href="{{ url('/dolacz') }}" style="height: 52px; display: flex; align-items: center; padding: 0 28px; background: #0050C8; color: #FFFFFF; text-decoration: none; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 20px">Dołącz do chóru →</a><a href="{{ url('/nuty') }}" style="height: 52px; display: flex; align-items: center; padding: 0 24px; border: 1px solid #0050C8; color: #0050C8; text-decoration: none; font-weight: 700">Nuty i podkłady dla chórzystów</a></span>
+</div>
+<div style="flex: 1 1 420px; display: flex">
+{% set fp = (people.chor ?? [])|filter(x => x.name == 'Grażyna Winiarz')|first %}{% if fp %}<div style="flex: 1; display: flex">{{ ui.personBig(fp, lang, '#FFFFFF', '#DCE6F2', false) }}</div>{% else %}
+<article id="winiarz" style="flex: 1; display: flex; flex-wrap: wrap; gap: 24px; background: #FFFFFF; border-radius: 2px; padding: 24px"><div data-picture-slot style="flex: 0 0 180px; aspect-ratio: 4 / 5; border-radius: 2px; background: #DCE6F2; display: flex; align-items: center; justify-content: center; color: #4A5878; font-size: 13px">Portret</div><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 32px; font-weight: 900">Grażyna Winiarz</h3><p style="margin: 0; color: #0050C8; font-weight: 600">Koordynatorka chóru</p><p style="margin: 0; color: #4A5878; line-height: 1.6">Przesłuchania, próby i wszystkie sprawy chóru.</p></div></article>
+{% endif %}
+</div>
+</div>
+<div class="lu-chor-strip" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 56px">
+{% set cp = page.m.choir_photos ?? [] %}{% if cp %}{% for m in cp|slice(0, 4) %}<img src="{{ m | img('md') }}" alt="{{ m.alt | pick(lang) ?: 'Chór JSJD' }}" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center {{ m.focus_y ?? 50 }}%; display: block; border-radius: 2px; background: #DCE6F2">{% endfor %}{% else %}<img src="/static/mk/dron-park.jpg" alt="Chórzystki JSJD" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #DCE6F2"><img src="/static/mk/swiece-dziewczyny.jpg" alt="Chórzystki ze świecami" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #DCE6F2"><img src="/static/mk/publicznosc-slonce.jpg" alt="Solistka z chórem" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #DCE6F2"><img src="/static/mk/krag-swiec.jpg" alt="Krąg świec" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #DCE6F2">{% endif %}
+</div>
+</div>
+</section>
+
+<section id="duszpasterze" style="padding: 96px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #0050C8; font-weight: 600">Duszpasterze</p>
+<h2 style="margin: 12px 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Opieka duchowa</h2>
+<p style="margin: 0 0 40px; font-size: 18px; color: #4A5878; max-width: 680px; line-height: 1.6">Księża i biskupi, którzy prowadzą modlitwę podczas koncertu i towarzyszą wspólnocie JSJD.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px">
+{% if people.duszpasterze ?? [] %}{% for p in people.duszpasterze %}{{ ui.personCard(p, lang, '#E3E8FF') }}{% endfor %}{% else %}
+<p style="margin: 0; grid-column: 1 / -1; color: #4A5878; font-size: 16px">{{ 'Lista w przygotowaniu.' | mk(lang) }}</p>
+{% endif %}
+</div>
+</div>
+</section>
+
+<section id="zespol" style="background: #EEF6FB; padding: 96px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #0050C8; font-weight: 600">Zespół organizacyjny</p>
+<h2 style="margin: 12px 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Pracują na koncert cały rok</h2>
+<p style="margin: 0 0 40px; font-size: 18px; color: #4A5878; max-width: 680px; line-height: 1.6">Fundacja Jednego Serca Jednego Ducha i osoby, które przez cały rok przygotowują koncert.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px">
+{% if people.organizatorzy ?? [] %}{% for p in people.organizatorzy %}{{ ui.personCard(p, lang, '#DCE6F2') }}{% endfor %}{% else %}
+<p style="margin: 0; grid-column: 1 / -1; color: #4A5878; font-size: 16px">{{ 'Lista w przygotowaniu.' | mk(lang) }}</p>
+{% endif %}
+</div>
+</div>
+</section>
+
+<section id="bez-nich" style="background: #FFFFFF; padding: 96px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #0050C8; font-weight: 600">Logistyka, technika, organizacja</p>
+<h2 style="margin: 12px 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Bez nich nie byłoby koncertu</h2>
+<p style="margin: 0 0 40px; font-size: 18px; color: #4A5878; max-width: 680px; line-height: 1.6">Ludzie, których zwykle nie widać na scenie. Dbają o logistykę, technikę, bezpieczeństwo i setki spraw, bez których koncert by się nie odbył.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px">
+{% if people['bez-nich'] ?? [] %}{% for p in people['bez-nich'] %}{{ ui.personCard(p, lang, '#EEF6FB') }}{% endfor %}{% else %}
+<p style="margin: 0; grid-column: 1 / -1; color: #4A5878; font-size: 16px">{{ 'Lista w przygotowaniu.' | mk(lang) }}</p>
+{% endif %}
+</div>
+</div>
+</section>
+
+<section id="media" style="background: #0050C8; color: #EEF6FB; padding: 96px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #BFEAFA; font-weight: 600">Media</p>
+<h2 style="margin: 12px 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Koncert w sieci i na zdjęciach</h2>
+<p style="margin: 0 0 40px; font-size: 18px; color: #E3E8FF; max-width: 680px; line-height: 1.6">Osoby, dzięki którym koncert można zobaczyć, obejrzeć i śledzić przez cały rok: zdjęcia, filmy, media społecznościowe i strona internetowa.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px">
+{% if people.media ?? [] %}{% for p in people.media %}{{ ui.personCard(p, lang, 'rgba(255,255,255,0.1)', true) }}{% endfor %}{% else %}
+<p style="margin: 0; grid-column: 1 / -1; color: #4A5878; font-size: 16px">{{ 'Lista w przygotowaniu.' | mk(lang) }}</p>
+{% endif %}
+</div>
+</div>
+</section>
+
+<section id="wolontariusze" style="padding: 96px 32px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<img src="/static/mk/zdjecie-grupowe.jpg" alt="Uczestnicy koncertu przy scenie" style="flex: 1 1 460px; min-width: 0; aspect-ratio: 3 / 2; border-radius: 2px; background: #DCE6F2; object-fit: cover; display: block">
+<div style="flex: 1 1 420px">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #0050C8; font-weight: 600">Wolontariusze</p>
+<h2 style="margin: 12px 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Pomocne dłonie koncertu</h2>
+<p style="margin: 0 0 28px; font-size: 18px; color: #4A5878; line-height: 1.6">Pomagają przy scenie, obsłudze widzów, sklepie i komunikacji. Dołącz do rodziny JSJD.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="{{ url('/dolacz/wolontariusz') }}" style="background: #0050C8; color: #EEF6FB; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 0">Zostań wolontariuszem</a>
+<a href="{{ url('/darczyncy') }}" style="border: 1px solid #0050C8; color: #0050C8; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 0">Lista darczyńców</a>
+</div>
+</div>
+</div>
+</section>
+
+{% if people.dawni ?? [] %}
+<section id="dawni" style="background: #EEF6FB; padding: 96px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #0050C8; font-weight: 600">Współtworzyli koncert</p>
+<h2 style="margin: 12px 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Dołożyli swoje serce</h2>
+<p style="margin: 0 0 40px; font-size: 18px; color: #4A5878; max-width: 680px; line-height: 1.6">Ludzie, którzy przez lata budowali ten koncert i pełnili przy nim ważne role. Ich praca i serce są w nim do dziś. Dziękujemy!</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px">
+{% if people.dawni ?? [] %}{% for p in people.dawni %}{{ ui.personCard(p, lang, '#EEF6FB') }}{% endfor %}{% else %}
+<p style="margin: 0; grid-column: 1 / -1; color: #4A5878; font-size: 16px">{{ 'Lista w przygotowaniu.' | mk(lang) }}</p>
+{% endif %}
+</div>
+</div>
+</section>
+{% endif %}
+
+{% endblock %}

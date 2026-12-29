@@ -1,0 +1,83 @@
+{% extends "site/mk.twig" %}
+{% import "mk/ui.twig" as ui %}
+{% block mkstyle %}<style>.jsjd-out-w{color:transparent;-webkit-text-stroke:2px #FFFFFF}</style>{% endblock %}
+{% block page %}
+{% set cd = settings.concert_date %}
+{% set cdText = cd | fdate(lang) %}
+<section style="position: relative; overflow: hidden; background: #07071A; color: #FFFFFF; padding: 192px 32px 64px">
+<img src="{{ ui.pimg(page, 'hero', 'dron-tlum-czerwony.jpg')|trim }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center {{ page.m.hero.focus_y ?? 50 }}%; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,35,105,0.55)"></div>
+<div style="position: relative; z-index: 1; max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #45B8E2; font-weight: 600">Wydarzenia</p>
+<h1 style="margin: 16px 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: clamp(56px, 8.5vw, 128px); line-height: 0.86; text-transform: uppercase">Śpiewamy<br><span class="jsjd-out-w">przez cały rok</span></h1>
+<p style="margin: 0 0 40px; font-size: 18px; line-height: 1.6; color: #E3E8FF; max-width: 680px">{{ f('lead') ?: 'Najważniejszy jest koncert w Boże Ciało, ale spotykamy się też na kolędowaniu, próbach i wydarzeniach Fundacji. Gramy również gościnnie na koncertach w całej Polsce.' }}</p>
+{% if main %}
+<a href="{{ (main.id ?? 0) ? url(path(main)) : (main.link ?: url('/koncert')) }}" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; background: #45B8E2; color: #0B1B3F; text-decoration: none; border-radius: 2px; padding: 28px 32px">
+<span style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 104px; height: 104px; border-radius: 2px; background: #0050C8; color: #EEF6FB"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 51px; line-height: 1; font-weight: 900">{{ main.starts_at | date('j') }}</span><span style="font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em">{{ main.starts_at | fdate(lang) | rx_replace('/^\\d+\\.?\\s*/u') }}</span></span>
+<span style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Wydarzenie główne · Uroczystość Bożego Ciała</span>
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 37px; font-weight: 900; line-height: 1.15">{{ 'Koncert Jednego Serca Jednego Ducha ' ~ (main.starts_at | year) }}</span>
+<span style="font-size: 16px">{{ main.city ?: 'Rzeszów' }}, {{ main.place }} · start {{ main.starts_at | time }} · koncert główny 19:30 · transmisja na żywo</span>
+</span>
+<span style="font-weight: 700; font-size: 16px">Szczegóły →</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px"><span style="font-size: 14px; color: #BFEAFA; font-weight: 700; margin-right: 6px">{{ 'Na koncert ' ~ (main.starts_at | fdate(lang) | rx_replace('/\\s*\\d{4}$/')) ~ ':' }}</span><a href="{{ url('/akredytacje') }}" style="height: 48px; display: inline-flex; align-items: center; padding: 0 22px; text-decoration: none; font-weight: 800; background: #FFFFFF; color: #0050C8">Akredytacje medialne →</a><a href="{{ url('/dolacz') }}" style="height: 48px; display: inline-flex; align-items: center; padding: 0 22px; text-decoration: none; font-weight: 800; border: 1px solid rgba(255,255,255,0.5); color: #FFFFFF">Dołącz: chór, orkiestra, wolontariat</a><a href="{{ url('/transmisja') }}" style="height: 48px; display: inline-flex; align-items: center; padding: 0 22px; text-decoration: none; font-weight: 800; border: 1px solid rgba(255,255,255,0.5); color: #FFFFFF">Transmisja na żywo</a></div>
+{% endif %}
+</div>
+</section>
+
+<section style="padding: 64px 32px 96px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 999 1 640px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px">
+{% for k in [['all', 'Nadchodzące'], ['past', 'Minione']] %}
+{% set on = tab == k[0] %}
+<a href="{{ url('/wydarzenia') }}{% if k[0] != 'all' %}?typ={{ k[0] }}{% endif %}"{% if on %} aria-current="true"{% endif %} style="height: 44px; display: inline-flex; align-items: center; box-sizing: border-box; padding: 0 18px; border: 1px solid {{ on ? '#0050C8' : '#DCE6F2' }}; background: {{ on ? '#0050C8' : '#FFFFFF' }}; color: {{ on ? '#FFFFFF' : '#0B1B3F' }}; text-decoration: none; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">{{ k[1] }}</a>
+{% endfor %}
+</div>
+<div style="display: flex; flex-direction: column">
+{% for e in list %}
+{% set past = tab == 'past' %}
+{% set kind = past ? 'past' : (e.main ?? false ? 'main' : '') %}
+{% set tags = { own: ['Organizujemy', '#0050C8', '#FFFFFF'], guest: ['Występ gościnny', '#D6F0FA', '#0B1B3F'], past: ['Minione', '#EEEEF2', '#4A5878'], main: ['Wydarzenie główne', '#45B8E2', '#0B1B3F'] } %}
+{% set tm = e.starts_at | time %}
+{% set times = e.id ? evTimes(e) : [] %}
+{% set href = (e.id ?? 0) ? url(path(e)) : (e.link ?: url('/koncert')) %}
+{% set where = ((e.city ?: '') ~ (e.city and e.place ? ', ' : '') ~ (e.place ?: '')) %}
+<article style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid #DCE6F2">
+<div style="width: 84px; height: 92px; border-radius: 2px; background: {{ past ? '#EEEEF2' : '#0050C8' }}; color: {{ past ? '#4A5878' : '#EEF6FB' }}; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none">
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 32px; line-height: 1; font-weight: 900">{{ e.starts_at | date('j') }}</span>
+<span style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em">{{ e.starts_at | month(lang) }}</span>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; opacity: 0.7">{{ e.starts_at | year }}</span>
+</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px">
+{% if kind %}<span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; background: {{ tags[kind][1] }}; color: {{ tags[kind][2] }}">{{ tags[kind][0] }}</span>{% endif %}
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 28px; font-weight: 900"><a href="{{ href }}" style="color: inherit; text-decoration: none">{{ e.title | pick(lang) }}</a></h2>
+<p style="margin: 0; color: #4A5878">{{ where }}{% if times|length > 1 %}{{ where ? ' · ' : '' }}{{ t('events.at') }} {{ times|map(x => x.time|split('–')|first)|join(' i ') }}{% elseif tm != '00:00' %}{{ where ? ' · ' : '' }}{{ t('events.at') }} {{ tm }}{% endif %}{% if not past %} · {{ t('events.' ~ (e.admission ?: 'free')) }}{% endif %}</p>
+</div>
+<a href="{{ href }}" style="font-weight: 600">{{ past ? 'Relacja' : (e.registration ?? false ? (e.tickets ?? false ? 'Kup bilet' : 'Zapisz się') : 'Szczegóły') }} →</a>
+</article>
+{% endfor %}
+</div>
+{% if not list %}
+<p style="margin: 0; padding: 32px 0; color: #4A5878; font-size: 17px; line-height: 1.6">Kolejne terminy ogłosimy wkrótce.</p>
+{% endif %}
+</div>
+<aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #EEF6FB; border-radius: 2px; padding: 24px">
+<h2 style="margin: 0 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Zaproś nas na koncert</h2>
+<p style="margin: 0 0 16px; color: #4A5878; line-height: 1.6">Organizujesz koncert, festiwal lub wydarzenie w parafii? Muzycy i chór JSJD chętnie wystąpią gościnnie.</p>
+<a href="{{ url('/kontakt') }}" style="display: block; text-align: center; background: #0050C8; color: #EEF6FB; text-decoration: none; font-weight: 600; padding: 14px; border-radius: 0">Napisz do nas</a>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 2px; padding: 24px">
+<h2 style="margin: 0 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Nie przegap</h2>
+<p style="margin: 0 0 16px; color: #4A5878; line-height: 1.6">Dodaj kalendarz JSJD do telefonu albo zapisz się do newslettera.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="{{ url('/wydarzenia.ics') }}" style="display: block; text-align: center; border: 1px solid #0050C8; color: #0050C8; text-decoration: none; font-weight: 600; padding: 12px; border-radius: 0">Subskrybuj kalendarz</a>
+<a href="{{ url('/') }}#newsletter" style="display: block; text-align: center; border: 1px solid #0050C8; color: #0050C8; text-decoration: none; font-weight: 600; padding: 12px; border-radius: 0">Newsletter</a>
+</div>
+</div>
+</aside>
+</div>
+</section>
+{% endblock %}

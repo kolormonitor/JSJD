@@ -1,0 +1,31 @@
+{% extends "site/layout.njk" %}
+{% block content %}
+<section class="page-hero"><div class="wrap"><h1 class="h-xxl">{{ t('cart.title') }}</h1></div></section>
+<section class="sec">
+  <div class="wrap">
+  {% if items.length %}
+    <form method="post" action="{{ url('/koszyk') }}">
+      <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+      <table class="cart">
+        <thead><tr><th>{{ t('cart.product') }}</th><th>{{ t('cart.price') }}</th><th>{{ t('cart.qty') }}</th><th>{{ t('cart.sum') }}</th><th></th></tr></thead>
+        <tbody>
+        {% for i in items %}
+          <tr>
+            <td><a href="{{ url('/sklep/' + i.product.slug) }}" class="cart-prod">{% if i.product.media %}<img src="{{ i.product.media | img('sm') }}" alt="">{% elif i.product.image_url %}<img src="{{ i.product.image_url }}" alt="">{% endif %}{{ i.product.name | pick(lang) }}</a></td>
+            <td>{{ i.product.price | money }}</td>
+            <td><input type="number" name="qty_{{ i.product.id }}" value="{{ i.qty }}" min="0" max="99" aria-label="{{ t('cart.qty') }}"></td>
+            <td>{{ i.sum | money }}</td>
+            <td><button type="submit" name="remove" value="{{ i.product.id }}" class="link">{{ t('cart.remove') }}</button></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+        <tfoot><tr><td colspan="3">{{ t('cart.items') }}</td><td colspan="2"><b>{{ itemsTotal | money }}</b></td></tr></tfoot>
+      </table>
+      <div class="btn-row"><button type="submit" class="btn btn-outline">{{ t('cart.update') }}</button><a class="btn btn-blue btn-lg" href="{{ url('/zamowienie') }}">{{ t('cart.checkout') }} →</a></div>
+    </form>
+  {% else %}
+    <p class="lead">{{ t('cart.empty') }}</p><a class="btn btn-blue" href="{{ url('/sklep') }}">{{ t('cart.toShop') }}</a>
+  {% endif %}
+  </div>
+</section>
+{% endblock %}

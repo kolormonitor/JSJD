@@ -1,0 +1,10 @@
+{#- Strony przeniesione 1:1 z makiety (inline style jak w makiecie).
+    Teksty stałe są po polsku, filtr mk podstawia wersję EN/DE/ES. -#}
+{% extends "site/layout.twig" %}
+{% set overlay = true %}
+{% block bodyClass %}mk{% endblock %}
+{% block content %}
+<div class="mk-main" style="{% block mkroot %}font-family: Manrope, system-ui, sans-serif; color: #0B1B3F; background: #FFFFFF; overflow: hidden{% endblock %}">
+{% apply mk %}{% block page %}{% endblock %}{% endapply %}
+</div>
+{% endblock %}

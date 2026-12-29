@@ -1,0 +1,2 @@
+# Gdyby cała aplikacja trafiła do public_html, ten plik blokuje dostęp do katalogów z kodem i danymi.
+Require all denied

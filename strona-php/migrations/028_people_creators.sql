@@ -1,0 +1,1 @@
+ALTER TABLE people ADD COLUMN creators VARCHAR(10) NULL;

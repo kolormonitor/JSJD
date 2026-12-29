@@ -1,0 +1,140 @@
+{% extends "site/layout.njk" %}
+{% from "site/macros.njk" import kicker, newsCard, eventRow %}
+{% block content %}
+<section class="hero" aria-roledescription="{{ t('home.carousel') }}" aria-label="{{ t('home.photos') }}">
+  {% for m in slides %}
+  <img class="hero-slide{% if loop.first %} is-on{% endif %}" src="{{ m | img('lg') }}" srcset="{{ m | img('md') }} 1200w, {{ m | img('lg') }} 2400w" sizes="100vw" alt="{{ m.alt | pick(lang) }}" {% if not loop.first %}loading="lazy"{% endif %}>
+  {% else %}
+  <div class="hero-empty"></div>
+  {% endfor %}
+  {% if slides.length > 1 %}
+  <button type="button" class="hero-arrow hero-prev" aria-label="{{ t('home.prev') }}">‹</button>
+  <button type="button" class="hero-arrow hero-next" aria-label="{{ t('home.next') }}">›</button>
+  {% endif %}
+  <div class="hero-inner wrap">
+    <div class="hero-belt">
+      <div class="belt belt-btns">
+        <a class="btn btn-white" href="{{ url('/wesprzyj') }}">{{ t('cta.support') }}</a>
+        <a class="btn btn-white" href="{{ url('/dolacz') }}">{{ t('cta.join') }}</a>
+        {% if settings.live_on %}<a class="btn btn-outline-white" href="{{ url('/transmisja') }}">▶ {{ t('nav.live') }}</a>{% endif %}
+      </div>
+      <div class="belt belt-count" data-countdown="{{ settings.concert_date | inputDate }}" aria-label="{{ t('home.countdown') }}">
+        <div class="cnt"><b data-u="d">–</b><span>{{ t('home.days') }}</span></div>
+        <div class="cnt"><b data-u="h">–</b><span>{{ t('home.hours') }}</span></div>
+        <div class="cnt"><b data-u="m">–</b><span>{{ t('home.min') }}</span></div>
+        <div class="cnt"><b data-u="s">–</b><span>{{ t('home.sec') }}</span></div>
+      </div>
+    </div>
+    {% if slides.length > 1 %}<div class="hero-dots">{% for m in slides %}<button type="button" aria-label="{{ t('home.photo') }} {{ loop.index }}"{% if loop.first %} class="is-on"{% endif %}></button>{% endfor %}</div>{% endif %}
+  </div>
+</section>
+
+<h1 class="sr-only">Koncert Jednego Serca Jednego Ducha</h1>
+
+{% set marquee = f('marquee') or (settings.concert_date | date(lang)) + '; ' + settings.concert_place + '; ' + t('home.corpusChristi') + '; ' + t('home.worship') %}
+<div class="marquee" aria-hidden="true"><div class="marquee-track">{% for i in range(0, 8) %}{% for part in marquee.split(';') %}<span>{{ part | trim }}</span><span>·</span>{% endfor %}{% endfor %}</div></div>
+
+<section id="aktualnosci" class="sec sec-tint">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">01 — {{ f('news_label') or t('nav.news') }}</p><a class="more" href="{{ url('/aktualnosci') }}">{{ t('home.allNews') }} ↗</a></div>
+    <div class="cards3">
+      {% for p in posts %}{{ newsCard(p, loop.index, lang, url, t) }}{% else %}<p>{{ t('news.none') }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="wydarzenia" class="sec">
+  <div class="wrap">
+    <div class="sec-head sec-head-end"><div>{{ kicker('02', t('nav.events')) }}<h2 class="h-xl">{{ f('events_title') or t('home.eventsTitle') }}</h2></div><a class="more" href="{{ url('/wydarzenia') }}">{{ t('home.calendar') }} ↗</a></div>
+    <div class="ev-list">
+      {% for e in events %}{{ eventRow(e, lang, t) }}{% else %}<p class="muted">{{ t('events.none') }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="live-sec"{% if page.m.live_image %} style="background-image:linear-gradient(180deg,rgba(0,40,120,.55),rgba(0,40,120,.85)),url('{{ page.m.live_image | img('lg') }}')"{% endif %}>
+  <div class="wrap">
+    <p class="kicker kicker-light">{{ t('home.wherever') }}</p>
+    <h2 class="h-xxl">{{ f('live_title') or t('home.liveTitle') }}</h2>
+    <p class="lead-light">{{ f('live_text') or (t('home.liveText', { date: settings.concert_date | date(lang), time: settings.concert_date | time })) }}</p>
+    <a class="btn btn-white" href="{{ url('/transmisja') }}">{{ t('nav.live') }} ↗</a>
+  </div>
+</section>
+
+{% if albums.length %}
+<section class="sec sec-tint">
+  <div class="wrap">
+    <div class="sec-head sec-head-end"><div>{{ kicker('03', t('nav.albums')) }}<h2 class="h-xl">{{ f('albums_title') or t('home.albumsTitle') }}</h2></div><a class="more" href="{{ url('/plyty') }}">{{ t('home.allAlbums') }} ↗</a></div>
+    <div class="albums2">
+      {% for a in albums %}
+      <a class="album" href="{{ url('/sklep/' + a.slug) }}">
+        <span class="album-cover">{% if a.media %}<img src="{{ a.media | img('md') }}" alt="" loading="lazy">{% elif a.image_url %}<img src="{{ a.image_url }}" alt="" loading="lazy">{% endif %}</span>
+        <span class="album-body"><span class="meta">{{ t('home.live') }} · Rzeszów {{ a.year }}</span><span class="h-md">{{ a.name | pick(lang) | replace(r/\s*\[.*\]/g, '') }}</span><span class="muted">CD · DVD · Pendrive</span><span class="more">{{ t('home.buy') }} ↗</span></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if songs.length %}
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head sec-head-end"><div>{{ kicker('04', t('home.listen')) }}<h2 class="h-xl">{{ f('listen_title') or t('home.listenTitle') }}</h2><p class="lead">{{ f('listen_text') or t('home.listenText') }}</p></div><a class="more" href="{{ settings.social_youtube }}">{{ t('home.channel') }} ↗</a></div>
+    <div class="yt-grid">
+      {% for v in songs %}
+      <a class="yt{% if loop.first %} yt-big{% endif %}" href="https://www.youtube.com/watch?v={{ v.youtube_id }}" data-yt="{{ v.youtube_id }}">
+        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/{{ v.youtube_id }}/{{ 'maxresdefault' if loop.first else 'hqdefault' }}.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></span>
+        <span class="yt-title">{{ v.title | pick(lang) }}</span><span class="meta">JSJD {{ v.year }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="sec sec-blue">
+  <div class="wrap join-grid">
+    <div>
+      {{ kicker('05', t('home.bePart'), true) }}
+      <h2 class="h-xl">{{ f('join_title') or t('home.joinTitle') }}</h2>
+      <p class="lead-light">{{ f('join_text') or t('home.joinText') }}</p>
+    </div>
+    <div class="tiles">
+      <a href="{{ url('/transmisja') }}"><b>{{ t('nav.live') }} ↗</b><span>{{ t('home.tileLive') }}</span></a>
+      <a href="{{ url('/dolacz') }}"><b>{{ t('home.tileChoirT') }} ↗</b><span>{{ t('home.tileChoir') }}</span></a>
+      <a href="{{ url('/sklep') }}"><b>{{ t('home.tileShopT') }} ↗</b><span>{{ t('home.tileShop') }}</span></a>
+      <a href="{{ url('/wesprzyj') }}"><b>{{ t('cta.support') }} ↗</b><span>{{ t('home.tileSupport') }}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tint">
+  <div class="wrap support-grid">
+    <div>
+      {{ kicker('06', t('home.supportKicker')) }}
+      <h2 class="h-xl">{{ f('support_title') or t('home.supportTitle', { year: settings.concert_date | year }) }}</h2>
+      <p class="lead">{{ f('support_text') or t('home.supportText') }}</p>
+      <div class="btn-row"><a class="btn btn-blue" href="{{ url('/wesprzyj') }}">{{ t('cta.support') }}</a><a class="btn btn-outline" href="{{ url('/dolacz') }}">{{ t('cta.join') }}</a><a class="btn btn-outline" href="{{ url('/wesprzyj') }}#podatek">{{ t('support.tax') }}</a></div>
+    </div>
+    {% if settings.donation_show_progress and settings.donation_goal %}
+    {% set progress = ((settings.donation_collected / settings.donation_goal) * 100) | round %}
+    <div class="progress-box"><p class="h-xxl">{{ progress }}%</p><div class="bar"><span style="width:{{ progress }}%"></span></div><p>{{ t('home.progress', { goal: (settings.donation_goal | string) }) }}</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section id="newsletter" class="sec">
+  <div class="wrap nl">
+    <h2 class="h-lg">{{ f('newsletter_title') or t('home.newsletter') }}</h2>
+    <form method="post" action="{{ url('/newsletter') }}" class="nl-form">
+      <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+      <label class="sr-only" for="nl-email">{{ t('form.email') }}</label>
+      <input id="nl-email" type="email" name="email" placeholder="{{ t('form.email') }}" required>
+      <button class="btn btn-blue" type="submit">{{ t('home.subscribe') }}</button>
+      <label class="check"><input type="checkbox" name="zgoda" required> {{ t('home.nlConsent') }}</label>
+    </form>
+  </div>
+</section>
+{% include "partials/yt-modal.njk" %}
+{% endblock %}

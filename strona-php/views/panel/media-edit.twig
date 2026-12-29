@@ -1,0 +1,34 @@
+{% extends "panel/layout.twig" %}
+{% from "panel/macros.twig" import header, field %}
+{% block main %}
+{{ header('Biblioteka zdjęć', title, m.width ~ ' × ' ~ m.height ~ ' px', back ? '<a class="pn-btn pn-btn-primary" href="' ~ (back|e('html_attr')) ~ '" data-back-close>← Wróć do edycji strony</a>' : '<a class="pn-btn" href="/panel/media">← Biblioteka</a>') }}
+<div class="pn-edit">
+  <div class="pn-card">
+    <img class="pn-big-img" src="{{ url }}" alt="">
+    <p class="pn-hint">Pliki: <a href="{{ urls.lg }}" target="_blank">duży</a> · <a href="{{ urls.md }}" target="_blank">średni</a> · <a href="{{ urls.sm }}" target="_blank">miniatura</a></p>
+    <form method="post" class="pn-fields">
+      <input type="hidden" name="_csrf" value="{{ csrfToken() }}">{% if back %}<input type="hidden" name="wroc" value="{{ back }}">{% endif %}
+      {{ field({ name: 'alt', label: 'Opis zdjęcia (dla niewidomych i Google)', type: 'text', i18n: true }, { alt: alt }, {}, {}) }}
+      {{ field({ name: 'author', label: 'Autor zdjęcia', type: 'text' }, { author: m.author }, {}, {}) }}
+      <div class="pn-focus" id="kadr">
+        <p class="pn-box-title">Kadr w pionie (slider na stronie głównej)</p>
+        <p class="pn-hint">Przesuń suwak, jeśli w sliderze ucina głowy: w lewo pokazuje górę zdjęcia, w prawo dół. Środek (50%) to ustawienie domyślne.</p>
+        <div class="pn-focus-box"><img src="{{ url }}" alt="" data-focus-img></div>
+        <label>Pozycja: <b data-focus-val></b><input type="range" name="focus_y" min="0" max="100" step="1" value="{{ m.focus_y ?? 50 }}" data-focus></label>
+      </div>
+      <button class="pn-btn pn-btn-primary" type="submit">Zapisz</button>
+    </form>
+  </div>
+  <aside class="pn-card pn-side-box">
+    <p class="pn-box-title">Gdzie jest użyte</p>
+    {% for u in used %}<p>{{ u }}</p>{% else %}<p class="pn-hint">Nigdzie (albo tylko w treści wpisów).</p>{% endfor %}
+    <p class="pn-box-title">Podmień zdjęcie</p>
+    <form method="post" action="/panel/media/{{ m.id }}/podmien" enctype="multipart/form-data">
+      <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+      <input type="file" name="file" accept="image/*" required>
+      <button class="pn-btn" type="submit">Podmień wszędzie</button>
+    </form>
+    <form method="post" action="/panel/media/{{ m.id }}/usun" data-confirm="Usunąć zdjęcie ze wszystkich miejsc na stronie?"><input type="hidden" name="_csrf" value="{{ csrfToken() }}"><button class="pn-btn pn-btn-danger" type="submit">Usuń zdjęcie</button></form>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "panel/layout.twig" %}
+{% block login %}
+<div class="pn-login">
+  <form method="post" action="/panel/logowanie" class="pn-login-box">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+    <div class="pn-login-brand"><img src="/static/img/logo-kolo.jpg" alt="Logo JSJD"><span>Jednego Serca<br>Jednego Ducha</span></div>
+    <div><h1>Panel strony</h1><p class="pn-desc">Dostęp tylko dla zespołu.</p></div>
+    {% if error %}<p class="pn-err" role="alert">{{ error }}</p>{% endif %}
+    <label class="pn-label">E-mail<input class="pn-in" type="email" name="email" value="{{ email }}" autocomplete="username" required autofocus></label>
+    <label class="pn-label">Hasło<input class="pn-in" type="password" name="password" autocomplete="current-password" required></label>
+    <div class="pn-row-between"><label class="pn-check"><input type="checkbox" name="remember"> Zapamiętaj mnie</label><a href="/panel/haslo">Nie pamiętam hasła</a></div>
+    <button type="submit" class="pn-btn pn-btn-primary pn-btn-big">Zaloguj się</button>
+    <p class="pn-hint">Po 5 błędnych próbach konto blokuje się na 15 minut.</p>
+  </form>
+</div>
+{% endblock %}

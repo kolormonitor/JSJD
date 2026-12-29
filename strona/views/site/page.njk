@@ -1,0 +1,7 @@
+{% extends "site/layout.njk" %}
+{% block content %}
+{% include "partials/page-hero.njk" %}
+<section class="sec">
+  <div class="wrap prose">{{ f('body') | safe }}</div>
+</section>
+{% endblock %}

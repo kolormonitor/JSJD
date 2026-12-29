@@ -1,0 +1,18 @@
+{% extends "site/layout.njk" %}
+{% block content %}
+{% include "partials/page-hero.njk" %}
+<section class="sec">
+  <div class="wrap">
+    {% if f('body') %}<div class="prose">{{ f('body') | safe }}</div>{% endif %}
+    <div class="yt-grid yt-grid-even">
+      {% for v in videos %}
+      <a class="yt" href="https://www.youtube.com/watch?v={{ v.youtube_id }}" data-yt="{{ v.youtube_id }}">
+        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/{{ v.youtube_id }}/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></span>
+        <span class="yt-title">{{ v.title | pick(lang) }}</span>{% if v.year %}<span class="meta">JSJD {{ v.year }}</span>{% endif %}
+      </a>
+      {% else %}<p class="muted">{{ t('videos.none') }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+{% include "partials/yt-modal.njk" %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "panel/layout.njk" %}
+{% from "panel/macros.njk" import header, field %}
+{% block head %}<link rel="stylesheet" href="/vendor/quill/quill.snow.css">{% endblock %}
+{% block main %}
+{{ header(r.title, title, null, '<a class="pn-btn" href="/panel/' + r.route + '">← Lista</a>') }}
+<form method="post" class="pn-form" data-form>
+  <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+  <div class="pn-edit">
+    <div class="pn-card pn-fields">
+      {% for f in r.fields %}{% if f.name != 'status' %}{{ field(f, values, errors, previews) }}{% endif %}{% endfor %}
+    </div>
+    <aside class="pn-card pn-side-box">
+      <p class="pn-box-title">Publikacja</p>
+      {% for f in r.fields %}{% if f.name == 'status' %}{{ field(f, values, errors, previews) }}{% endif %}{% endfor %}
+      {% if row.updated_at %}<p class="pn-hint">Ostatnia zmiana: {{ row.updated_at | date('pl', { short: true }) }} {{ row.updated_at | time }}</p>{% endif %}
+      <button type="submit" class="pn-btn pn-btn-primary pn-btn-big">Zapisz</button>
+      {% if row.id and (r.key == 'posts' or r.key == 'products' or r.key == 'galleries') %}
+      <a class="pn-btn" target="_blank" href="/{{ 'aktualnosci' if r.key == 'posts' else ('sklep' if r.key == 'products' else 'galeria') }}/{{ row.slug }}">Zobacz na stronie ↗</a>
+      {% endif %}
+    </aside>
+  </div>
+</form>
+{% if gallery %}
+<div class="pn-card">
+  <p class="pn-box-title">Zdjęcia w galerii ({{ gallery.length }})</p>
+  <form method="post" action="/panel/galerie/{{ row.id }}/kolejnosc" data-gallery>
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+    <input type="hidden" name="order" value="">
+    <input type="hidden" name="add" value="">
+    <div class="pn-dropzone" data-drop="/panel/galerie/{{ row.id }}/zdjecia">Przeciągnij tutaj zdjęcia albo <label class="pn-link">wybierz pliki<input type="file" accept="image/*" multiple hidden></label>. Strona sama je zmniejszy.<div class="pn-progress" hidden></div></div>
+    <div class="pn-thumbs pn-thumbs-big" data-sortable>{% for i in gallery %}<div class="pn-thumb" data-id="{{ i.id }}" draggable="true"><img src="{{ i.url }}" alt="" loading="lazy"><button type="button" data-remove aria-label="Usuń z galerii">×</button></div>{% endfor %}</div>
+    <div class="pn-img-btns"><button type="button" class="pn-btn" data-pick-gallery>Dodaj z biblioteki</button><button type="submit" class="pn-btn pn-btn-primary">Zapisz kolejność i usunięcia</button></div>
+  </form>
+</div>
+{% endif %}
+{% if row.id %}
+<form method="post" action="/panel/{{ r.route }}/{{ row.id }}/usun" class="pn-danger" data-confirm="Na pewno usunąć? Tego nie da się cofnąć.">
+  <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><button type="submit" class="pn-btn pn-btn-danger">Usuń</button>
+</form>
+{% endif %}
+{% include "panel/picker.njk" %}
+{% endblock %}
+{% block scripts %}<script src="/vendor/quill/quill.js" defer></script>{% endblock %}

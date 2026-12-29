@@ -1,0 +1,13 @@
+{% extends "panel/layout.njk" %}
+{% from "panel/macros.njk" import header %}
+{% block main %}
+{{ header('Biblioteka zdjęć', 'Biblioteka zdjęć', 'Wszystkie zdjęcia strony w jednym miejscu. Podmiana zdjęcia zmienia je wszędzie, gdzie jest użyte.') }}
+<div class="pn-card">
+  <div class="pn-dropzone" data-drop="/panel/media/upload" data-reload>Przeciągnij tutaj zdjęcia albo <label class="pn-link">wybierz pliki<input type="file" accept="image/*" multiple hidden></label>. Strona sama zmniejszy je do 2400, 1200 i 480 px.<div class="pn-progress" hidden></div></div>
+  <form class="pn-filters" method="get"><input class="pn-in" type="search" name="q" value="{{ q }}" placeholder="Szukaj po nazwie pliku, opisie, autorze…"><button class="pn-btn" type="submit">Szukaj</button></form>
+  <div class="pn-grid">
+    {% for m in items %}<a class="pn-grid-item" href="/panel/media/{{ m.id }}"><img src="{{ m.url }}" alt="" loading="lazy"><span>{{ m.original_name or m.file }}</span><span class="pn-hint">{{ m.width }} × {{ m.height }}</span></a>{% else %}<p>Biblioteka jest pusta.</p>{% endfor %}
+  </div>
+  <div class="pn-foot"><span>{{ total }} plików</span>{% set qs = 'q=' + q if q else '' %}{% include "panel/pager.njk" %}</div>
+</div>
+{% endblock %}

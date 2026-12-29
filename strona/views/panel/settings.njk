@@ -1,0 +1,16 @@
+{% extends "panel/layout.njk" %}
+{% from "panel/macros.njk" import header %}
+{% block main %}
+{{ header('Ustawienia', 'Ustawienia strony', 'Dane koncertu, kontakt i media społecznościowe widoczne na całej stronie.') }}
+<form method="post" class="pn-card pn-fields pn-narrow">
+  <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+  {% for f in fields %}
+    {% if f.group %}<h2 class="pn-group">{{ f.group }}</h2>
+    {% elif f.type == 'bool' %}<label class="pn-check"><input type="checkbox" name="{{ f.name }}"{% if s[f.name] %} checked{% endif %}> {{ f.label }}</label>
+    {% elif f.type == 'textarea' %}<label class="pn-label">{{ f.label }}<textarea class="pn-in" name="{{ f.name }}" rows="3">{{ s[f.name] }}</textarea></label>
+    {% elif f.type == 'datetime' %}<label class="pn-label">{{ f.label }}<input class="pn-in" type="datetime-local" name="{{ f.name }}" value="{{ s[f.name] | inputDate }}"></label>
+    {% else %}<label class="pn-label">{{ f.label }}<input class="pn-in" name="{{ f.name }}" value="{{ s[f.name] }}"></label>{% endif %}
+  {% endfor %}
+  <button class="pn-btn pn-btn-primary pn-btn-big" type="submit">Zapisz ustawienia</button>
+</form>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% macro header(crumb, title, desc, actions) %}
+<div class="pn-top">
+  <div><p class="pn-crumb">Panel / {{ crumb or title }}</p><h1>{{ title }}</h1>{% if desc %}<p class="pn-desc">{{ desc }}</p>{% endif %}</div>
+  {% if actions %}<div class="pn-actions">{{ actions | safe }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro sortLink(label, key, query, qs) %}
+{% set dir = 'asc' if (query.sort == key and query.dir != 'asc') else 'desc' %}
+<a href="?{{ qs }}{% if qs %}&{% endif %}sort={{ key }}&dir={{ dir }}">{{ label }} <span class="pn-arrow">{% if query.sort == key %}{{ '↑' if query.dir == 'asc' else '↓' }}{% else %}↕{% endif %}</span></a>
+{% endmacro %}
+
+{% macro langTabs(id) %}
+<div class="pn-langs" role="tablist" data-tabs="{{ id }}">{% for l in LANGS %}<button type="button" role="tab" data-lang="{{ l }}"{% if loop.first %} aria-selected="true"{% endif %}>{{ l | upper }}</button>{% endfor %}</div>
+{% endmacro %}
+
+{% macro field(f, values, errors, previews) %}
+{% set v = values[f.name] %}
+<div class="pn-field{% if errors[f.name] %} has-err{% endif %}{% if f.type == 'richtext' or f.type == 'images' or f.type == 'textarea' %} pn-wide{% endif %}">
+  {% if f.type == 'bool' %}
+    <label class="pn-check"><input type="checkbox" name="{{ f.name }}"{% if v %} checked{% endif %}> {{ f.label }}</label>
+  {% else %}
+  <label class="pn-label">{{ f.label }}{% if f.required %} *{% endif %}{% if f.i18n %} <span class="pn-i18n" title="Pole w czterech językach">PL · EN · DE · ES</span>{% endif %}</label>
+  {% if f.i18n %}
+    <div class="pn-i18n-box" data-i18n>
+      <div class="pn-langs" role="tablist">{% for l in LANGS %}<button type="button" data-lang="{{ l }}"{% if loop.first %} aria-selected="true"{% endif %} class="{% if v and v[l] %}is-filled{% endif %}">{{ l | upper }}{% if l != 'pl' and not (v and v[l]) %} ✗{% endif %}</button>{% endfor %}</div>
+      {% for l in LANGS %}
+      <div class="pn-lang-pane" data-pane="{{ l }}"{% if not loop.first %} hidden{% endif %}>
+        {% if f.type == 'richtext' %}
+          <div class="pn-rte" data-rte="{{ f.name }}__{{ l }}"></div>
+          <textarea name="{{ f.name }}__{{ l }}" class="pn-rte-src" hidden>{{ v[l] if v else '' }}</textarea>
+        {% elif f.type == 'textarea' %}
+          <textarea class="pn-in" name="{{ f.name }}__{{ l }}" rows="4"{% if l != 'pl' %} placeholder="{{ v.pl if v else '' }}"{% endif %}>{{ v[l] if v else '' }}</textarea>
+        {% else %}
+          <input class="pn-in" type="text" name="{{ f.name }}__{{ l }}" value="{{ v[l] if v else '' }}"{% if l != 'pl' and v and v.pl %} placeholder="{{ v.pl }}"{% endif %}>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  {% elif f.type == 'select' %}
+    <select class="pn-in" name="{{ f.name }}"><option value="">—</option>{% for o in f.options %}<option value="{{ o[0] }}"{% if v == o[0] %} selected{% endif %}>{{ o[1] }}</option>{% endfor %}</select>
+  {% elif f.type == 'textarea' %}
+    <textarea class="pn-in" name="{{ f.name }}" rows="4">{{ v }}</textarea>
+  {% elif f.type == 'richtext' %}
+    <div class="pn-rte" data-rte="{{ f.name }}"></div><textarea name="{{ f.name }}" class="pn-rte-src" hidden>{{ v }}</textarea>
+  {% elif f.type == 'image' %}
+    <div class="pn-img" data-image>
+      <input type="hidden" name="{{ f.name }}" value="{{ v or '' }}">
+      <div class="pn-img-prev">{% if v and previews[v] %}<img src="{{ previews[v].url }}" alt="">{% else %}<span>Brak zdjęcia</span>{% endif %}</div>
+      <div class="pn-img-btns"><button type="button" class="pn-btn" data-pick>Wybierz z biblioteki</button><label class="pn-btn">Wgraj nowe<input type="file" accept="image/*" data-upload hidden></label><button type="button" class="pn-btn pn-btn-ghost" data-clear>Usuń</button></div>
+    </div>
+  {% elif f.type == 'images' %}
+    <div class="pn-imgs" data-images>
+      <input type="hidden" name="{{ f.name }}" value="{{ v | join(',') if v else '' }}">
+      <div class="pn-thumbs" data-sortable>{% for id in v or [] %}{% if previews[id] %}<div class="pn-thumb" data-id="{{ id }}" draggable="true"><img src="{{ previews[id].url }}" alt=""><button type="button" data-remove aria-label="Usuń">×</button></div>{% endif %}{% endfor %}</div>
+      <p class="pn-hint">Przeciągnij, aby zmienić kolejność.</p>
+      <div class="pn-img-btns"><button type="button" class="pn-btn" data-pick-many>Dodaj z biblioteki</button><label class="pn-btn">Wgraj zdjęcia<input type="file" accept="image/*" multiple data-upload-many hidden></label></div>
+    </div>
+  {% elif f.type == 'money' %}
+    <input class="pn-in" type="text" inputmode="decimal" name="{{ f.name }}" value="{% if v != null %}{{ (v / 100) | string | replace('.', ',') }}{% endif %}">
+  {% elif f.type == 'datetime' %}
+    <input class="pn-in" type="datetime-local" name="{{ f.name }}" value="{{ v | inputDate }}">
+  {% elif f.type == 'date' %}
+    <input class="pn-in" type="date" name="{{ f.name }}" value="{{ v | inputDate(false) }}">
+  {% elif f.type == 'number' %}
+    <input class="pn-in" type="number" name="{{ f.name }}" value="{{ v if v != null else '' }}">
+  {% elif f.type == 'youtube' %}
+    <input class="pn-in" type="text" name="{{ f.name }}" value="{{ v or '' }}" placeholder="https://www.youtube.com/watch?v=…">
+    {% if v %}<img class="pn-yt" src="https://i.ytimg.com/vi/{{ v }}/mqdefault.jpg" alt="">{% endif %}
+  {% else %}
+    <input class="pn-in" type="{{ 'email' if f.type == 'email' else ('url' if f.type == 'url' else 'text') }}" name="{{ f.name }}" value="{{ v or '' }}">
+  {% endif %}
+  {% endif %}
+  {% if errors[f.name] %}<p class="pn-err">{{ errors[f.name] }}</p>{% endif %}
+</div>
+{% endmacro %}

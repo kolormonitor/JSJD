@@ -1,0 +1,19 @@
+{% extends "panel/layout.njk" %}
+{% from "panel/macros.njk" import header %}
+{% block main %}
+{{ header('Zgłoszenia', title, s.formLabel + (' · ' + s.recruitment_name if s.recruitment_name else '') + ' · ' + (s.created_at | date('pl')), '<a class="pn-btn" href="/panel/zgloszenia">← Lista</a>') }}
+<div class="pn-edit">
+  <div class="pn-card">
+    <table class="pn-tbl pn-kv">{% for l in lines %}<tr><th>{{ l[0] }}</th><td>{{ l[1] }}</td></tr>{% endfor %}</table>
+    {% if s.minor %}<p class="pn-hint">Osoba niepełnoletnia · {{ 'zgoda rodzica zaznaczona' if s.parentOk else 'BRAK zgody rodzica' }}</p>{% endif %}
+  </div>
+  <aside class="pn-card pn-side-box">
+    <p class="pn-box-title">Status</p>
+    <form method="post"><input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+      <select class="pn-in" name="status">{% for st in statuses %}<option value="{{ st[0] }}"{% if s.status == st[0] %} selected{% endif %}>{{ st[1] }}</option>{% endfor %}</select>
+      <button class="pn-btn pn-btn-primary" type="submit">Zmień status</button>
+    </form>
+    {% if s.email %}<a class="pn-btn" href="mailto:{{ s.email }}">Napisz e-mail</a>{% endif %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Lista obecności</title>
+<style>body{font-family:Arial,sans-serif;font-size:12px;margin:24px}h1{font-size:20px}h2{font-size:15px;margin:22px 0 6px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #888;padding:5px 7px;text-align:left}td.sig{width:30%}@media print{.no-print{display:none}h2{break-after:avoid}table{break-inside:auto}}</style></head>
+<body>
+<p class="no-print"><button type="button" data-print>Drukuj</button> Wskazówka: w oknie drukowania możesz wybrać „Zapisz jako PDF”.</p>
+<h1>Lista obecności{% if recruitment %}: {{ recruitment.name }}{% endif %}</h1>
+{% for g in groups %}
+<h2>{{ g[0] }} ({{ g[1].length }})</h2>
+<table><thead><tr><th>#</th><th>Nazwisko i imię</th><th>Miejscowość</th><th>Telefon</th><th>Podpis</th></tr></thead>
+<tbody>{% for r in g[1] %}<tr><td>{{ loop.index }}</td><td>{{ r.last_name }} {{ r.first_name }}</td><td>{{ r.data.city }}</td><td>{{ r.data.phone }}</td><td class="sig"></td></tr>{% endfor %}</tbody></table>
+{% endfor %}
+<script src="/static/js/panel.js"></script>
+</body></html>

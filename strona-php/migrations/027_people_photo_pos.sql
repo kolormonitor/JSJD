@@ -1,0 +1,1 @@
+ALTER TABLE people ADD COLUMN photo_pos VARCHAR(20) NULL;

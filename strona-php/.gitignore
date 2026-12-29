@@ -1,0 +1,10 @@
+.env
+storage/cache/*
+storage/logs/*
+storage/originals/*
+public_html/uploads/media/*
+!storage/cache/.gitkeep
+!storage/logs/.gitkeep
+!storage/originals/.gitkeep
+!public_html/uploads/media/.gitkeep
+!storage/.htaccess

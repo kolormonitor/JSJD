@@ -1,0 +1,63 @@
+{% extends "site/mk.twig" %}
+{% import "mk/ui.twig" as ui %}
+{% block mkstyle %}<style>
+.jsjd-out-w{color:transparent;-webkit-text-stroke:2px #FFFFFF}
+.jsjd-out-y{color:transparent;-webkit-text-stroke:2px #45B8E2}
+</style>{% endblock %}
+{% block page %}
+<section style="position: relative; overflow: hidden; background: #07071A; color: #FFFFFF; padding: 200px 32px 72px">
+<img src="{{ ui.pimg(page, 'hero', 'chor-grupa.jpg')|trim }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center {{ page.m.hero.focus_y ?? 50 }}%; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,35,105,0.55)"></div>
+<div style="position: relative; z-index: 1; max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-size: 14px; color: #C9CBDA"><a href="{{ url('/') }}" style="color: #45B8E2">Start</a> / Sklep</p>
+<h1 style="margin: 16px 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: clamp(56px, 8.5vw, 128px); line-height: 0.86; text-transform: uppercase">Sklep <span class="jsjd-out-w">JSJD</span></h1>
+<p style="margin: 0; font-size: 18px; color: #E3E4EE; max-width: 640px">Płyty CD, DVD i pendrive z nagraniami koncertów. Cały dochód ze sprzedaży przeznaczamy na organizację kolejnych edycji.</p>
+</div>
+</section>
+<section style="padding: 48px 32px 96px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div data-shop style="flex: 999 1 640px; min-width: 0">
+{% if not settings.shop_open %}<p style="margin: 0 0 24px; padding: 16px 20px; background: #EEF6FB; border-left: 4px solid #0050C8; font-weight: 600">{{ t('shop.closed') }}</p>{% endif %}
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; align-items: center">
+{% for c in [['', 'Wszystko'], ['cd', 'Płyty CD'], ['dvd', 'Filmy DVD'], ['pendrive', 'Pendrive'], ['budziaszek', 'Jan Budziaszek']] %}<button type="button" data-shop-cat="{{ c[0] }}" aria-pressed="{{ (cat == 'budziaszek' ? 'budziaszek' : '') == c[0] ? 'true' : 'false' }}" class="mk-cat" style="height: 44px; padding: 0 18px; border-radius: 0;  font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px; cursor: pointer">{{ c[1] }}</button>{% endfor %}
+<span style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px"><label style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #4A5878">Rok<select data-shop-year style="height: 44px; border-radius: 2px; border: 1px solid #C9CFE6; padding: 0 12px; font: inherit; background: #FFFFFF"><option value="">Wszystkie</option>{% for y in products|map(p => p.year)|filter(y => y)|reduce((c, y) => y in c ? c : c|merge([y]), []) %}<option value="{{ y }}">{{ y }}</option>{% endfor %}</select></label><label style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #4A5878">Sortuj<select data-shop-sort style="height: 44px; border-radius: 2px; border: 1px solid #C9CFE6; padding: 0 12px; font: inherit; background: #FFFFFF"><option value="new">Najnowsze</option><option value="asc">Cena rosnąco</option><option value="desc">Cena malejąco</option></select></label></span>
+</div>
+<p style="margin: -16px 0 20px; color: #4A5878; font-size: 15px"><span data-shop-count>{{ products|length }}</span> <span data-shop-word>produktów</span></p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 24px">
+{% set KL = {cd: 'Płyta CD', dvd: 'Płyta DVD', pendrive: 'Pendrive', ksiazka: 'Jan Budziaszek · książka'} %}{% set KS = {cd: 'CD', dvd: 'DVD', pendrive: 'Pendrive'} %}{% for p in products %}{% set img = ui.src(p, 'md', '')|trim %}{% set soldOut = p.stock is not null and p.stock <= 0 %}
+<div data-shop-item data-cat="{{ p.category == 'budziaszek' ? 'budziaszek' : p.format }}" data-year="{{ p.year }}" data-price="{{ p.price }}" data-i="{{ loop.index0 }}" style="display: flex; flex-direction: column; gap: 8px">
+<span style="position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; background: #EEF6FB; overflow: hidden">
+{% if img %}<a href="{{ url('/sklep/' ~ p.slug) }}" style="display: contents"><img src="{{ img }}" alt="Okładka: {{ p.name | pick(lang) }}" loading="lazy" style="max-width: 88%; max-height: 88%; object-fit: contain; display: block; box-shadow: 0 10px 24px rgba(0,40,110,0.2)"></a>{% endif %}
+{% if not img %}<span style="width: 72%; aspect-ratio: 1 / 1; background: linear-gradient(135deg, #0050C8, #45B8E2); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; line-height: 0.95"><span style="font-size: 16px; letter-spacing: 0.1em">JSJD</span><span style="font-size: 52px">{{ p.year }}</span><span style="font-size: 18px">{{ KS[p.format] ?? '' }}</span></span>{% endif %}
+{% if false %}<span style="position: absolute; top: 10px; left: 10px; background: #0050C8; color: #FFFFFF; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; padding: 4px 8px">PROMOCJA</span>{% endif %}
+</span>
+<p style="margin: 8px 0 0; font-size: 13px; color: #0050C8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em">{{ p.category == 'budziaszek' ? (p.format == 'ksiazka' ? 'Jan Budziaszek · książka' : 'Jan Budziaszek · ' ~ (KS[p.format] ?? '')) : (KL[p.format] ?? '') }}</p>
+<p style="margin: 0; font-weight: 600; font-size: 17px; line-height: 1.3"><a href="{{ url('/sklep/' ~ p.slug) }}" style="color: inherit; text-decoration: none">{{ p.name | pick(lang) }}</a></p>
+<p style="margin: 0"><strong>{{ p.price | money }}</strong></p>
+{% set inCart = p.id in cart.items|map(i => i.product.id) %}<form method="post" action="{{ url('/koszyk/dodaj') }}" style="margin-top: auto; display: flex"><input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="id" value="{{ p.id }}"><input type="hidden" name="back" value="{{ url('/sklep') }}"><button type="submit"{% if soldOut or not settings.shop_open %} disabled{% endif %} style="flex: 1; height: 48px; border: 1px solid #0050C8; color: {{ inCart ? '#FFFFFF' : '#0050C8' }}; background: {{ inCart ? '#0050C8' : '#FFFFFF' }}; border-radius: 0; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px; cursor: pointer">{{ soldOut ? 'Wyprzedane' : (inCart ? 'W koszyku ✓' : 'Do koszyka') }}</button></form>
+</div>
+{% endfor %}
+</div>
+<div data-shop-more-wrap style="display: flex; justify-content: center; margin-top: 40px"><button type="button" data-shop-more style="height: 52px; padding: 0 32px; border: 2px solid #0050C8; background: #FFFFFF; color: #0050C8; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">Pokaż więcej (jeszcze <span data-shop-left></span>)</button></div>
+</div>
+<aside style="flex: 1 1 300px; background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 2px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Twój koszyk</h2>
+{% if not cart.items %}<p style="margin: 0; color: #4A5878; font-size: 15px">Koszyk jest pusty. Dodaj płytę, film albo książkę.</p>{% endif %}
+{% for c in cart.items %}{% set ci = ui.src(c.product, 'sm', '')|trim %}
+<div style="display: flex; gap: 12px; align-items: center; padding-bottom: 14px; border-bottom: 1px solid #DCE6F2">
+<span style="width: 56px; height: 56px; background: #EEF6FB; flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden">{% if ci %}<img src="{{ ci }}" alt="" style="max-width: 100%; max-height: 100%; display: block">{% endif %}</span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 15px">{{ c.product.name | pick(lang) }}</span><span style="display: block; margin-top: 2px; color: #4A5878; font-size: 14px">{{ c.qty }} × {{ c.product.price | money }}</span></span>
+<form method="post" action="{{ url('/koszyk') }}" style="margin: 0"><input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="remove" value="{{ c.product.id }}"><input type="hidden" name="back" value="{{ url('/sklep') }}"><button type="submit" aria-label="Usuń z koszyka: {{ c.product.name | pick(lang) }}" style="width: 32px; height: 32px; border: 1px solid #C9CFE6; background: #FFFFFF; color: #4A5878; cursor: pointer; font-size: 18px; line-height: 1">×</button></form>
+</div>
+{% endfor %}
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span style="color: #4A5878">Produkty</span><span>{{ cart.itemsTotal | money }}</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span style="color: #4A5878">Dostawa</span><span>{% set sh = cart.shippingOptions|map(o => o.cost)|filter(c => c > 0) %}{{ sh|length ? 'od ' ~ (min(sh) | money) : 'wg wyboru' }}</span></div>
+<div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 18px"><span>Razem</span><span>{{ cart.itemsTotal | money }} + dostawa</span></div>
+<a href="{{ url(cart.items ? '/zamowienie' : '/koszyk') }}" style="display: flex; align-items: center; justify-content: center; text-decoration: none; height: 52px; border: 0; border-radius: 0; background: #45B8E2; color: #0B1B3F; font: inherit; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 18px">Przejdź do kasy</a>
+<p style="margin: 0; font-size: 13px; color: #4A5878; line-height: 1.5">Płatność: przelew na konto Fundacji (BLIK i karta wkrótce). Wysyłka: Paczkomat, kurier lub odbiór osobisty w Fundacji.</p>
+</aside>
+</div>
+</section>
+
+{% if page and f('body') %}<section style="padding: 0 32px 72px"><div class="prose" style="max-width: 900px; margin: 0 auto">{{ f('body')|raw }}</div></section>{% endif %}
+{% endblock %}

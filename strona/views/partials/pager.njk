@@ -1,0 +1,5 @@
+{% if pages > 1 %}<nav class="pager" aria-label="{{ t('common.pages') }}">
+{% if p > 1 %}<a href="?strona={{ p - 1 }}{% if cat %}&kategoria={{ cat }}{% endif %}">‹ {{ t('common.prev') }}</a>{% endif %}
+<span>{{ p }} / {{ pages }}</span>
+{% if p < pages %}<a href="?strona={{ p + 1 }}{% if cat %}&kategoria={{ cat }}{% endif %}">{{ t('common.next') }} ›</a>{% endif %}
+</nav>{% endif %}

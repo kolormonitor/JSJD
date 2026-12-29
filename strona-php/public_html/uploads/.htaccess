@@ -1,0 +1,6 @@
+# W katalogu ze zdjęciami nie wolno uruchamiać skryptów.
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh)$">
+  Require all denied
+</FilesMatch>
+RemoveHandler .php .phtml .phar

@@ -1,0 +1,14 @@
+{% extends "site/layout.njk" %}
+{% block content %}
+{% include "partials/page-hero.njk" %}
+<section class="sec sec-tint">
+  <div class="wrap">
+    <nav class="filters" aria-label="{{ t('shop.categories') }}">
+      <a href="{{ url('/sklep') }}"{% if not cat %} aria-current="true"{% endif %}>{{ t('shop.all') }}</a>
+      {% for c in categories %}<a href="{{ url('/sklep') }}?kategoria={{ c[0] }}"{% if cat == c[0] %} aria-current="true"{% endif %}>{{ t('shop.cat.' + c[0]) }}</a>{% endfor %}
+    </nav>
+    {% if not settings.shop_open %}<div class="notice"><p>{{ t('shop.closed') }}</p></div>{% endif %}
+    <div class="products">{% for p in products %}{% include "partials/product-card.njk" %}{% else %}<p class="muted">{{ t('shop.none') }}</p>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

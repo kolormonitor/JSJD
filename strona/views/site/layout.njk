@@ -1,0 +1,29 @@
+{% from "partials/icons.njk" import icon %}<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title and not isHome %}{{ title }} · {% endif %}Jednego Serca Jednego Ducha</title>
+{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+<link rel="icon" href="/static/img/logo-kolo.jpg">
+<link rel="apple-touch-icon" href="/static/img/logo-kolo.jpg">
+{% for l in LANGS %}<link rel="alternate" hreflang="{{ l }}" href="{{ langUrls[l] }}">
+{% endfor %}<meta property="og:title" content="{{ title or 'Jednego Serca Jednego Ducha' }}">
+{% if ogImage %}<meta property="og:image" content="{{ ogImage }}">{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body class="{% if isHome %}is-home{% endif %} {% block bodyClass %}{% endblock %}">
+<a class="skip" href="#tresc">{{ t('nav.skip') }}</a>
+{% include "partials/header.njk" %}
+{% if settings.live_on %}<a class="live-bar" href="{{ url('/transmisja') }}"><span></span>{{ t('live.now') }} ↗</a>{% endif %}
+{% if flash %}<div class="flash" role="status">{{ flash }}</div>{% endif %}
+<main id="tresc">
+{% block content %}{% endblock %}
+</main>
+{% include "partials/footer.njk" %}
+<script src="/static/js/site.js" defer></script>
+</body>
+</html>
