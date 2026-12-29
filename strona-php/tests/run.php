@@ -189,7 +189,7 @@ $hasPerson = (int) $pdo->query("SELECT COUNT(*) FROM people WHERE media_id = $lo
 check('porządkowanie przenosi stare zdjęcie do katalogu', $nf === ($hasPerson ? 'ludzie/' : 'biblioteka/' . date('Y') . '/') . $loose && is_file($env['UPLOAD_DIR'] . "/media/$nf-md.webp") && !is_file($env['UPLOAD_DIR'] . "/media/$loose-md.webp"), (string) $nf);
 $r = req('GET', "/uploads/media/$loose-md.webp");
 check('stary adres zdjęcia przekierowuje na nowy', $r['code'] === 301 && $r['location'] === "/uploads/media/$nf-md.webp", json_encode(array_slice($r, 0, 2)));
-check('darczyńcy ze starej strony w bazie', (int) $pdo->query('SELECT COUNT(*) FROM donors')->fetchColumn() >= 170);
+check('darczyńcy ze starej strony w bazie', (int) $pdo->query('SELECT COUNT(*) FROM donors')->fetchColumn() === 171 && str_contains((string) $pdo->query("SELECT description FROM donors WHERE name = 'DREWGER'")->fetchColumn(), 'Podłogi'));
 check('panel: lista darczyńców', str_contains(req('GET', '/panel/darczyncy')['body'], 'Miasto Rzeszów'));
 check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 3);
 
