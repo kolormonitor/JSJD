@@ -782,7 +782,8 @@ final class PublicController extends Controller
     protected function donorsPage(): bool
     {
         $donors = self::donors();
-        return $this->listPage('darczyncy', 'site/donors.twig', ['partners' => self::partners(true), 'donors' => $donors, 'donorGroups' => self::donorGroups($donors)], 'Darczyńcy');
+        $raw = (string) I18n::pick(Content::page('darczyncy')['c']['individuals'] ?? '', 'pl');
+        return $this->listPage('darczyncy', 'site/donors.twig', ['partners' => self::partners(true), 'donors' => $donors, 'donorGroups' => self::donorGroups($donors), 'individuals' => self::individuals($raw)], 'Darczyńcy');
     }
 
     protected function support(array $extra = []): bool
@@ -846,6 +847,32 @@ final class PublicController extends Controller
 
     /** Dane dla stron z własnym układem z makiety (views/site/pages/*.twig). */
     /** „Pieśń | Rok | Rodzaj | link” z panelu (strona Nuty). */
+    /** Darczyńcy indywidualni: wiersz z samym rokiem zaczyna grupę, pozostałe wiersze to osoby. */
+    public static function individuals(string $raw): array
+    {
+        $groups = [];
+        $cur = null;
+        foreach (preg_split('/\R/u', $raw) as $line) {
+            $line = trim($line);
+            if ($line === '') {
+                continue;
+            }
+            if (preg_match('/^(19|20)\d\d$/', $line)) {
+                $groups[$line] = $groups[$line] ?? [];
+                $cur = $line;
+                continue;
+            }
+            $groups[$cur ?? ''][] = $line;
+        }
+        $out = [];
+        foreach ($groups as $year => $names) {
+            if ($names) {
+                $out[] = ['year' => (string) $year, 'names' => $names];
+            }
+        }
+        return $out;
+    }
+
     public static function materials(string $raw): array
     {
         $out = [];

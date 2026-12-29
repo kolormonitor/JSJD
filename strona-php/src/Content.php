@@ -63,6 +63,21 @@ final class Content
         return $v;
     }
 
+    /** Jednorazowo wpisuje listę darczyńców indywidualnych ze starej strony (jednegoserca.pl/darczyncy-indywidualni). */
+    private static function seedIndividuals(): void
+    {
+        $row = Db::one("SELECT id, content FROM pages WHERE slug = 'darczyncy'");
+        if (!$row) {
+            return;
+        }
+        $c = json_decode((string) $row['content'], true) ?: [];
+        if (array_key_exists('individuals', $c)) {
+            return;
+        }
+        $c['individuals'] = (string) @file_get_contents(APP_ROOT . '/config/darczyncy-indywidualni.txt');
+        Db::run('UPDATE pages SET content = ? WHERE id = ?', [json_encode($c, JSON_UNESCAPED_UNICODE), $row['id']]);
+    }
+
     /** Dodaje brakujące strony stałe (wywoływane po migracjach). */
     public static function seedSystemPages(): void
     {
@@ -73,5 +88,6 @@ final class Content
                 Db::insert('pages', ['slug' => $p['slug'], 'template' => $p['template'], 'title' => json_encode(['pl' => $p['title']], JSON_UNESCAPED_UNICODE), 'content' => '{}', 'status' => 'published', 'sort' => $sort]);
             }
         }
+        self::seedIndividuals();
     }
 }

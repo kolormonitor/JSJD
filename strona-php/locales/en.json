@@ -202,5 +202,6 @@
  "notFound.title": "Page not found",
  "notFound.text": "The address may have changed when we moved to the new site.",
  "notFound.home": "Home page",
- "nav.donors": "Donors"
+ "nav.donors": "Donors",
+ "nav.donorsIndividual": "Individual donors"
 }

@@ -202,5 +202,6 @@
  "notFound.title": "Nie ma takiej strony",
  "notFound.text": "Adres mógł się zmienić po przeprowadzce na nową stronę.",
  "notFound.home": "Strona główna",
- "nav.donors": "Darczyńcy"
+ "nav.donors": "Darczyńcy",
+ "nav.donorsIndividual": "Darczyńcy indywidualni"
 }

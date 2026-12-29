@@ -1126,7 +1126,9 @@
 "Dziękujemy": "Thank you",
 "Darczyńcy koncertu": "Concert donors",
 "Zobacz wszystkich →": "See them all →",
-"Patronat honorowy": "Honorary patronage"
+"Patronat honorowy": "Honorary patronage",
+"Darczyńcy indywidualni": "Individual donors",
+"Dziękujemy wszystkim, którzy wsparli koncert. Publikujemy osoby, które się na to zgodziły. Jeśli Twojego nazwiska brakuje, napisz:": "Thank you to everyone who supported the concert. We list the people who agreed to it. If your name is missing, write to:"
 },
 "de": {
 "Zdjęcia z koncertów": "Fotos von den Konzerten",
@@ -2255,7 +2257,9 @@
 "Dziękujemy": "Danke",
 "Darczyńcy koncertu": "Spender des Konzerts",
 "Zobacz wszystkich →": "Alle ansehen →",
-"Patronat honorowy": "Schirmherrschaft"
+"Patronat honorowy": "Schirmherrschaft",
+"Darczyńcy indywidualni": "Einzelspender",
+"Dziękujemy wszystkim, którzy wsparli koncert. Publikujemy osoby, które się na to zgodziły. Jeśli Twojego nazwiska brakuje, napisz:": "Danke an alle, die das Konzert unterstützt haben. Wir nennen die Personen, die zugestimmt haben. Fehlt Ihr Name, schreiben Sie an:"
 },
 "es": {
 "Zdjęcia z koncertów": "Fotos de los conciertos",
@@ -3390,6 +3394,8 @@
 "Dziękujemy": "Gracias",
 "Darczyńcy koncertu": "Donantes del concierto",
 "Zobacz wszystkich →": "Verlos a todos →",
-"Patronat honorowy": "Patrocinio de honor"
+"Patronat honorowy": "Patrocinio de honor",
+"Darczyńcy indywidualni": "Donantes individuales",
+"Dziękujemy wszystkim, którzy wsparli koncert. Publikujemy osoby, które się na to zgodziły. Jeśli Twojego nazwiska brakuje, napisz:": "Gracias a todos los que apoyaron el concierto. Publicamos a las personas que dieron su permiso. Si falta su nombre, escriba a:"
 }
 }

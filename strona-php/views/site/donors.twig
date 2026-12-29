@@ -1,7 +1,7 @@
 {% extends "site/mk.twig" %}
 {% import "mk/ui.twig" as ui %}
 {% block page %}
-{% set heronav %}{% if donorGroups ?? [] %}<nav aria-label="{{ 'Darczyńcy' | mk(lang) }}" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0">{% for g in donorGroups %}<a href="#{{ g.id }}" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">{{ g.label | mk(lang) }}</a>{% endfor %}</nav>{% endif %}{% endset %}
+{% set heronav %}{% if (donorGroups ?? []) or (individuals ?? []) %}<nav aria-label="{{ 'Darczyńcy' | mk(lang) }}" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0">{% for g in donorGroups %}<a href="#{{ g.id }}" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">{{ g.label | mk(lang) }}</a>{% endfor %}{% if individuals ?? [] %}<a href="#indywidualni" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">{{ 'Darczyńcy indywidualni' | mk(lang) }}</a>{% endif %}</nav>{% endif %}{% endset %}
 {{ ui.hero('Dziękujemy', 'Darczyńcy', 'koncertu', ui.pimg(page, 'hero', 'dron-park.jpg')|trim, 'Koncert JSJD w Parku Sybiraków', 520, heronav) }}
 
 <section id="darczyncy" style="background: #EEF6FB; padding: 88px 32px">
@@ -40,6 +40,21 @@
 {% endif %}
 </div>
 </section>
+
+{% if individuals ?? [] %}
+<section id="indywidualni" style="background: #FFFFFF; padding: 88px 32px; scroll-margin-top: 90px">
+<div style="max-width: 1360px; margin: 0 auto">
+<h3 style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.95">Darczyńcy indywidualni</h3>
+<p style="margin: 0 0 28px; font-size: 17px; color: #4A5878; line-height: 1.6">Dziękujemy wszystkim, którzy wsparli koncert. Publikujemy osoby, które się na to zgodziły. Jeśli Twojego nazwiska brakuje, napisz: <a href="mailto:fundacja@jednegoserca.pl">fundacja@jednegoserca.pl</a>.</p>
+{% for g in individuals %}
+<details class="dn-ind"{% if loop.first %} open{% endif %}>
+<summary>{% if g.year %}{{ g.year }}{% else %}{{ 'Darczyńcy' | mk(lang) }}{% endif %} <span>({{ g.names|length }})</span></summary>
+<ul>{% for n in g.names %}<li>{{ n }}</li>{% endfor %}</ul>
+</details>
+{% endfor %}
+</div>
+</section>
+{% endif %}
 
 {% if f('body') %}<section style="padding: 0 32px 72px"><div class="prose" style="max-width: 900px; margin: 0 auto">{{ f('body')|raw }}</div></section>{% endif %}
 {% endblock %}
