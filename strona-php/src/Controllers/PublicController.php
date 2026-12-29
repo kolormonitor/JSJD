@@ -235,6 +235,9 @@ final class PublicController extends Controller
         if (!$post) {
             return false;
         }
+        if (!empty($post['link'])) {
+            return $this->redirect(str_starts_with((string) $post['link'], '/') ? $this->url((string) $post['link']) : (string) $post['link'], 302);
+        }
         [$post] = Media::attach([$post]);
         $more = Media::attach(Db::all("SELECT * FROM posts WHERE status = 'published' AND id <> ? ORDER BY published_at DESC LIMIT 3", [$post['id']]));
         return $this->render('site/news-item.twig', ['post' => $post, 'more' => $more, 'title' => I18n::pick($post['title'], $this->req->lang), 'description' => mb_substr(Util::stripHtml(I18n::pick($post['lead'], $this->req->lang)), 0, 160)]);

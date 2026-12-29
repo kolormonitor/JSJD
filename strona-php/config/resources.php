@@ -35,6 +35,7 @@ return [
       ['name' => 'lead', 'label' => 'Zajawka', 'type' => 'textarea', 'i18n' => true],
       ['name' => 'body', 'label' => 'Treść', 'type' => 'richtext', 'i18n' => true],
       ['name' => 'media_id', 'label' => 'Zdjęcie główne', 'type' => 'image'],
+      ['name' => 'link', 'label' => 'Kieruj do (np. strona wydarzenia: /wydarzenia/…). Puste = zwykły wpis', 'type' => 'url'],
       ['name' => 'category', 'label' => 'Kategoria', 'type' => 'select', 'options' => $POST_CATEGORIES],
       ['name' => 'published_at', 'label' => 'Data publikacji', 'type' => 'datetime'],
       ['name' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => $STATUS],

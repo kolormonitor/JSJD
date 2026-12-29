@@ -45,13 +45,15 @@
 {% if regOpen %}<a href="#zapisy" style="display: block; text-align: center; background: #0050C8; color: #FFFFFF; text-decoration: none; font-weight: 800; padding: 14px; margin-top: 8px">{{ slots|first.tickets ? 'Zarezerwuj bilety' : 'Zapisz się' }} →</a>{% endif %}
 </div>
 {% if shopAlbums %}
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; padding: 24px; display: flex; flex-direction: column; gap: 28px">
 <h2 class="ev-h" style="margin: 0; font-size: 25px">Płyty JSJD w sklepie</h2>
 {% for a in shopAlbums %}
-{% set cover = ui.src(a.product, 'sm', '')|trim %}
-<a href="{{ url('/sklep/' ~ a.product.slug) }}" style="display: flex; gap: 14px; align-items: center; color: #0B1B3F; text-decoration: none">
-{% if cover %}<img src="{{ cover }}" alt="" loading="lazy" style="width: 76px; height: 76px; object-fit: cover; flex: none; display: block; background: #EEF6FB">{% else %}<span style="width: 76px; height: 76px; flex: none; background: linear-gradient(135deg, #0050C8 0%, #45B8E2 100%)"></span>{% endif %}
-<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #45B8E2">KONCERT {{ a.year }}</span><span style="font-weight: 800; line-height: 1.3">{{ a.title ?: ('Koncert JSJD ' ~ a.year) }}</span><span style="color: #4A5878; font-size: 14px">od {{ a.from | money }}</span></span>
+{% set cover = ui.src(a.product, 'md', '')|trim %}
+<a href="{{ url('/sklep/' ~ a.product.slug) }}" style="display: flex; flex-direction: column; gap: 10px; color: #0B1B3F; text-decoration: none">
+{% if cover %}<img src="{{ cover }}" alt="{{ a.title ?: ('Koncert JSJD ' ~ a.year) }}" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #EEF6FB; box-shadow: 0 10px 30px rgba(0,60,140,0.12)">{% else %}<span style="width: 100%; aspect-ratio: 1 / 1; display: block; background: linear-gradient(135deg, #0050C8 0%, #45B8E2 100%)"></span>{% endif %}
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #45B8E2">KONCERT {{ a.year }}</span>
+<span class="ev-h" style="font-size: 26px; line-height: 1">{{ a.title ?: ('Koncert JSJD ' ~ a.year) }}</span>
+<span style="font-weight: 800; color: #0050C8">Zamów →</span>
 </a>
 {% endfor %}
 <a href="{{ url('/plyty') }}" style="display: block; text-align: center; border: 1px solid #0050C8; color: #0050C8; text-decoration: none; font-weight: 700; padding: 12px">Wszystkie płyty →</a>
