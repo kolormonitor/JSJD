@@ -161,11 +161,14 @@ final class PublicController extends Controller
         if (!$ts || $ts < time()) {
             return $events;
         }
-        foreach ($events as $e) {
+        foreach ($events as &$e) {
             if (substr((string) $e['starts_at'], 0, 10) === date('Y-m-d', $ts)) {
+                $e['main'] = true;
+                $e['note'] ??= 'Boże Ciało';
                 return $events;
             }
         }
+        unset($e);
         $place = (string) Settings::get('concert_place');
         $parts = array_map('trim', explode('·', $place));
         $events[] = [
