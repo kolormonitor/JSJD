@@ -447,6 +447,8 @@ final class PanelController extends Controller
         $s = is_scalar($raw) ? trim((string) $raw) : '';
         $req = !empty($f['required']);
         switch ($f['type'] ?? 'text') {
+            case 'focus':
+                return $s === '' || !is_numeric($s) ? null : max(0, min(100, (int) $s));
             case 'number':
                 if ($s === '') {
                     if ($req) {

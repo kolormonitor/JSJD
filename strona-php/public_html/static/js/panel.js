@@ -203,6 +203,19 @@
     });
   });
 
+  // Kadr portretu w pionie (np. osoba w Ludziach): podgląd w proporcjach karty, zdjęcie z pola obok
+  $$('[data-pfocus]').forEach(function (box) {
+    var form = box.closest('form'), inp = $('input[type=range]', box), out = $('[data-pfocus-val]', box), frame = $('.pn-pfocus-box', box);
+    var src = form && form.querySelector('[name="' + box.dataset.pfocus + '"]');
+    var prev = src && src.closest('[data-image]') ? $('.pn-img-prev', src.closest('[data-image]')) : null;
+    function upd() { var img = $('img', frame); if (img) img.style.objectPosition = '50% ' + inp.value + '%'; out.textContent = inp.value + '%'; }
+    function sync() { var i = prev && $('img', prev); frame.innerHTML = i ? '<img src="' + i.getAttribute('src') + '" alt="">' : '<span>Najpierw wybierz zdjęcie</span>'; upd(); }
+    inp.addEventListener('input', upd);
+    $('[data-pfocus-reset]', box).addEventListener('click', function () { inp.value = 50; upd(); });
+    if (prev) new MutationObserver(sync).observe(prev, { childList: true });
+    upd();
+  });
+
   // Przeciąganie miniaturek
   function sortable(list, onChange) {
     var drag = null;
