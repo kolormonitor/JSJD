@@ -148,6 +148,12 @@ check('opłacenie i wejście', $st['status'] === 'accepted' && str_contains($st[
 check('status biletu na stronie', str_contains(req('GET', "/wydarzenia/$evId?bilet=$code")['body'], 'Bilet opłacony'));
 check('powiadomienie Tpay bez podpisu odrzucone', req('POST', '/tpay/powiadomienie', ['tr_crc' => "S$sid", 'tr_status' => 'TRUE'])['code'] === 400);
 
+// Wydarzenie z zaznaczonym „Pokaż w Aktualnościach” tworzy kafelek prowadzący na stronę wydarzenia
+$t = csrf('/panel/wydarzenia/nowy');
+req('POST', '/panel/wydarzenia/nowy', ['_csrf' => $t, 'title__pl' => 'Spotkanie opłatkowe', 'description__pl' => '<p>Zapraszamy na spotkanie.</p>', 'starts_at' => '2027-01-05T18:00', 'in_news' => 'on', 'status' => 'published']);
+$news = req('GET', '/aktualnosci')['body'];
+check('wydarzenie w Aktualnościach', str_contains($news, 'Spotkanie opłatkowe') && preg_match('#href="/wydarzenia/\d+-spotkanie-oplatkowe"#', $news) === 1);
+
 // Transmisja jako pierwszy slajd strony głównej i BLIK na Wesprzyj
 $pdo->exec("INSERT INTO settings (`key`, value) VALUES ('home_live_from', '\"2020-01-01 00:00:00\"'), ('home_live_to', '\"2099-01-01 00:00:00\"') ON DUPLICATE KEY UPDATE value = VALUES(value)");
 check('slajd z transmisją na stronie głównej', str_contains(req('GET', '/')['body'], 'data-live'));

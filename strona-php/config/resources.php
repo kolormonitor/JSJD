@@ -64,6 +64,7 @@ return [
       ['name' => 'media_id', 'label' => 'Zdjęcie lub plakat', 'type' => 'image'],
       ['name' => 'image_url', 'label' => 'Plakat z linku (gdy nie ma zdjęcia z biblioteki)', 'type' => 'url'],
       ['name' => 'featured', 'label' => 'Wyróżnij na stronie głównej', 'type' => 'bool'],
+      ['name' => 'in_news', 'label' => 'Pokaż w Aktualnościach (kafelek z tytułem, opisem i plakatem prowadzi na stronę wydarzenia)', 'type' => 'bool', 'default' => true],
       ['name' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => $STATUS],
     ],
  ],

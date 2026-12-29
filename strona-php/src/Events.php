@@ -207,6 +207,39 @@ final class Events
         echo 'TRUE';
     }
 
+    /** Kafelek wydarzenia w Aktualnościach: wpis tworzony, aktualizowany albo usuwany razem z wydarzeniem. */
+    public static function syncNews(int $eventId): void
+    {
+        $e = Db::one('SELECT * FROM events WHERE id = ?', [$eventId]);
+        $post = Db::one('SELECT * FROM posts WHERE event_id = ?', [$eventId]);
+        if (!$e || empty($e['in_news'])) {
+            if ($post) {
+                Db::delete('posts', 'id = ?', [$post['id']]);
+            }
+            return;
+        }
+        $desc = json_decode((string) ($e['description'] ?? ''), true) ?: [];
+        $lead = [];
+        foreach ((array) $desc as $l => $html) {
+            $lead[$l] = Util::truncateWords(Util::stripHtml((string) $html), 30);
+        }
+        $data = [
+            'title' => $e['title'], 'lead' => $lead ? json_encode($lead, JSON_UNESCAPED_UNICODE) : null, 'body' => null,
+            'media_id' => $e['media_id'], 'image_url' => $e['image_url'] ?? null, 'link' => self::path($e),
+            'category' => 'wydarzenia', 'status' => $e['status'], 'updated_at' => Util::now(),
+        ];
+        if ($post) {
+            unset($data['body']);
+            Db::update('posts', $data, 'id = ?', [$post['id']]);
+            return;
+        }
+        $slug = Util::slugify(I18n::pick($e['title'], 'pl'), 100) ?: 'wydarzenie-' . $eventId;
+        if (Db::one('SELECT id FROM posts WHERE slug = ?', [$slug])) {
+            $slug .= '-' . $eventId;
+        }
+        Db::insert('posts', [...$data, 'slug' => $slug, 'event_id' => $eventId, 'published_at' => Util::now()]);
+    }
+
     public static function path(array $e): string
     {
         $title = I18n::pick($e['title'] ?? null, 'pl');

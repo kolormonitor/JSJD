@@ -1706,6 +1706,9 @@ final class PanelController extends Controller
         } else {
             Db::update($r['table'], [...$data, 'updated_at' => Util::now()], 'id = ?', [$id]);
         }
+        if ($r['table'] === 'events') {
+            Events::syncNews((int) $id);
+        }
         $first = $r['fields'][0]['name'];
         $this->log($r['title'] . ': ' . (I18n::pick($data[$first], 'pl') ?: (string) $data[$first]), $r['title']);
         $this->pflash('Zapisano.');
@@ -1724,6 +1727,9 @@ final class PanelController extends Controller
         $row = Db::find($r['table'], $id);
         if ($row) {
             Db::delete($r['table'], 'id = ?', [$row['id']]);
+            if ($r['table'] === 'events') {
+                Db::delete('posts', 'event_id = ?', [$row['id']]);
+            }
             $first = $r['fields'][0]['name'];
             $this->log('Usunięto: ' . (I18n::pick($row[$first], 'pl') ?: (string) $row[$first]), $r['title']);
             $this->pflash('Usunięto.');

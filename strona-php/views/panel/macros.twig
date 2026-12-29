@@ -18,7 +18,7 @@
 {% set v = values[f.name] %}
 <div class="pn-field{% if errors[f.name] %} has-err{% endif %}{% if f.type == 'richtext' or f.type == 'images' or f.type == 'textarea' %} pn-wide{% endif %}">
   {% if f.type == 'bool' %}
-    <label class="pn-check"><input type="checkbox" name="{{ f.name }}"{% if v %} checked{% endif %}> {{ f.label }}</label>
+    <label class="pn-check"><input type="checkbox" name="{{ f.name }}"{% if v or (v is null and (f.default ?? false)) %} checked{% endif %}> {{ f.label }}</label>
   {% else %}
   <label class="pn-label">{{ f.label }}{% if f.required %} *{% endif %}{% if f.i18n %} <span class="pn-i18n" title="Pole w czterech językach">PL · EN · DE · ES</span>{% endif %}</label>
   {% if f.i18n %}
