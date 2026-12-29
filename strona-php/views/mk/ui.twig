@@ -126,10 +126,10 @@
 {% macro when(settings, lang, withTime = true) %}{% import _self as ui %}{{ ui.cc(lang) }}, {{ settings.concert_date | fdate(lang) }}{% if withTime %}, {{ lang == 'pl' ? 'godz. ' : '' }}{{ settings.concert_date | time }}{% endif %}{% endmacro %}
 
 {#- Logo darczyńcy: po najechaniu nazwa i opis, z linkiem gdy jest -#}
-{% macro donor(d, lang, hidden = false) %}
+{% macro donor(d, lang, hidden = false, named = false) %}
 {% set desc = d.description | pick(lang) %}
 {% if d.link %}<a class="dn-item" href="{{ d.link }}" target="_blank" rel="noopener sponsored"{% if hidden %} tabindex="-1" aria-hidden="true"{% endif %}>{% else %}<span class="dn-item"{% if hidden %} aria-hidden="true"{% else %} tabindex="0"{% endif %}>{% endif %}
-<img src="{{ d.logo }}" alt="{{ d.name }}" loading="lazy">
+<img src="{{ d.logo }}" alt="{{ d.name }}" loading="lazy">{% if named %}<span class="dn-name">{{ d.name }}</span>{% endif %}
 <span class="dn-tip" role="tooltip"><b>{{ d.name }}</b>{% if desc %}<span>{{ desc }}</span>{% endif %}{% if d.link %}<em>{{ 'Strona darczyńcy ↗' | mk(lang) }}</em>{% endif %}</span>
 {% if d.link %}</a>{% else %}</span>{% endif %}
 {% endmacro %}
@@ -152,10 +152,12 @@
 @keyframes dn-scroll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.dn-track{animation:none;flex-wrap:wrap;width:auto;row-gap:24px}.dn-track [aria-hidden=true]{display:none}}
 .dn-top{display:flex;flex-wrap:wrap;gap:24px;margin:8px 0 16px}
-.dn-top-col{flex:1 1 260px;display:flex;flex-direction:column;align-items:center;gap:14px;background:#FFFFFF;border:1px solid #DCE6F2;padding:28px 20px 22px;scroll-margin-top:110px}
+.dn-top-col{flex:1 1 260px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:110px}
+.dn-top-box{flex:1;align-items:flex-start;background:#FFFFFF;border:1px solid #DCE6F2;padding:28px 20px 22px}
 .dn-top-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
-.dn-top-logos .dn-item{height:130px}.dn-top-logos .dn-item img{height:110px;max-width:240px}
-.dn-top-cap{margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:24px;letter-spacing:.04em;color:#0050C8;text-align:center}
+.dn-top-logos .dn-item{height:auto;flex-direction:column;gap:10px;max-width:260px}.dn-top-logos .dn-item img{height:110px;max-width:240px}
+.dn-name{font-weight:700;font-size:15px;line-height:1.3;text-align:center;color:#0B1B3F}
+.dn-top-cap{margin:24px 0 0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:30px;color:#0050C8;text-align:left}
 .dn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
 .dn-grid .dn-item{background:#FFFFFF;border:1px solid #DCE6F2;height:120px;padding:16px}
 .dn-grid .dn-item img{max-width:100%;height:84px}
