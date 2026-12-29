@@ -118,12 +118,12 @@ final class PublicController extends Controller
     /** Darczyńcy w kolejności rodzajów (Grzegorz, 29.12.2026); stare rodzaje Partner/Sponsor/Patron po nowych, nieprzypisani na końcu. */
     public static function donorGroups(array $donors): array
     {
-        $defs = [['organizator', 'organizator', 'Organizator'], ['partner-strategiczny', 'partner-strategiczny', 'Partner strategiczny'], ['wspolorganizator', 'wspolorganizator', 'Współorganizator'], ['wspolpraca', 'wspolpraca', 'Współpraca'], ['wsparcie', 'wsparcie-koncertu', 'Wsparcie koncertu'], ['partner', 'partnerzy', 'Partnerzy'], ['sponsor', 'sponsorzy', 'Sponsorzy'], ['patron', 'patroni', 'Patroni']];
+        $defs = [['organizator', 'organizator', 'Organizator'], ['partner-strategiczny', 'partner-strategiczny', 'Partner strategiczny'], ['wspolorganizator', 'wspolorganizator', 'Współorganizator'], ['patronat-honorowy', 'patronat-honorowy', 'Patronat honorowy'], ['wspolpraca', 'wspolpraca', 'Współpraca'], ['wsparcie', 'wsparcie-koncertu', 'Wsparcie koncertu'], ['partner', 'partnerzy', 'Partnerzy'], ['sponsor', 'sponsorzy', 'Sponsorzy'], ['patron', 'patroni', 'Patroni']];
         $groups = [];
         foreach ($defs as [$kind, $id, $label]) {
             $items = array_values(array_filter($donors, fn ($d) => ($d['kind'] ?? '') === $kind));
             if ($items) {
-                $groups[] = ['id' => $id, 'label' => $label, 'items' => $items, 'top' => in_array($kind, ['organizator', 'partner-strategiczny', 'wspolorganizator'], true)];
+                $groups[] = ['id' => $id, 'label' => $label, 'items' => $items, 'top' => in_array($kind, ['organizator', 'partner-strategiczny', 'wspolorganizator'], true), 'wide' => $kind === 'patronat-honorowy'];
             }
         }
         $rest = array_values(array_filter($donors, fn ($d) => !in_array($d['kind'] ?? '', array_column($defs, 0), true)));
