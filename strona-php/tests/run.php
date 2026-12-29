@@ -200,7 +200,7 @@ req('POST', '/panel/darczyncy/zbiorczo', ['_csrf' => $t, 'status' => 'hidden', '
 $hid = $pdo->query("SELECT name FROM donors WHERE id = " . (int) $ids[0])->fetchColumn();
 check('ukryty darczyńca znika z Wesprzyj, zostaje w panelu', !str_contains(req('GET', '/darczyncy')['body'], 'alt="' . htmlspecialchars($hid) . '"') && str_contains(req('GET', '/panel/darczyncy?status=hidden')['body'], 'Ukryty'));
 $w = req('GET', '/darczyncy')['body'];
-check('Darczyńcy: link do patronów u góry i grupa', str_contains($w, 'href="#patroni"') && str_contains($w, 'id="patroni"'));
+check('Darczyńcy: link do Patronatu medialnego u góry i grupa', str_contains($w, 'href="#patronat-medialny"') && str_contains($w, 'id="patronat-medialny"') && str_contains($w, 'Patronat medialny'));
 $w = req('GET', '/wesprzyj')['body'];
 check('Wesprzyj: belka do Darczyńców, bez listy logotypów', str_contains($w, 'href="/darczyncy"') && !str_contains($w, 'class="dn-grid"'));
 req('POST', "/panel/media/$looseId", ['_csrf' => $t, 'focus_y' => '20']);
