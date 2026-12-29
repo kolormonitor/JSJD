@@ -202,7 +202,7 @@ final class PublicController extends Controller
         foreach ($byYear as $y => $list) {
             $pairs[] = [(string) $y, $list];
         }
-        $tab = in_array($this->req->q('typ'), ['own', 'guest', 'past'], true) ? $this->req->q('typ') : 'all';
+        $tab = in_array($this->req->q('typ'), ['past'], true) ? $this->req->q('typ') : 'all';
         $withMain = self::withMainConcert($upcoming);
         $main = null;
         foreach ($withMain as $e) {
@@ -213,8 +213,6 @@ final class PublicController extends Controller
         }
         $list = match ($tab) {
             'past' => array_slice($past, 0, 60),
-            'own' => array_values(array_filter($withMain, fn ($e) => ($e['kind'] ?? 'own') === 'own')),
-            'guest' => array_values(array_filter($withMain, fn ($e) => ($e['kind'] ?? 'own') === 'guest')),
             default => $withMain,
         };
         return $this->listPage('wydarzenia', 'site/events.twig', ['upcoming' => $upcoming, 'byYear' => $pairs, 'list' => $list, 'tab' => $tab, 'main' => $main], 'Wydarzenia');
