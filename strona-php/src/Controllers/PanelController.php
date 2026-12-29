@@ -6,6 +6,8 @@ namespace Jsjd\Controllers;
 use Jsjd\App;
 use Jsjd\Config;
 use Jsjd\Db;
+use Jsjd\Tpay;
+use Jsjd\Events;
 use Jsjd\Env;
 use Jsjd\Forms;
 use Jsjd\Html;
@@ -44,6 +46,7 @@ final class PanelController extends Controller
         ['key' => 'media', 'label' => 'Biblioteka zdjęć', 'roles' => ['admin', 'editor']],
         ['head' => 'Zgłoszenia i wsparcie'],
         ['key' => 'zgloszenia', 'label' => 'Zgłoszenia', 'roles' => ['admin', 'forms'], 'badge' => 'submissions'],
+        ['key' => 'bilety', 'label' => 'Bilety i zapisy', 'roles' => ['admin', 'forms', 'shop']],
         ['key' => 'nabory', 'label' => 'Nabory', 'roles' => ['admin', 'forms']],
         ['key' => 'wsparcie', 'label' => 'Wsparcie', 'roles' => ['admin']],
         ['head' => 'Sklep'],
@@ -62,6 +65,15 @@ final class PanelController extends Controller
         ['name' => 'concert_place', 'label' => 'Miejsce'],
         ['name' => 'live_on', 'label' => 'Trwa transmisja na żywo (czerwony pasek na stronie)', 'type' => 'bool'],
         ['name' => 'live_youtube', 'label' => 'Transmisja: link do YouTube', 'type' => 'youtube'],
+        ['group' => 'Transmisja wydarzenia na stronie głównej (pierwszy slajd)'],
+        ['name' => 'home_live_on', 'label' => 'Pokazuj slajd z transmisją w podanych dniach', 'type' => 'bool'],
+        ['name' => 'home_live_title', 'label' => 'Nazwa wydarzenia'],
+        ['name' => 'home_live_start', 'label' => 'Początek transmisji', 'type' => 'datetime'],
+        ['name' => 'home_live_youtube', 'label' => 'Link do transmisji na YouTube', 'type' => 'youtube'],
+        ['name' => 'home_live_facebook', 'label' => 'Link do transmisji na Facebooku'],
+        ['name' => 'home_live_link', 'label' => 'Link „Szczegóły” (np. strona wydarzenia, puste = bez przycisku)'],
+        ['name' => 'home_live_from', 'label' => 'Pokazuj od', 'type' => 'datetime'],
+        ['name' => 'home_live_to', 'label' => 'Pokazuj do (potem wraca zwykły slider)', 'type' => 'datetime'],
         ['group' => 'Kontakt'],
         ['name' => 'foundation_name', 'label' => 'Nazwa fundacji'],
         ['name' => 'contact_email', 'label' => 'E-mail kontaktowy (formularz Kontakt)'],
@@ -120,6 +132,8 @@ final class PanelController extends Controller
             ['GET', '/zgloszenia/{id}', 'submission'],
             ['POST', '/zgloszenia/{id}', 'submissionStatus'],
             ['POST', '/zgloszenia-zbiorczo', 'submissionsBulk'],
+            ['GET', '/bilety', 'tickets'],
+            ['POST', '/bilety', 'ticketAction'],
             ['GET', '/zamowienia', 'orders'],
             ['GET', '/zamowienia/{id}', 'orderView'],
             ['POST', '/zamowienia/{id}', 'orderStatus'],
@@ -914,11 +928,13 @@ final class PanelController extends Controller
         $form = Forms::get($s['form']);
         if ($form) {
             $detail = implode(' · ', array_filter(array_map(fn ($k) => is_array($data[$k] ?? null) ? implode(', ', $data[$k]) : ($data[$k] ?? ''), $form['summary'] ?? [])));
+        } elseif ($s['form'] === Events::FORM) {
+            $detail = trim(($data['slot'] ?? '') . ' · ' . ($data['tickets'] ?? '') . ' · kod ' . ($data['code'] ?? ''), ' ·');
         } else {
             $detail = $data['email'] ?? '';
         }
         $age = !empty($data['birth_year']) ? (int) date('Y') - (int) $data['birth_year'] : null;
-        return [...$s, 'data' => $data, 'formLabel' => $form ? $form['title']['pl'] : ($s['form'] === 'newsletter' ? 'Zapis na wiadomości' : $s['form']), 'detail' => $detail, 'age' => $age, 'minor' => !empty($data['minor']), 'parentOk' => !empty($data['parent_consent'])];
+        return [...$s, 'data' => $data, 'formLabel' => $form ? $form['title']['pl'] : ($s['form'] === 'newsletter' ? 'Zapis na wiadomości' : ($s['form'] === Events::FORM ? 'Bilety / zapis na wydarzenie' : $s['form'])), 'detail' => $detail, 'age' => $age, 'minor' => !empty($data['minor']), 'parentOk' => !empty($data['parent_consent'])];
     }
 
     private function qsWithout(array $drop): string
@@ -938,7 +954,7 @@ final class PanelController extends Controller
         return $this->render('panel/submissions.twig', [
             'title' => 'Zgłoszenia', 'rows' => $rows, 'total' => count($all), 'newCount' => count(array_filter($all, fn ($r) => $r['status'] === 'new')),
             'p' => $p, 'pages' => max(1, (int) ceil(count($all) / 50)), 'recruitments' => Db::all('SELECT * FROM recruitments ORDER BY until DESC'),
-            'forms' => [...Config::list('FORMS'), ['kontakt', 'Kontakt'], ['newsletter', 'Zapisy na wiadomości']], 'statuses' => self::SUB_STATUS, 'query' => $this->req->query,
+            'forms' => [...Config::list('FORMS'), ['kontakt', 'Kontakt'], ['newsletter', 'Zapisy na wiadomości'], [Events::FORM, 'Bilety i zapisy na wydarzenia']], 'statuses' => self::SUB_STATUS, 'query' => $this->req->query,
             'qs' => $this->qsWithout(['strona', 'sort', 'dir']), 'qsAll' => $this->qsWithout(['strona']), 'back' => $this->req->uri(),
         ]);
     }
@@ -1087,6 +1103,95 @@ final class PanelController extends Controller
     }
 
     // -------------------------------------------------------------------- zamówienia
+    /** Bilety i zapisy na wydarzenia: sprzedaż na każdą godzinę, lista kupujących, sprawdzanie kodu przy wejściu. */
+    protected function tickets(): bool
+    {
+        if (!$this->allow('bilety')) {
+            return true;
+        }
+        $events = Db::all("SELECT * FROM events WHERE registration = 1 OR (tickets IS NOT NULL AND tickets <> '') ORDER BY starts_at DESC LIMIT 100");
+        $eid = (int) $this->req->q('wydarzenie') ?: (int) ($events[0]['id'] ?? 0);
+        $event = $eid ? Db::one('SELECT * FROM events WHERE id = ?', [$eid]) : null;
+        $q = trim((string) $this->req->q('q'));
+        $found = null;
+        if ($q !== '' && ($sub = Events::byCode($q))) {
+            $found = $this->ticketRow($sub);
+            if (!$this->req->q('wydarzenie')) {
+                $event = Db::one('SELECT * FROM events WHERE id = ?', [(int) $found['d']['event_id']]);
+            }
+        }
+        $rows = [];
+        if ($event) {
+            foreach (Db::all("SELECT * FROM submissions WHERE form = ? AND data LIKE ? ORDER BY id DESC", [Events::FORM, '%"event_id":' . (int) $event['id'] . ',%']) as $r) {
+                $row = $this->ticketRow($r);
+                if ($q === '' || $found || stripos($r['last_name'] . ' ' . $r['first_name'] . ' ' . $r['email'], $q) !== false) {
+                    $rows[] = $row;
+                }
+            }
+        }
+        return $this->render('panel/tickets.twig', [
+            'title' => 'Bilety i zapisy', 'events' => $events, 'event' => $event, 'slots' => $event ? Events::slots($event) : [],
+            'rows' => $rows, 'found' => $found, 'query' => $this->req->query, 'tpay' => Tpay::enabled(), 'sandbox' => Tpay::sandbox(),
+            'paidSum' => array_sum(array_map(fn ($r) => $r['status'] === 'accepted' ? (int) ($r['d']['total'] ?? 0) : 0, $rows)),
+        ]);
+    }
+
+    private function ticketRow(array $r): array
+    {
+        $d = json_decode((string) $r['data'], true) ?: [];
+        $label = match (true) {
+            $r['status'] === 'rejected' => 'Anulowane',
+            $r['status'] === 'accepted' => !empty($d['total']) ? 'Opłacone' : 'Potwierdzone',
+            default => ($d['payment'] ?? '') === 'tpay' ? 'Czeka na Tpay' : 'Czeka na przelew',
+        };
+        return [...$r, 'd' => $d, 'label' => $label];
+    }
+
+    protected function ticketAction(): bool
+    {
+        if (!$this->allow('bilety')) {
+            return true;
+        }
+        $id = (int) ($this->req->body['id'] ?? 0);
+        $sub = Db::one('SELECT * FROM submissions WHERE id = ? AND form = ?', [$id, Events::FORM]);
+        $back = $this->safeBack('/panel/bilety');
+        if (!$sub) {
+            return $this->redirect($back);
+        }
+        $d = json_decode((string) $sub['data'], true) ?: [];
+        $who = $this->user['name'] ?? 'panel';
+        switch ($this->req->body['do'] ?? '') {
+            case 'paid':
+                $d['paid_at'] ??= Util::now();
+                $d['paid_by'] = $who;
+                Db::update('submissions', ['status' => 'accepted', 'data' => json_encode($d, JSON_UNESCAPED_UNICODE), 'updated_at' => Util::now()], 'id = ?', [$id]);
+                Events::sendTicket(Db::one('SELECT * FROM submissions WHERE id = ?', [$id]));
+                $this->pflash('Oznaczono jako opłacone i wysłano bilet e-mailem.');
+                break;
+            case 'enter':
+                $d['entered_at'] = Util::now();
+                Db::update('submissions', ['data' => json_encode($d, JSON_UNESCAPED_UNICODE), 'updated_at' => Util::now()], 'id = ?', [$id]);
+                $this->pflash("Wpuszczono: {$sub['first_name']} {$sub['last_name']} ({$d['people']} os.).");
+                break;
+            case 'unenter':
+                unset($d['entered_at']);
+                Db::update('submissions', ['data' => json_encode($d, JSON_UNESCAPED_UNICODE), 'updated_at' => Util::now()], 'id = ?', [$id]);
+                $this->pflash('Cofnięto wejście.');
+                break;
+            case 'cancel':
+                Db::update('submissions', ['status' => 'rejected', 'updated_at' => Util::now()], 'id = ?', [$id]);
+                $this->pflash('Anulowano. Miejsca wróciły do puli.');
+                break;
+            case 'resend':
+                if ($sub['status'] === 'accepted') {
+                    Events::sendTicket($sub);
+                    $this->pflash('Wysłano bilet ponownie.');
+                }
+                break;
+        }
+        return $this->redirect($back);
+    }
+
     protected function orders(): bool
     {
         if (!$this->allow('zamowienia')) {
@@ -1199,7 +1304,8 @@ final class PanelController extends Controller
         if (!$this->allow('wsparcie')) {
             return true;
         }
-        return $this->render('panel/support.twig', ['title' => 'Wsparcie', 's' => Settings::all(), 'defaultPartners' => count(\Jsjd\Controllers\PublicController::partners(true))]);
+        return $this->render('panel/support.twig', ['title' => 'Wsparcie', 's' => Settings::all(), 'tpay' => Tpay::enabled(), 'sandbox' => Tpay::sandbox(),
+            'donations' => Db::all('SELECT * FROM donations ORDER BY id DESC LIMIT 100'), 'donationsSum' => (int) Db::one("SELECT COALESCE(SUM(amount), 0) AS s FROM donations WHERE status = 'paid'")['s'], 'defaultPartners' => count(\Jsjd\Controllers\PublicController::partners(true))]);
     }
 
     protected function supportSave(): bool
@@ -1219,6 +1325,8 @@ final class PanelController extends Controller
             'donation_show_progress' => ($b['donation_show_progress'] ?? '') === 'on',
             'zrzutka_url' => preg_match('#^https?://#i', $this->req->str('zrzutka_url', 300)) ? $this->req->str('zrzutka_url', 300) : '',
             'donation_online_note' => $this->req->str('donation_online_note', 300),
+            'blik_phone' => $this->req->str('blik_phone', 40),
+            'blik_title' => $this->req->str('blik_title', 200),
             'partners' => mb_substr(trim((string) ($b['partners'] ?? '')), 0, 20000),
         ]);
         $this->pflash('Zapisano ustawienia wsparcia.');

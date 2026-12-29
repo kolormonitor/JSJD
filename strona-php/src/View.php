@@ -58,6 +58,8 @@ final class View
         $twig->addFunction(new TwigFunction('money', fn ($v) => Util::money($v)));
         $twig->addFunction(new TwigFunction('mediaUrl', fn ($m, string $s = 'lg') => Media::url(is_array($m) ? $m : null, $s)));
         $twig->addFunction(new TwigFunction('csrfToken', fn () => App::csrfToken()));
+        $twig->addFunction(new TwigFunction('path', fn (array $e) => \Jsjd\Events::path($e)));
+        $twig->addFunction(new TwigFunction('evTimes', fn (array $e) => \Jsjd\Events::times($e['times'] ?? '')));
         // Pole bieżącej strony z panelu: f('lead')
         $twig->addFunction(new TwigFunction('f', fn (array $ctx, string $name) => Content::field($ctx['page'] ?? self::$vars['page'] ?? null, $name, $lang($ctx)), ['needs_context' => true]));
         $twig->addFunction(new TwigFunction('label', fn (array $ctx, array $field) => Forms::label($field, $lang($ctx)), ['needs_context' => true]));

@@ -72,5 +72,6 @@
   {% endif %}
   {% endif %}
   {% if errors[f.name] %}<p class="pn-err">{{ errors[f.name] }}</p>{% endif %}
+{% if f.hint is defined %}<p class="pn-hint">{{ f.hint }}</p>{% endif %}
 </div>
 {% endmacro %}

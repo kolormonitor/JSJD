@@ -13,7 +13,10 @@
   <div class="pn-card pn-fields">
     <p class="pn-box-title">Płatności online</p>
     <label class="pn-label">Sugerowane kwoty (zł)<input class="pn-in" name="donation_amounts" value="{{ s.donation_amounts }}"></label>
-    <p class="pn-hint">BLIK i karty uruchomimy po wyborze operatora płatności (Przelewy24, PayU albo Tpay) i podpisaniu umowy przez Fundację.</p>
+    <p class="pn-hint">{% if tpay %}Darowizny online działają przez Tpay{{ sandbox ? ' (tryb testowy)' : '' }}.{% else %}Darowizny online (BLIK, karta) włączą się po wpisaniu kluczy Tpay w pliku .env na serwerze.{% endif %}</p>
+    <label class="pn-label">BLIK na telefon: numer<input class="pn-in" name="blik_phone" value="{{ s.blik_phone }}" placeholder="+48 510 370 000"></label>
+    <label class="pn-label">BLIK na telefon: tytuł<input class="pn-in" name="blik_title" value="{{ s.blik_title }}"></label>
+    <p class="pn-hint">Puste pole numeru ukrywa ramkę BLIK na stronie Wesprzyj.</p>
   </div>
   <div class="pn-card pn-fields">
     <p class="pn-box-title">Cel zbiórki na stronie</p>
@@ -30,4 +33,9 @@
   </div>
   <div><button class="pn-btn pn-btn-primary pn-btn-big" type="submit">Zapisz ustawienia</button></div>
 </form>
+<div class="pn-card" style="margin-top:20px">
+  <p class="pn-box-title">Darowizny online (ostatnie 100) · opłacone razem: {{ donationsSum | money }}</p>
+  <table class="pn-tbl"><thead><tr><th>Data</th><th>Kwota</th><th>Darczyńca</th><th>Status</th></tr></thead>
+  <tbody>{% for d in donations %}<tr><td>{{ d.created_at | fdate('pl', { short: true }) }} {{ d.created_at | time }}</td><td>{{ d.amount | money }}</td><td>{{ d.name ?: '—' }}<br><span class="pn-hint">{{ d.email }}</span></td><td>{{ {paid: 'Opłacona', new: 'Nieopłacona', refunded: 'Zwrócona'}[d.status] ?? d.status }}</td></tr>{% else %}<tr><td colspan="4" class="pn-hint">Brak darowizn online.</td></tr>{% endfor %}</tbody></table>
+</div>
 {% endblock %}

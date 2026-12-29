@@ -6,6 +6,7 @@ namespace Jsjd\Controllers;
 use Jsjd\Config;
 use Jsjd\Content;
 use Jsjd\Db;
+use Jsjd\Events;
 use Jsjd\Env;
 use Jsjd\Forms;
 use Jsjd\I18n;
@@ -13,6 +14,7 @@ use Jsjd\Mail;
 use Jsjd\Media;
 use Jsjd\RateLimit;
 use Jsjd\Settings;
+use Jsjd\Tpay;
 use Jsjd\Util;
 
 /** Strona publiczna: strona główna, aktualności, wydarzenia, ludzie, filmy, galeria, formularze. */
@@ -29,6 +31,8 @@ final class PublicController extends Controller
             ['GET', '/aktualnosci/{slug}', 'newsItem'],
             ['GET', '/wydarzenia', 'events'],
             ['GET', '/wydarzenia.ics', 'eventsIcs'],
+            ['GET', '/wydarzenia/{id}', 'eventPage'],
+            ['POST', '/wydarzenia/{id}', 'eventRegister'],
             ['GET', '/ludzie', 'people'],
             ['GET', '/utwory', 'songs'],
             ['GET', '/reportaze', 'reports'],
@@ -46,6 +50,7 @@ final class PublicController extends Controller
             ['POST', '/kontakt', 'contactSubmit'],
             ['POST', '/newsletter', 'newsletter'],
             ['GET', '/wesprzyj', 'support'],
+            ['POST', '/wesprzyj', 'donate'],
             ['GET', '/{slug}', 'page'],
         ];
     }
@@ -104,6 +109,28 @@ final class PublicController extends Controller
     }
 
     /** Koncert w Boże Ciało jest zawsze na liście wydarzeń, nawet gdy nikt go nie dodał w panelu. */
+    /** Slajd z transmisją wydarzenia na stronie głównej, gdy trwa okres ustawiony w panelu. */
+    public static function homeLive(): ?array
+    {
+        $s = Settings::all();
+        $now = Util::now();
+        if (empty($s['home_live_on']) || (empty($s['home_live_youtube']) && empty($s['home_live_facebook']))) {
+            return null;
+        }
+        if ((!empty($s['home_live_from']) && $now < $s['home_live_from']) || (!empty($s['home_live_to']) && $now > $s['home_live_to'])) {
+            return null;
+        }
+        $start = (string) ($s['home_live_start'] ?? '');
+        $link = (string) ($s['home_live_link'] ?? '');
+        if ($link === '' && ($e = Db::one("SELECT * FROM events WHERE status = 'published' AND DATE(starts_at) = DATE(?) ORDER BY starts_at LIMIT 1", [$start ?: $now]))) {
+            $link = Events::path($e);
+        }
+        return [
+            'title' => (string) $s['home_live_title'], 'youtube' => (string) $s['home_live_youtube'], 'facebook' => (string) $s['home_live_facebook'],
+            'start' => $start, 'link' => $link, 'live' => $start !== '' && $now >= $start,
+        ];
+    }
+
     public static function withMainConcert(array $events, int $limit = 0): array
     {
         $date = (string) Settings::get('concert_date');
@@ -144,7 +171,7 @@ final class PublicController extends Controller
         }
         unset($a);
         return $this->render('site/home.twig', [
-            'page' => $page, 'slides' => $slides, 'posts' => $posts, 'events' => $events, 'albums' => $albums, 'songs' => $songs, 'partners' => self::partners(),
+            'page' => $page, 'slides' => $slides, 'homeLive' => self::homeLive(), 'posts' => $posts, 'events' => $events, 'albums' => $albums, 'songs' => $songs, 'partners' => self::partners(),
             ...$this->seo($page, 'Jednego Serca Jednego Ducha'), 'isHome' => true,
         ]);
     }
@@ -216,6 +243,157 @@ final class PublicController extends Controller
             default => $withMain,
         };
         return $this->listPage('wydarzenia', 'site/events.twig', ['upcoming' => $upcoming, 'byYear' => $pairs, 'list' => $list, 'tab' => $tab, 'main' => $main], 'Wydarzenia');
+    }
+
+    private function findEvent(string $id): ?array
+    {
+        if (!preg_match('/^(\d+)/', $id, $m)) {
+            return null;
+        }
+        $e = Db::one("SELECT * FROM events WHERE status = 'published' AND id = ?", [(int) $m[1]]);
+        return $e ? Media::attach([$e])[0] : null;
+    }
+
+    private function eventVars(array $e): array
+    {
+        $open = !empty($e['registration']) && (string) $e['starts_at'] >= Util::now();
+        return [
+            'e' => $e, 'slots' => Events::slots($e), 'regOpen' => $open, 'tpay' => Tpay::enabled(), 'maxPer' => Events::maxPerOrder($e),
+            'past' => (string) $e['starts_at'] < Util::now(), 'values' => [], 'errors' => [], 'startedAt' => (int) (microtime(true) * 1000),
+            'title' => I18n::pick($e['title'], $this->req->lang), 'description' => mb_substr(Util::stripHtml(I18n::pick($e['description'] ?? null, $this->req->lang)), 0, 160),
+        ];
+    }
+
+    protected function eventPage(string $id): bool
+    {
+        $e = $this->findEvent($id);
+        if (!$e) {
+            return false;
+        }
+        $vars = $this->eventVars($e);
+        $sub = $this->req->q('bilet') ? Events::byCode((string) $this->req->q('bilet')) : null;
+        if ($sub) {
+            $d = json_decode((string) $sub['data'], true) ?: [];
+            if ((int) ($d['event_id'] ?? 0) === (int) $e['id']) {
+                $vars['ticket'] = ['code' => $d['code'], 'when' => $d['slot'], 'lines' => $d['tickets'], 'total' => (int) ($d['total'] ?? 0), 'paid' => $sub['status'] === 'accepted', 'cancelled' => $sub['status'] === 'rejected', 'failed' => $this->req->q('platnosc') === 'blad' && $sub['status'] !== 'accepted', 'transfer' => ($d['payment'] ?? '') === 'przelew'];
+            }
+        }
+        return $this->render('site/event.twig', $vars);
+    }
+
+    /** Zapis albo rezerwacja biletów. Płatność: przelew (operator płatności online jeszcze niewybrany). */
+    protected function eventRegister(string $id): bool
+    {
+        $e = $this->findEvent($id);
+        if (!$e) {
+            return false;
+        }
+        $vars = $this->eventVars($e);
+        if (!$vars['regOpen']) {
+            return $this->redirect($this->url(Events::path($e)));
+        }
+        if (!RateLimit::hit('form', 20, 600)) {
+            http_response_code(429);
+            echo 'Za dużo zgłoszeń z tego adresu. Spróbuj za kilka minut.';
+            return true;
+        }
+        $b = $this->req->body;
+        $started = (int) ($b['started_at'] ?? 0);
+        if (!empty($b['website']) || ($started && (microtime(true) * 1000) - $started < 2500)) {
+            return $this->render('site/event.twig', [...$vars, 'sent' => ['code' => '', 'total' => 0, 'lines' => []]]);
+        }
+        $v = fn ($k) => trim((string) ($b[$k] ?? ''));
+        $errors = [];
+        foreach (['first_name', 'last_name', 'phone'] as $k) {
+            if ($v($k) === '') {
+                $errors[$k] = 'Uzupełnij to pole.';
+            }
+        }
+        if (!Util::isEmail($v('email'))) {
+            $errors['email'] = 'Wpisz poprawny adres e-mail.';
+        }
+        if (empty($b['consent'])) {
+            $errors['consent'] = 'Zaznacz zgodę, żeby wysłać zgłoszenie.';
+        }
+        $slot = null;
+        foreach ($vars['slots'] as $sl) {
+            if ($sl['key'] === $v('slot') || count($vars['slots']) === 1) {
+                $slot = $sl;
+            }
+        }
+        $people = 0;
+        $qty = [];
+        $lines = [];
+        $total = 0;
+        if (!$slot) {
+            $errors['slot'] = 'Wybierz godzinę.';
+        } elseif ($slot['tickets']) {
+            foreach ($slot['tickets'] as $t) {
+                $q = max(0, (int) ($b['qty'][$t['key']] ?? 0));
+                if ($q === 0) {
+                    continue;
+                }
+                if ($t['free'] !== null && $q > $t['free']) {
+                    $errors['slot'] = $t['free'] ? "Zostało tylko {$t['free']} biletów: {$t['label']}." : "Brak wolnych biletów: {$t['label']}.";
+                }
+                $qty[$t['key']] = $q;
+                $people += $q;
+                $total += $q * $t['price'];
+                $lines[] = "{$t['label']} × $q" . ($t['price'] ? ' = ' . Util::money($q * $t['price']) : '');
+            }
+            if (!$people) {
+                $errors['slot'] ??= 'Wybierz liczbę biletów.';
+            }
+        } else {
+            $people = max(1, (int) $v('people'));
+            if ($slot['free'] !== null && $people > $slot['free']) {
+                $errors['slot'] = $slot['free'] ? "Na tę godzinę zostało tylko {$slot['free']} miejsc." : 'Na tę godzinę nie ma już wolnych miejsc.';
+            }
+            $lines[] = "Liczba osób: $people";
+        }
+        if ($people > $vars['maxPer']) {
+            $errors['slot'] = "W jednym zgłoszeniu można zarezerwować najwyżej {$vars['maxPer']} miejsc.";
+        }
+        if ($errors) {
+            return $this->render('site/event.twig', [...$vars, 'values' => $b, 'errors' => $errors, 'startedAt' => $started], 422);
+        }
+        $code = strtoupper(substr(str_replace(['0', 'O', '1', 'I', 'L'], '', base_convert(bin2hex(random_bytes(8)), 16, 36)), 0, 8));
+        $code = substr($code, 0, 4) . '-' . substr($code, 4);
+        $title = I18n::pick($e['title'], 'pl');
+        $when = Util::fmtDate($e['starts_at'], 'pl') . ', ' . $slot['text'];
+        $data = [
+            'event_id' => (int) $e['id'], 'event' => $title, 'slot_key' => $slot['key'], 'slot' => $when,
+            'ticket_qty' => $qty, 'tickets' => implode('; ', $lines), 'people' => $people, 'total' => $total,
+            'phone' => $v('phone'), 'code' => $code, 'first_name' => $v('first_name'), 'last_name' => $v('last_name'), 'email' => $v('email'),
+        ];
+        $online = $total > 0 && Tpay::enabled();
+        $sid = Db::insert('submissions', [
+            'form' => Events::FORM, 'first_name' => $v('first_name'), 'last_name' => $v('last_name'), 'email' => $v('email'),
+            'data' => json_encode($data + ['payment' => $total ? ($online ? 'tpay' : 'przelew') : 'bez opłaty'], JSON_UNESCAPED_UNICODE), 'status' => $total ? 'new' : 'accepted', 'lang' => $this->req->lang,
+        ]);
+        $who = $v('first_name') . ' ' . $v('last_name');
+        Db::insert('activity', ['what' => mb_substr("Nowe zgłoszenie na wydarzenie: $who ($title)", 0, 250), 'section' => 'Bilety', 'who' => 'formularz']);
+        if (!$total) {
+            Events::sendTicket(Db::one('SELECT * FROM submissions WHERE id = ?', [$sid]));
+        } elseif ($online) {
+            try {
+                $tr = Tpay::create($total, "Bilety: $title", "S$sid", $v('email'), $who, Env::siteUrl() . $this->url(Events::path($e)) . '?bilet=' . $code, $this->req->lang);
+                $data['tpay_title'] = (string) ($tr['title'] ?? '');
+                Db::update('submissions', ['data' => json_encode($data + ['payment' => 'tpay'], JSON_UNESCAPED_UNICODE)], 'id = ?', [$sid]);
+                return $this->redirect((string) $tr['transactionPaymentUrl']);
+            } catch (\Throwable $ex) {
+                error_log((string) $ex);
+                Db::update('submissions', ['status' => 'rejected'], 'id = ?', [$sid]);
+                return $this->render('site/event.twig', [...$vars, 'values' => $b, 'errors' => ['slot' => 'Płatność online jest chwilowo niedostępna. Spróbuj ponownie za kilka minut.'], 'startedAt' => $started], 503);
+            }
+        } else {
+            $s = Settings::all();
+            $summary = "$title\n$when\n" . ($e['place'] ? "{$e['place']}, {$e['city']}\n" : '') . "\n" . implode("\n", $lines) . "\nRazem: " . Util::money($total) . "\n\nKod zgłoszenia: $code";
+            $pay = "\n\nBilet będzie ważny po zaksięgowaniu wpłaty. Dane do przelewu:\n{$s['bank_account']}\nTytuł przelewu: Bilet $code\nKwota: " . Util::money($total);
+            Mail::send($v('email'), "[JSJD] $title: rezerwacja biletów", "Dzień dobry " . $v('first_name') . ",\n\ndziękujemy za rezerwację.\n\n$summary$pay\n\n{$s['foundation_name']}\n" . Env::siteUrl());
+            Mail::send((string) $s['notify_email'], "[JSJD] $title: $who (czeka na przelew)", "$summary\nTelefon: {$data['phone']}\nE-mail: {$data['email']}\n\nPanel: " . Env::siteUrl() . "/panel/bilety?wydarzenie={$e['id']}", $v('email'));
+        }
+        return $this->render('site/event.twig', [...$this->eventVars($e), 'sent' => ['code' => $code, 'total' => $total, 'lines' => $lines, 'when' => $when]]);
     }
 
     /** Kalendarz do subskrypcji w telefonie (Google, Apple, Outlook). */
@@ -490,7 +668,7 @@ final class PublicController extends Controller
     }
 
     // --- Wesprzyj ---
-    protected function support(): bool
+    protected function support(array $extra = []): bool
     {
         $s = Settings::all();
         $goal = (int) ($s['donation_goal'] ?? 0);
@@ -498,8 +676,37 @@ final class PublicController extends Controller
         $amounts = array_values(array_filter(array_map('trim', explode(',', (string) ($s['donation_amounts'] ?? '')))));
         return $this->listPage('wesprzyj', 'site/support.twig', [
             'progress' => $progress, 'amounts' => $amounts ?: ['10', '30', '50', '100', '300', '500', '1000', '3000'],
-            'partners' => self::partners(true),
+            'partners' => self::partners(true), 'tpay' => Tpay::enabled(), 'donated' => $this->req->q('darowizna') ? ($this->req->q('platnosc') === 'blad' ? 'blad' : 'ok') : null, ...$extra,
         ], 'Wesprzyj');
+    }
+
+    /** Darowizna online przez Tpay. */
+    protected function donate(): bool
+    {
+        $b = $this->req->body;
+        $amount = Util::parseMoney((string) ($b['amount'] ?? '')) ?? 0;
+        $email = trim((string) ($b['email'] ?? ''));
+        $name = mb_substr(trim((string) ($b['name'] ?? '')), 0, 160);
+        if (!Tpay::enabled()) {
+            return $this->redirect($this->url('/wesprzyj') . '#przelew');
+        }
+        if (!RateLimit::hit('donate', 20, 600)) {
+            http_response_code(429);
+            echo 'Za dużo prób. Spróbuj za kilka minut.';
+            return true;
+        }
+        $error = $amount < 500 ? 'Najmniejsza darowizna online to 5 zł.' : ($amount > 5000000 ? 'Tak dużą darowiznę prosimy przekazać przelewem.' : (!Util::isEmail($email) ? 'Wpisz adres e-mail, na który wyślemy potwierdzenie.' : null));
+        if ($error) {
+            return $this->support(['donateError' => $error]);
+        }
+        $id = Db::insert('donations', ['amount' => $amount, 'name' => $name ?: null, 'email' => $email, 'status' => 'new', 'lang' => $this->req->lang]);
+        try {
+            $tr = Tpay::create($amount, (string) (Settings::get('blik_title') ?: 'Darowizna na cele statutowe'), "D$id", $email, $name ?: $email, Env::siteUrl() . $this->url('/wesprzyj') . '?darowizna=1#darowizna', $this->req->lang);
+            return $this->redirect((string) $tr['transactionPaymentUrl']);
+        } catch (\Throwable $ex) {
+            error_log((string) $ex);
+            return $this->support(['donateError' => 'Płatność online jest chwilowo niedostępna. Spróbuj za kilka minut albo wpłać przelewem.']);
+        }
     }
 
     // --- Zwykłe strony (np. /koncert, /teksty, /nuty i strony dodane w panelu) ---

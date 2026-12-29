@@ -4,6 +4,8 @@
 @keyframes jsjd-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .jsjd-track{display:inline-flex;animation:jsjd-marquee 60s linear infinite}
 .jsjd-slide{transition:opacity 1.2s ease}
+.hero-slide{pointer-events:none}.hero-slide.is-on{pointer-events:auto}
+@media (max-width: 980px){.hl-grid{grid-template-columns:minmax(0,1fr) !important;padding:110px 24px 230px !important}}
 @media (max-width: 760px){.jsjd-belt{display:grid !important;width:100% !important;gap:8px !important;padding:10px !important}.jsjd-belt-btns{grid-template-columns:repeat(2,1fr) !important}.jsjd-belt-btns.has-stream{grid-template-columns:repeat(3,1fr) !important}.jsjd-belt-btns a{justify-content:center !important;padding:0 6px !important;font-size:18px !important;white-space:nowrap}.jsjd-belt-count{grid-template-columns:repeat(4,1fr) !important}.jsjd-cnt{min-width:0 !important}}
 @media (max-width: 760px){.jsjd-arrow{display:none !important}.jsjd-yt-big{grid-column:auto !important;grid-row:auto !important}}
 @media (max-width: 520px){.mk-albums{grid-template-columns:1fr !important}.mk-album-txt{padding-left:0 !important}}
@@ -13,15 +15,32 @@
 {% set pool = slides|length ? slides : ['dron-park.jpg','chor-na-scenie.jpg','publicznosc-slonce.jpg','dron-tlum-czerwony.jpg','krag-swiec.jpg','zdjecie-grupowe.jpg','dron-tlum-zielony.jpg','chor-grupa.jpg','swiece-dziewczyny.jpg','artysci-na-scenie.jpg']|map(f => '/static/mk/' ~ f) %}
 {% set live = settings.live_on %}
 <section class="hero" aria-roledescription="karuzela" aria-label="Zdjęcia z koncertów" style="position: relative; min-height: 780px; color: #FFFFFF; display: flex; align-items: flex-end; background: #0050C8; border-radius: 4px">
+{% if homeLive %}
+<div class="jsjd-slide hero-slide hero-live is-on" data-live style="position: absolute; inset: 0; background: #0A3A9E; opacity: 1; z-index: 1; display: flex; align-items: flex-start; overflow: hidden">
+<img src="/static/mk/krag-swiec.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.25">
+<div style="position: relative; width: 100%; max-width: 1360px; margin: 0 auto; padding: 120px 96px 150px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px 40px; align-items: center" class="hl-grid">
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+{% if homeLive.live %}<span style="display: flex; align-items: center; gap: 8px; background: #E0144C; color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; padding: 6px 12px; border-radius: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF"></span>NA ŻYWO</span>{% elseif homeLive.start %}<span style="background: #0A1FB8; color: #E3E8FF; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; padding: 6px 12px; border-radius: 6px">TRANSMISJA {{ (homeLive.start | fdate(lang))|upper }}, {{ t('events.at')|upper }} {{ homeLive.start | time }}</span>{% endif %}
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: clamp(40px, 5vw, 76px); line-height: 0.9; text-transform: uppercase">{{ homeLive.title }}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+{% if homeLive.youtube %}<a href="https://www.youtube.com/watch?v={{ homeLive.youtube }}" target="_blank" rel="noopener" style="height: 48px; display: inline-flex; align-items: center; padding: 0 20px; text-decoration: none; font-weight: 800; background: #FFFFFF; color: #0050C8">YouTube ↗</a>{% endif %}
+{% if homeLive.facebook %}<a href="{{ homeLive.facebook }}" target="_blank" rel="noopener" style="height: 48px; display: inline-flex; align-items: center; padding: 0 20px; text-decoration: none; font-weight: 800; border: 1px solid rgba(255,255,255,0.6); color: #FFFFFF">Facebook ↗</a>{% endif %}
+{% if homeLive.link %}<a href="{{ homeLive.link starts with '/' ? url(homeLive.link) : homeLive.link }}" style="height: 48px; display: inline-flex; align-items: center; padding: 0 20px; text-decoration: none; font-weight: 800; border: 1px solid rgba(255,255,255,0.6); color: #FFFFFF">Szczegóły →</a>{% endif %}
+</div>
+</div>
+{% if homeLive.youtube %}<div style="position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 20px 60px rgba(0,0,0,0.35)"><iframe src="https://www.youtube-nocookie.com/embed/{{ homeLive.youtube }}?rel=0&amp;enablejsapi=1" title="Transmisja: {{ homeLive.title }}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe></div>{% endif %}
+</div>
+</div>
+{% endif %}
 {% for s in pool %}
-<img class="jsjd-slide hero-slide{% if loop.first %} is-on{% endif %}" src="{{ ui.src(s, 'lg')|trim }}"{% if s.file is defined %} srcset="{{ s | img('md') }} 1200w, {{ s | img('lg') }} 2400w" sizes="100vw"{% endif %} alt="{{ s.alt is defined ? s.alt|pick(lang) : '' }}"{% if not loop.first %} loading="lazy"{% endif %} style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: {{ loop.first ? 1 : 0 }}">
+<img class="jsjd-slide hero-slide{% if loop.first and not homeLive %} is-on{% endif %}" src="{{ ui.src(s, 'lg')|trim }}"{% if s.file is defined %} srcset="{{ s | img('md') }} 1200w, {{ s | img('lg') }} 2400w" sizes="100vw"{% endif %} alt="{{ s.alt is defined ? s.alt|pick(lang) : '' }}"{% if not loop.first or homeLive %} loading="lazy"{% endif %} style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: {{ loop.first and not homeLive ? 1 : 0 }}">
 {% endfor %}
-{% if pool|length > 1 %}
+{% if pool|length > 1 or homeLive %}
 <button type="button" class="jsjd-arrow hero-prev" aria-label="Poprzednie zdjęcie" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); background: rgba(0,80,200,0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; left: 24px">‹</button>
 <button type="button" class="jsjd-arrow hero-next" aria-label="Następne zdjęcie" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); background: rgba(0,80,200,0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; right: 24px">›</button>
 {% endif %}
-<div style="position: relative; width: 100%">
-<div style="max-width: 1360px; margin: 0 auto; padding: 40px 32px 36px; box-sizing: border-box">
+<div style="position: relative; width: 100%; z-index: 2; pointer-events: none">
+<div style="pointer-events: auto; max-width: 1360px; margin: 0 auto; padding: 40px 32px 36px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-end; justify-content: space-between">
 <div class="jsjd-belt jsjd-belt-btns{% if live %} has-stream{% endif %}" style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; background: linear-gradient(180deg, rgba(0,80,200,0.82) 0%, rgba(0,80,200,0.62) 100%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.22); padding: 12px; min-height: 78px; box-sizing: border-box">
 <a href="{{ url('/wesprzyj') }}" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; display: inline-flex; align-items: center; height: 54px; box-sizing: border-box; padding: 0 26px; background: #45B8E2; color: #0B1B3F">Wesprzyj</a>

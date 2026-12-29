@@ -4,11 +4,12 @@
 <section class="sec">
   <div class="wrap checkout">
     <div class="box">
-      <h2 class="h-md">{{ t('checkout.transfer') }}</h2>
+      {% if order.status == 'paid' %}<p class="h-md" style="color:#1E7A46">Zamówienie opłacone. Dziękujemy!</p>{% elseif order.payment == 'tpay' %}<p class="h-md">{{ payFailed ? 'Płatność nie powiodła się.' : 'Czekamy na potwierdzenie płatności z Tpay (zwykle kilka minut).' }}</p><p class="muted">Jeśli płatność się nie udała, możesz zapłacić przelewem:</p>{% endif %}
+      {% if order.status != 'paid' %}<h2 class="h-md">{{ t('checkout.transfer') }}</h2>
       <p class="h-sm copy">{{ settings.bank_account }}</p>
       <p><span class="meta">{{ t('checkout.transferTitle') }}:</span> {{ t('checkout.order') }} {{ order.number }}</p>
       <p><span class="meta">{{ t('cart.total') }}:</span> <b>{{ order.total | money }}</b></p>
-      <p class="muted">{{ t('checkout.after') }}</p>
+      <p class="muted">{{ t('checkout.after') }}</p>{% endif %}
     </div>
     <aside class="box summary">
       {% for i in items %}<p class="sum-line"><span>{{ i.name }} × {{ i.qty }}</span><b>{{ (i.price * i.qty) | money }}</b></p>{% endfor %}

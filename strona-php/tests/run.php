@@ -122,6 +122,39 @@ $r = req('POST', '/panel/wydarzenia/nowy', ['_csrf' => $t, 'title__pl' => 'Kolę
 check('dodanie wydarzenia w panelu', $r['code'] === 303);
 check('wydarzenie na stronie', str_contains(req('GET', '/wydarzenia')['body'], 'Kolędowanie testowe'));
 
+// Wydarzenie z dwiema godzinami i biletami (płatność przelewem, bez Tpay w .env)
+$t = csrf('/panel/wydarzenia/nowy');
+$r = req('POST', '/panel/wydarzenia/nowy', ['_csrf' => $t, 'title__pl' => 'Koncert biletowany', 'starts_at' => '2027-01-24T15:00', 'place' => 'Hotel', 'city' => 'Rzeszów', 'admission' => 'tickets',
+    'times' => "15:00–17:00 | Koncert I\n18:30–21:00 | Koncert II", 'tickets' => "15:00 | Bilet zwykły | 69,99 | 3\n18:30 | Bilet zwykły | 69,99 | 10", 'registration' => 'on', 'reg_max' => '5', 'status' => 'published']);
+check('wydarzenie z biletami w panelu', $r['code'] === 303, $r['body']);
+$evId = (int) $pdo->query("SELECT id FROM events WHERE title LIKE '%Koncert biletowany%'")->fetchColumn();
+$t = csrf("/wydarzenia/$evId");
+$page = req('GET', "/wydarzenia/$evId")['body'];
+check('strona wydarzenia z godzinami i biletami', str_contains($page, 'Koncert II') && str_contains($page, 'qty[t1]'));
+$order = ['_csrf' => $t, 'started_at' => (string) (int) ((microtime(true) - 10) * 1000), 'slot' => '0', 'qty' => ['t0' => '4'], 'first_name' => 'Ewa', 'last_name' => 'Kowal', 'email' => 'ewa@example.com', 'phone' => '600', 'consent' => '1'];
+check('nie sprzeda więcej niż pula', req('POST', "/wydarzenia/$evId", $order)['code'] === 422);
+$order['qty'] = ['t0' => '2'];
+$r = req('POST', "/wydarzenia/$evId", $order);
+preg_match('/([A-Z0-9]{4}-[A-Z0-9]{4})/', $r['body'], $m);
+check('rezerwacja biletów z kodem', $r['code'] === 200 && !empty($m[1]) && str_contains($r['body'], 'Dane do przelewu'));
+$code = $m[1] ?? '';
+$sid = (int) $pdo->query("SELECT id FROM submissions WHERE form = 'wydarzenie' ORDER BY id DESC LIMIT 1")->fetchColumn();
+check('panel: bilety i wyszukiwanie kodu', str_contains(req('GET', "/panel/bilety?q=$code")['body'], 'Ewa'));
+$t = csrf('/panel/bilety');
+req('POST', '/panel/bilety', ['_csrf' => $t, 'id' => $sid, 'do' => 'paid']);
+req('POST', '/panel/bilety', ['_csrf' => $t, 'id' => $sid, 'do' => 'enter']);
+$st = $pdo->query("SELECT status, data FROM submissions WHERE id = $sid")->fetch(PDO::FETCH_ASSOC);
+check('opłacenie i wejście', $st['status'] === 'accepted' && str_contains($st['data'], 'entered_at'));
+check('status biletu na stronie', str_contains(req('GET', "/wydarzenia/$evId?bilet=$code")['body'], 'Bilet opłacony'));
+check('powiadomienie Tpay bez podpisu odrzucone', req('POST', '/tpay/powiadomienie', ['tr_crc' => "S$sid", 'tr_status' => 'TRUE'])['code'] === 400);
+
+// Transmisja jako pierwszy slajd strony głównej i BLIK na Wesprzyj
+$pdo->exec("INSERT INTO settings (`key`, value) VALUES ('home_live_from', '\"2020-01-01 00:00:00\"'), ('home_live_to', '\"2099-01-01 00:00:00\"') ON DUPLICATE KEY UPDATE value = VALUES(value)");
+check('slajd z transmisją na stronie głównej', str_contains(req('GET', '/')['body'], 'hero-live'));
+$pdo->exec("UPDATE settings SET value = '\"2020-01-02 00:00:00\"' WHERE `key` = 'home_live_to'");
+check('po terminie wraca slider', !str_contains(req('GET', '/')['body'], 'hero-live'));
+check('BLIK na telefon na Wesprzyj', str_contains(req('GET', '/wesprzyj')['body'], '510 370 000'));
+
 // Zdjęcia
 $img = imagecreatetruecolor(3000, 2000);
 imagefill($img, 0, 0, imagecolorallocate($img, 0, 80, 200));

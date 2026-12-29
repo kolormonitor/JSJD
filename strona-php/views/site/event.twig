@@ -1,0 +1,108 @@
+{% extends "site/mk.twig" %}
+{% import "mk/ui.twig" as ui %}
+{% block mkstyle %}<style>
+.ev-in{height:50px;border:1px solid #C5D5EA;padding:0 14px;font:inherit;background:#FFFFFF;box-sizing:border-box;width:100%}
+.ev-l{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.ev-err{color:#B42318;font-weight:600;font-size:14px}
+.ev-h{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:0}
+.ev-body p,.ev-body li{font-size:17px;line-height:1.7;color:#24324F}
+.ev-body a{color:#0050C8;font-weight:600}
+.ev-slot{display:flex;flex-direction:column;gap:12px;border:1px solid #DCE6F2;padding:18px 20px;background:#FFFFFF}
+.ev-slot.is-off{opacity:.55}
+.ev-pick{display:flex;gap:10px;align-items:center;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:24px}
+.ev-t{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border-top:1px solid #EEF2F8;padding-top:10px}
+.ev-t input{width:84px}
+</style>{% endblock %}
+{% block page %}
+{% set img = ui.src(e, 'lg', '')|trim %}
+{% set where = ((e.place ?: '') ~ (e.place and e.city ? ', ' : '') ~ (e.city ?: '')) %}
+{% set multi = slots|length > 1 %}
+<section style="position: relative; overflow: hidden; background: #07071A; color: #FFFFFF; padding: 192px 32px 64px">
+<img src="{{ img ?: '/static/mk/dron-tlum-czerwony.jpg' }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,35,105,0.6)"></div>
+<div style="position: relative; z-index: 1; max-width: 1360px; margin: 0 auto">
+<p style="margin: 0"><a href="{{ url('/wydarzenia') }}" style="color: #BFEAFA; text-decoration: none; font-weight: 700">← Wszystkie wydarzenia</a></p>
+<h1 class="ev-h" style="margin: 16px 0 20px; font-size: clamp(48px, 7vw, 104px); line-height: 0.9">{{ e.title | pick(lang) }}</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #E3E8FF; font-weight: 700">{{ e.starts_at | fdate(lang) }}{% if not multi and (e.starts_at | time) != '00:00' %} · {{ t('events.at') }} {{ e.starts_at | time }}{% endif %}{% if where %} · {{ where }}{% endif %}</p>
+{% if multi %}<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px">{% for s in slots %}<span style="background: #45B8E2; color: #0B1B3F; padding: 10px 16px; font-weight: 800">{{ s.label ? s.label ~ ' · ' : '' }}{{ t('events.at') }} {{ s.time }}</span>{% endfor %}</div>{% endif %}
+</div>
+</section>
+
+<section style="padding: 64px 32px 96px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div class="ev-body" style="flex: 999 1 560px; min-width: 0">
+{% if e.description | pick(lang) %}{{ e.description | pick(lang) | raw }}{% else %}<p>Szczegóły wkrótce.</p>{% endif %}
+</div>
+<aside style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #EEF6FB; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h2 class="ev-h" style="margin: 0 0 4px; font-size: 25px">{{ past ? 'Wydarzenie minęło' : 'Informacje' }}</h2>
+<p style="margin: 0; color: #4A5878"><b style="color: #0B1B3F">Kiedy:</b> {{ e.starts_at | fdate(lang) }}{% for s in slots %}{% if s.time %}<br>{{ s.label ? s.label ~ ': ' : '' }}{{ s.time }}{% endif %}{% endfor %}</p>
+{% if where %}<p style="margin: 0; color: #4A5878"><b style="color: #0B1B3F">Gdzie:</b> {{ where }} · <a href="https://www.google.com/maps/search/?api=1&amp;query={{ where|url_encode }}" target="_blank" rel="noopener">{{ t('events.map') }}</a></p>{% endif %}
+<p style="margin: 0; color: #4A5878"><b style="color: #0B1B3F">Wstęp:</b> {{ t('events.' ~ (e.admission ?: 'free')) }}</p>
+{% for s in slots %}{% for tk in s.tickets %}{% if loop.first %}<p style="margin: 6px 0 0; font-weight: 800">{{ multi ? (s.label ?: s.time) : 'Bilety' }}</p>{% endif %}<p style="margin: 0; display: flex; justify-content: space-between; gap: 12px; color: #4A5878"><span>{{ tk.label }}</span><b style="color: #0B1B3F; white-space: nowrap">{{ tk.price ? tk.price | money : 'bezpłatny' }}</b></p>{% endfor %}{% endfor %}
+{% if e.link and not regOpen and not past %}<a href="{{ e.link }}" style="display: block; text-align: center; background: #0050C8; color: #FFFFFF; text-decoration: none; font-weight: 800; padding: 14px; margin-top: 8px">{{ e.admission == 'tickets' ? 'Kup bilet' : (e.admission == 'registration' ? 'Zarejestruj się' : 'Więcej informacji') }} →</a>{% endif %}
+{% if regOpen %}<a href="#zapisy" style="display: block; text-align: center; background: #0050C8; color: #FFFFFF; text-decoration: none; font-weight: 800; padding: 14px; margin-top: 8px">{{ slots|first.tickets ? 'Zarezerwuj bilety' : 'Zapisz się' }} →</a>{% endif %}
+</div>
+</aside>
+</div>
+</section>
+
+{% if regOpen or sent is defined or ticket is defined %}
+<section id="zapisy" style="background: #EEF6FB; padding: 64px 32px 96px">
+<div style="max-width: 960px; margin: 0 auto">
+{% if ticket is defined %}
+<div role="status" style="background: #FFFFFF; border-left: 4px solid {{ ticket.paid ? '#45B8E2' : '#F2B705' }}; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="ev-h" style="margin: 0; font-size: 44px">{{ ticket.paid ? 'Bilet opłacony' : (ticket.cancelled ? 'Rezerwacja anulowana' : (ticket.failed ? 'Płatność nie powiodła się' : (ticket.transfer ? 'Czekamy na przelew' : 'Czekamy na potwierdzenie płatności'))) }}</h2>
+<p style="margin: 0; font-size: 17px">{{ ticket.when }}<br>{{ ticket.lines }}</p>
+<p style="margin: 0; font-size: 17px">Kod biletu: <b class="ev-h" style="font-size: 30px; letter-spacing: 0.08em">{{ ticket.code }}</b></p>
+{% if ticket.transfer and not ticket.paid and not ticket.cancelled %}<div style="background: #EEF6FB; padding: 18px 20px"><p style="margin: 0">{{ settings.bank_account }}<br>Tytuł: Bilet {{ ticket.code }}<br>Kwota: <b>{{ ticket.total | money }}</b></p></div>{% endif %}
+<p style="margin: 0; color: #4A5878">{{ ticket.paid ? 'Bilet wysłaliśmy e-mailem. Pokaż kod przy wejściu.' : (ticket.failed ? 'Możesz zarezerwować bilety jeszcze raz poniżej.' : (ticket.transfer ? 'Dane do przelewu wysłaliśmy e-mailem. Bilet będzie ważny po zaksięgowaniu wpłaty.' : 'Gdy Tpay potwierdzi wpłatę, wyślemy bilet e-mailem. Zwykle trwa to kilka minut, odśwież stronę.')) }}</p>
+</div>
+{% if ticket.failed and regOpen %}<div style="height: 32px"></div>{% endif %}
+{% endif %}
+{% if sent is defined %}
+<div role="status" style="background: #FFFFFF; border-left: 4px solid #45B8E2; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="ev-h" style="margin: 0; font-size: 44px">Dziękujemy!</h2>
+{% if sent.code %}
+<p style="margin: 0; font-size: 17px">{{ sent.total ? 'Rezerwacja przyjęta. Bilety będą ważne po zaksięgowaniu wpłaty.' : 'Zapis przyjęty. Pokaż kod przy wejściu.' }} Potwierdzenie wysłaliśmy e-mailem.</p>
+<p style="margin: 0; font-size: 17px">{{ sent.when }}<br>{{ sent.lines | join(', ') }}</p>
+<p style="margin: 0; font-size: 17px">Kod zgłoszenia: <b class="ev-h" style="font-size: 30px; letter-spacing: 0.08em">{{ sent.code }}</b></p>
+{% if sent.total %}<div style="background: #EEF6FB; padding: 18px 20px"><p style="margin: 0 0 6px; font-weight: 800">Dane do przelewu</p><p style="margin: 0">{{ settings.bank_account }}<br>Tytuł: Bilet {{ sent.code }}<br>Kwota: <b>{{ sent.total | money }}</b></p></div>{% endif %}
+{% endif %}
+</div>
+{% elseif regOpen and (ticket is not defined or ticket.failed) %}
+<h2 class="ev-h" style="margin: 0 0 8px; font-size: 56px; line-height: 0.95">{{ slots|first.tickets ? 'Rezerwacja biletów' : 'Zapisy' }}</h2>
+<p style="margin: 0 0 28px; color: #4A5878; font-size: 17px">{% if multi %}Wybierz godzinę{{ slots|first.tickets ? ' i liczbę biletów' : '' }}. {% endif %}Liczba miejsc jest ograniczona. W jednym zgłoszeniu najwyżej {{ maxPer }} {{ slots|first.tickets ? 'biletów' : 'osób' }}.</p>
+<form method="post" action="{{ url(path(e)) }}#zapisy" novalidate style="display: flex; flex-direction: column; gap: 18px">
+<input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="started_at" value="{{ startedAt }}">
+<div class="hp" aria-hidden="true" style="position: absolute; left: -9999px"><label>Strona www <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+{% if errors|length %}<p role="alert" style="margin: 0; padding: 12px 16px; background: #FDECEC; color: #B42318; font-weight: 700">{{ errors.slot ?? t('form.fix') }}</p>{% endif %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+{% for s in slots %}
+{% set full = s.free is not null and s.free <= 0 %}
+<div class="ev-slot{% if full %} is-off{% endif %}">
+<label class="ev-pick"><input type="radio" name="slot" value="{{ s.key }}"{% if (values.slot ?? (slots|length == 1 ? s.key : '')) == s.key %} checked{% endif %}{% if full %} disabled{% endif %}>{{ s.label ?: (e.title | pick(lang)) }}{% if s.time %} · {{ s.time }}{% endif %}</label>
+{% if full %}<span style="font-weight: 700; color: #B42318">Brak wolnych miejsc</span>{% elseif s.free is not null and s.free <= 20 %}<span style="font-weight: 700; color: #4A5878">Wolnych miejsc: {{ s.free }}</span>{% endif %}
+{% for tk in s.tickets %}
+{% set tfull = tk.free is not null and tk.free <= 0 %}
+<label class="ev-t"><span><b>{{ tk.label }}</b><br><span style="color: #4A5878">{{ tk.price ? tk.price | money : 'bezpłatny' }}{% if tfull %} · wyprzedane{% endif %}</span></span><input class="ev-in" type="number" min="0" max="{{ tk.free ?? maxPer }}" name="qty[{{ tk.key }}]" value="{{ values.qty[tk.key] ?? 0 }}"{% if tfull %} disabled{% endif %} aria-label="{{ tk.label }}: liczba biletów"></label>
+{% endfor %}
+</div>
+{% endfor %}
+</div>
+{% if not slots|first.tickets %}<label class="ev-l" style="max-width: 220px">Liczba osób<input class="ev-in" type="number" name="people" min="1" max="{{ maxPer }}" value="{{ values.people ?? 1 }}"></label>{% endif %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label class="ev-l">Imię<input class="ev-in" name="first_name" required autocomplete="given-name" value="{{ values.first_name }}">{% if errors.first_name %}<span class="ev-err">{{ errors.first_name }}</span>{% endif %}</label>
+<label class="ev-l">Nazwisko<input class="ev-in" name="last_name" required autocomplete="family-name" value="{{ values.last_name }}">{% if errors.last_name %}<span class="ev-err">{{ errors.last_name }}</span>{% endif %}</label>
+<label class="ev-l">E-mail<input class="ev-in" name="email" type="email" required autocomplete="email" value="{{ values.email }}">{% if errors.email %}<span class="ev-err">{{ errors.email }}</span>{% endif %}</label>
+<label class="ev-l">Telefon<input class="ev-in" name="phone" type="tel" required autocomplete="tel" value="{{ values.phone }}">{% if errors.phone %}<span class="ev-err">{{ errors.phone }}</span>{% endif %}</label>
+</div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #4A5878"><input type="checkbox" name="consent" value="1"{% if values.consent ?? false %} checked{% endif %} style="margin-top: 3px">Zgadzam się na przetwarzanie moich danych przez Fundację Jednego Serca Jednego Ducha w celu obsługi zgłoszenia na to wydarzenie.</label>{% if errors.consent %}<span class="ev-err">{{ errors.consent }}</span>{% endif %}
+<button type="submit" class="ev-h" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; align-self: flex-start; height: 56px; padding: 0 32px; border: 0; background: #0050C8; color: #FFFFFF; font-size: 22px; cursor: pointer">{{ slots|first.tickets ? (tpay ? 'Przejdź do płatności' : 'Zarezerwuj bilety') : 'Zapisz się' }}</button>
+{% if slots|first.tickets %}<p style="margin: 0; color: #4A5878; font-size: 14px">{{ tpay ? 'Po wysłaniu przejdziesz do płatności Tpay (BLIK, przelew online, karta). Bilet z kodem wyślemy e-mailem zaraz po opłaceniu.' : 'Po wysłaniu dostaniesz e-mail z kodem i danymi do przelewu. Bilety są ważne po zaksięgowaniu wpłaty.' }}</p>{% endif %}
+</form>
+{% endif %}
+</div>
+</section>
+{% endif %}
+{% endblock %}

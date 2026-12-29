@@ -1,0 +1,55 @@
+{% extends "panel/layout.twig" %}
+{% from "panel/macros.twig" import header %}
+{% macro act(r, doo, label, primary, back) %}<form method="post" action="/panel/bilety" style="display:inline"><input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="id" value="{{ r.id }}"><input type="hidden" name="do" value="{{ doo }}"><input type="hidden" name="back" value="{{ back }}"><button class="pn-btn{{ primary ? ' pn-btn-primary' : '' }}" type="submit"{% if doo == 'cancel' %} onclick="return confirm('Anulować to zgłoszenie? Miejsca wrócą do puli.')"{% endif %}>{{ label }}</button></form>{% endmacro %}
+{% import _self as m %}
+{% block main %}
+{% set back = '/panel/bilety?' ~ (query|url_encode) %}
+{{ header('Zgłoszenia i wsparcie', 'Bilety i zapisy', 'Sprzedaż biletów i zapisy na wydarzenia. Przy wejściu wpisz kod z biletu i kliknij „Wpuść”.') }}
+<div class="pn-card" style="margin-bottom:16px">
+  <p style="margin:0">{% if tpay %}Płatności: <b>Tpay{{ sandbox ? ' (tryb testowy, bez prawdziwych pieniędzy)' : '' }}</b>.{% else %}Płatności online wyłączone: kupujący dostają dane do przelewu, a wpłatę zaznaczasz tutaj przyciskiem „Opłacone”.{% endif %} Bilety i zapisy włącza się w edycji wydarzenia (pole „Zapisy i rezerwacja biletów przez tę stronę”).</p>
+</div>
+<form class="pn-filters" method="get">
+  <select class="pn-in" name="wydarzenie" data-autosubmit>{% for e in events %}<option value="{{ e.id }}"{% if event and event.id == e.id %} selected{% endif %}>{{ e.title | pick('pl') }} · {{ e.starts_at | fdate('pl', { short: true }) }}{{ e.registration ? '' : ' (zapisy wyłączone)' }}</option>{% endfor %}</select>
+  <input class="pn-in" type="search" name="q" value="{{ query.q }}" placeholder="Kod biletu (np. ABCD-1234) albo nazwisko" autofocus>
+  <button class="pn-btn" type="submit">Szukaj</button>
+</form>
+{% if query.q and not found and not rows %}<div class="pn-card"><p style="margin:0;color:#B42318;font-weight:700">Nie znaleziono biletu o kodzie „{{ query.q }}”.</p></div>{% endif %}
+{% if found %}
+<div class="pn-card" style="margin-bottom:16px;border-left:6px solid {{ found.status == 'accepted' ? (found.d.entered_at ?? false ? '#F2B705' : '#1E9E5A') : '#B42318' }}">
+  <p class="pn-box-title">Bilet {{ found.d.code }}</p>
+  <p style="font-size:20px;margin:4px 0"><b>{{ found.first_name }} {{ found.last_name }}</b> · {{ found.label }}{% if found.d.entered_at ?? false %} · <b>już wpuszczony {{ found.d.entered_at | fdate('pl', { short: true }) }} {{ found.d.entered_at | time }}</b>{% endif %}</p>
+  <p style="margin:0 0 10px">{{ found.d.slot }}<br>{{ found.d.tickets }} ({{ found.d.people }} os.)</p>
+  {% if found.status == 'accepted' and not (found.d.entered_at ?? false) %}{{ m.act(found, 'enter', 'Wpuść', true, back) }}{% endif %}
+  {% if found.status == 'new' %}{{ m.act(found, 'paid', 'Opłacone', true, back) }}{% endif %}
+</div>
+{% endif %}
+{% if event %}
+<div class="pn-card" style="margin-bottom:16px">
+  <p class="pn-box-title">{{ event.title | pick('pl') }} · <a href="{{ path(event) }}" target="_blank">strona wydarzenia</a></p>
+  <table class="pn-tbl">
+    <thead><tr><th>Godzina</th><th>Bilet</th><th>Cena</th><th>Zajęte</th><th>Pula</th><th>Wolne</th></tr></thead>
+    <tbody>{% for s in slots %}{% if s.tickets %}{% for t in s.tickets %}<tr><td>{{ s.label ?: s.time }}</td><td>{{ t.label }}</td><td>{{ t.price | money }}</td><td>{{ t.taken }}</td><td>{{ t.pool ?? '—' }}</td><td><b>{{ t.free ?? '—' }}</b></td></tr>{% endfor %}{% else %}<tr><td>{{ s.label ?: s.time }}</td><td>zapis</td><td>—</td><td>{{ s.taken }}</td><td>{{ s.limit ?? '—' }}</td><td><b>{{ s.free ?? '—' }}</b></td></tr>{% endif %}{% endfor %}</tbody>
+  </table>
+  <p class="pn-hint">Zajęte liczą też zgłoszenia czekające na wpłatę. Anulowanie zwalnia miejsca. Opłacone razem: <b>{{ paidSum | money }}</b>.</p>
+</div>
+<div class="pn-card">
+  <table class="pn-tbl">
+    <thead><tr><th>Kod</th><th>Data</th><th>Osoba</th><th>Godzina i bilety</th><th>Kwota</th><th>Status</th><th></th></tr></thead>
+    <tbody>{% for r in rows %}<tr>
+      <td><b>{{ r.d.code }}</b></td><td>{{ r.created_at | fdate('pl', { short: true }) }}</td>
+      <td>{{ r.first_name }} {{ r.last_name }}<br><span class="pn-hint">{{ r.email }} · {{ r.d.phone ?? '' }}</span></td>
+      <td>{{ r.d.slot }}<br><span class="pn-hint">{{ r.d.tickets }}</span></td>
+      <td>{{ (r.d.total ?? 0) ? r.d.total | money : '—' }}</td>
+      <td>{{ r.label }}{% if r.d.entered_at ?? false %}<br><span class="pn-hint">wpuszczony {{ r.d.entered_at | time }}</span>{% endif %}</td>
+      <td style="white-space:nowrap">
+        {% if r.status == 'new' %}{{ m.act(r, 'paid', 'Opłacone', true, back) }}{% endif %}
+        {% if r.status == 'accepted' %}{% if r.d.entered_at ?? false %}{{ m.act(r, 'unenter', 'Cofnij wejście', false, back) }}{% else %}{{ m.act(r, 'enter', 'Wpuść', true, back) }}{% endif %} {{ m.act(r, 'resend', 'Wyślij bilet', false, back) }}{% endif %}
+        {% if r.status != 'rejected' %}{{ m.act(r, 'cancel', 'Anuluj', false, back) }}{% endif %}
+      </td>
+    </tr>{% else %}<tr><td colspan="7" class="pn-hint">Brak zgłoszeń.</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% else %}
+<div class="pn-card"><p style="margin:0">Żadne wydarzenie nie ma jeszcze biletów ani zapisów. Dodaj je w edycji wydarzenia.</p></div>
+{% endif %}
+{% endblock %}

@@ -52,6 +52,10 @@ final class App
             return;
         }
         Migrator::ensure();
+        if ($req->method === 'POST' && $req->fullPath === Tpay::NOTIFY_PATH) {
+            Events::tpayNotification();
+            return;
+        }
         self::startSession($req);
 
         // Ochrona formularzy (CSRF) dla wszystkich POST.

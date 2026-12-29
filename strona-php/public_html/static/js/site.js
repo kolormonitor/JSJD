@@ -19,7 +19,11 @@
       idx = (i + slides.length) % slides.length;
       slides.forEach(function (s, j) { s.classList.toggle('is-on', j === idx); s.style.opacity = j === idx ? 1 : 0; });
       dots.forEach(function (d, j) { d.classList.toggle('is-on', j === idx); });
-      clearInterval(timer); timer = setInterval(function () { show(idx + 1); }, 7000);
+      clearInterval(timer);
+      // Slajd z transmisją: bez automatycznego przewijania, a po przejściu dalej pauza filmu.
+      var f = document.querySelector('.hero-live iframe');
+      if (f && !slides[idx].classList.contains('hero-live')) { try { f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', '*'); } catch (e) {} }
+      if (!document.querySelector('.hero-live')) timer = setInterval(function () { show(idx + 1); }, 7000);
     };
     dots.forEach(function (d, j) { d.addEventListener('click', function () { show(j); }); });
     var prev = document.querySelector('.hero-prev'), next = document.querySelector('.hero-next');
@@ -110,7 +114,8 @@
   var btns = document.querySelectorAll('[data-mk-amt]');
   if (!btns.length) return;
   var out = document.querySelector('[data-mk-amt-out]'), custom = document.querySelector('[data-mk-custom]'), inp = document.querySelector('[data-mk-amt-in]');
-  function show(v) { if (out) out.innerHTML = v ? '&nbsp;' + v + ' zł&nbsp;' : '&nbsp;'; }
+  var val = document.querySelector('[data-mk-amt-val]');
+  function show(v) { if (out) out.innerHTML = v ? '&nbsp;' + v + ' zł&nbsp;' : '&nbsp;'; if (val) val.value = v || ''; }
   [].forEach.call(btns, function (b) {
     b.addEventListener('click', function () {
       [].forEach.call(btns, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });

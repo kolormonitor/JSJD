@@ -24,15 +24,28 @@
 
 <section style="background: #EEF6FB; padding: 88px 32px">
 <div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
-<div style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; padding: 36px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 10px 30px rgba(0,60,140,0.1)">
+<div id="darowizna" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; padding: 36px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 10px 30px rgba(0,60,140,0.1)">
+{% if donated ?? false %}<p role="status" style="margin: 0; padding: 16px 20px; background: #EEF6FB; border-left: 4px solid #45B8E2; font-weight: 700">{{ donated == 'ok' ? 'Dziękujemy za darowiznę! Potwierdzenie wyślemy e-mailem, gdy Tpay zaksięguje wpłatę.' : 'Płatność nie została dokończona. Możesz spróbować ponownie albo wpłacić przelewem.' }}</p>{% endif %}
 <p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; margin: 0; color: #45B8E2">Szybka darowizna online</p>
 <h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 56px; line-height: 0.9">Wybierz kwotę</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px">
 {% for a in amounts %}<button type="button" class="mk-amt" data-mk-amt="{{ a }}" aria-pressed="{{ loop.index == 4 ? 'true' : 'false' }}" style="height: 60px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 24px">{{ a }} zł</button>{% endfor %}<button type="button" class="mk-amt" data-mk-amt="" aria-pressed="false" style="height: 60px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 24px">Inna</button>
 </div>
 <label for="kwota" data-mk-custom hidden style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Twoja kwota (zł)<input id="kwota" data-mk-amt-in type="number" min="5" style="height: 52px; border: 1px solid #C5D5EA; padding: 0 14px; font: inherit; font-size: 18px"></label>
+{% if tpay %}
+<form method="post" action="{{ url('/wesprzyj') }}" data-mk-donate style="display: flex; flex-direction: column; gap: 14px">
+<input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="amount" value="{{ amounts[3] ?? 100 }}" data-mk-amt-val>
+{% if donateError ?? false %}<p role="alert" style="margin: 0; padding: 12px 16px; background: #FDECEC; color: #B42318; font-weight: 700">{{ donateError }}</p>{% endif %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">E-mail (do potwierdzenia)<input name="email" type="email" required autocomplete="email" style="height: 52px; border: 1px solid #C5D5EA; padding: 0 14px; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Imię i nazwisko (opcjonalnie)<input name="name" autocomplete="name" style="height: 52px; border: 1px solid #C5D5EA; padding: 0 14px; font: inherit"></label>
+</div>
+<button type="submit" style="display: flex; align-items: center; justify-content: center; height: 62px; border: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 26px; cursor: pointer">Wpłać <span data-mk-amt-out>&nbsp;{{ amounts[3] ?? 100 }} zł&nbsp;</span> online</button>
+</form>
+<p style="margin: 0; font-size: 14px; color: #4A5878; text-align: center">BLIK, szybki przelew lub karta przez Tpay. Możesz też wpłacić tradycyjnym przelewem.</p>
+{% else %}
 <a href="#przelew" style="display: flex; align-items: center; justify-content: center; text-decoration: none; height: 62px; border: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 26px">Wpłać <span data-mk-amt-out>&nbsp;{{ amounts[3] ?? 100 }} zł&nbsp;</span> przelewem</a>
-<p style="margin: 0; font-size: 14px; color: #4A5878; text-align: center">{{ settings.donation_online_note ?: "Płatności online (BLIK, karta) uruchomimy wkrótce. Do tego czasu prosimy o przelew na konto Fundacji." }}</p>
+<p style="margin: 0; font-size: 14px; color: #4A5878; text-align: center">{{ settings.donation_online_note ?: "Płatności online (BLIK, karta) uruchomimy wkrótce. Do tego czasu prosimy o przelew na konto Fundacji." }}</p>{% endif %}
 </div>
 <aside style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
 <div id="przelew" style="background: #0050C8; color: #FFFFFF; padding: 28px">
@@ -40,6 +53,11 @@
 <p style="margin: 0; line-height: 1.7">{{ settings.foundation_name ?: "Fundacja Jednego Serca Jednego Ducha" }}<br>{{ settings.address ?: "ul. Witolda 11A, 35-302 Rzeszów" }}<br><strong style="font-size: 18px">{{ settings.bank_account ?: "21 1240 1792 1111 0010 7686 8350" }}</strong><br>PEKAO S.A. · SWIFT: PKOPPLPW<br>Tytuł: {{ settings.transfer_title ?: "Darowizna na cele statutowe" }}</p>
 <button type="button" data-copy="{{ (settings.bank_account ?: '21 1240 1792 1111 0010 7686 8350')|replace({' ': ''}) }}" style="margin-top: 16px; height: 44px; padding: 0 18px; border: 2px solid #FFFFFF; background: transparent; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">Kopiuj numer konta</button>
 </div>
+{% if settings.blik_phone %}<div id="blik" style="background: #FFFFFF; color: #0B1B3F; padding: 28px; box-shadow: 0 10px 30px rgba(0,60,140,0.08)">
+<p style="margin: 0 0 10px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px">BLIK na telefon</p>
+<p style="margin: 0; line-height: 1.7">W aplikacji banku wybierz przelew na telefon BLIK i wpisz numer:<br><strong style="font-size: 22px">{{ settings.blik_phone }}</strong><br>Tytuł: {{ settings.blik_title ?: 'Darowizna na cele statutowe' }}</p>
+<button type="button" data-copy="{{ settings.blik_phone|replace({' ': ''}) }}" style="margin-top: 16px; height: 44px; padding: 0 18px; border: 2px solid #0050C8; background: transparent; color: #0050C8; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">Kopiuj numer</button>
+</div>{% endif %}
 <div id="podatek" style="background: #45B8E2; color: #0B1B3F; padding: 28px">
 <p style="margin: 0 0 10px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px">Przekaż 1,5% podatku</p>
 <p style="margin: 0; line-height: 1.6">W PIT-37 w polach 147–148 wpisz <strong>KRS {{ settings.krs ?: "0000701950" }}</strong>. To nic nie kosztuje.</p>

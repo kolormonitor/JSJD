@@ -12,6 +12,7 @@ use Jsjd\Mail;
 use Jsjd\Media;
 use Jsjd\RateLimit;
 use Jsjd\Settings;
+use Jsjd\Tpay;
 use Jsjd\Util;
 
 /** Sklep: lista, produkt, koszyk, zamówienie z płatnością przelewem. */
@@ -239,7 +240,7 @@ final class ShopController extends Controller
             'number' => 'T' . substr($token, 0, 10), 'token' => $token, 'status' => 'new',
             'name' => $v['name'], 'email' => $v['email'], 'phone' => $v['phone'], 'street' => $v['street'], 'zip' => $v['zip'], 'city' => $v['city'], 'country' => $v['country'] ?: 'Polska',
             'shipping' => $option['name'], 'shipping_cost' => $ship, 'items_total' => $view['itemsTotal'], 'total' => $view['itemsTotal'] + $ship,
-            'payment' => 'przelew', 'notes' => $v['notes'], 'lang' => $this->req->lang,
+            'payment' => Tpay::enabled() ? 'tpay' : 'przelew', 'notes' => $v['notes'], 'lang' => $this->req->lang,
         ];
         $orderId = Db::transaction(function () use (&$order, $view) {
             $id = Db::insert('orders', $order);
@@ -261,9 +262,21 @@ final class ShopController extends Controller
         $summary = "$lines\n" . $this->t('checkout.shipping') . ": {$option['name']} " . Util::money($ship) . "\n" . $this->t('cart.total') . ': ' . Util::money($order['total']);
         Mail::send((string) (($s['shop_notify_email'] ?? '') ?: $s['notify_email']), "[JSJD sklep] Zamówienie #{$order['number']} · " . Util::money($order['total']),
             "$summary\n\n{$v['name']}\n{$v['email']} · {$v['phone']}\n{$v['street']} {$v['zip']} {$v['city']}\n{$v['notes']}\n\nPanel: " . Env::siteUrl() . "/panel/zamowienia/$orderId", $v['email']);
+        $back = $this->url('/zamowienie/' . $order['number']) . '?t=' . $token;
+        if ($order['payment'] === 'tpay') {
+            Mail::send($v['email'], $this->t('checkout.mailSubject', ['number' => $order['number']]),
+                $this->t('checkout.mailBody', ['number' => $order['number']]) . "\n\n$summary\n\nPłatność: Tpay. Jeśli płatność się nie udała, zapłać przelewem:\n{$s['bank_account']}\n" . $this->t('checkout.transferTitle') . ': ' . $this->t('checkout.order') . " {$order['number']}\n\n{$s['foundation_name']}");
+            try {
+                $tr = Tpay::create((int) $order['total'], 'Zamówienie ' . $order['number'] . ' · sklep JSJD', 'O' . $orderId, $v['email'], $v['name'], Env::siteUrl() . $back, $this->req->lang);
+                return $this->redirect((string) $tr['transactionPaymentUrl']);
+            } catch (\Throwable $ex) {
+                error_log((string) $ex);
+                return $this->redirect($back . '&platnosc=blad');
+            }
+        }
         Mail::send($v['email'], $this->t('checkout.mailSubject', ['number' => $order['number']]),
             $this->t('checkout.mailBody', ['number' => $order['number']]) . "\n\n$summary\n\n" . $this->t('checkout.transfer') . "\n{$s['bank_account']}\n" . $this->t('checkout.transferTitle') . ': ' . $this->t('checkout.order') . " {$order['number']}\n\n{$s['foundation_name']}");
-        return $this->redirect($this->url('/zamowienie/' . $order['number']) . '?t=' . $token);
+        return $this->redirect($back);
     }
 
     protected function thanks(string $number): bool
@@ -273,6 +286,6 @@ final class ShopController extends Controller
             return false;
         }
         $items = Db::all('SELECT * FROM order_items WHERE order_id = ?', [$order['id']]);
-        return $this->render('site/order.twig', ['order' => $order, 'items' => $items, 'title' => $this->t('checkout.order') . ' ' . $order['number']]);
+        return $this->render('site/order.twig', ['order' => $order, 'items' => $items, 'payFailed' => $this->req->q('platnosc') === 'blad', 'title' => $this->t('checkout.order') . ' ' . $order['number']]);
     }
 }
