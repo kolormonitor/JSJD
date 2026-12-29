@@ -5,7 +5,7 @@
 .jsjd-track{display:inline-flex;animation:jsjd-marquee 60s linear infinite}
 .jsjd-slide{transition:opacity 1.2s ease}
 .hero-slide{pointer-events:none}.hero-slide.is-on{pointer-events:auto}
-@media (max-width: 980px){.hl-grid{grid-template-columns:minmax(0,1fr) !important;padding:28px 24px 0 !important}.hero-live{padding-top:68px !important}.hl-vid{max-height:none !important;min-height:0 !important;max-width:none !important}}
+@media (max-width: 980px){.hl-grid{grid-template-columns:minmax(0,1fr) !important;padding:28px 24px 0 !important}.hero-live{padding-top:68px !important}.hl-belt{padding-left:24px !important;padding-right:24px !important}.hl-vid{max-height:none !important;min-height:0 !important;max-width:none !important}}
 @media (max-width: 760px){.jsjd-belt{display:grid !important;width:100% !important;gap:8px !important;padding:10px !important}.jsjd-belt-btns{grid-template-columns:repeat(2,1fr) !important}.jsjd-belt-btns.has-stream{grid-template-columns:repeat(3,1fr) !important}.jsjd-belt-btns.is-one{grid-template-columns:1fr !important}.jsjd-belt-btns.is-one.has-stream{grid-template-columns:repeat(2,1fr) !important}.jsjd-belt-btns a{justify-content:center !important;padding:0 6px !important;font-size:18px !important;white-space:nowrap}.jsjd-belt-count{grid-template-columns:repeat(4,1fr) !important}.jsjd-cnt{min-width:0 !important}}
 @media (max-width: 760px){.jsjd-arrow{display:none !important}.jsjd-yt-big{grid-column:auto !important;grid-row:auto !important}}
 @media (max-width: 520px){.mk-albums{grid-template-columns:1fr !important}.mk-album-txt{padding-left:0 !important}}
@@ -40,7 +40,7 @@
 <button type="button" class="jsjd-arrow hero-next" aria-label="Następne zdjęcie" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); background: rgba(0,80,200,0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; right: 24px">›</button>
 {% endif %}
 <div style="position: relative; width: 100%; z-index: 2; pointer-events: none">
-<div style="pointer-events: auto; max-width: 1360px; margin: 0 auto; padding: 40px 32px 36px; box-sizing: border-box">
+<div class="{{ homeLive ? 'hl-belt' : '' }}" style="pointer-events: auto; max-width: 1360px; margin: 0 auto; padding: 40px {{ homeLive ? '96px' : '32px' }} 36px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-end; justify-content: space-between">
 <div class="jsjd-belt jsjd-belt-btns{% if live %} has-stream{% endif %}{% if homeLive and homeLive.link %} is-one{% endif %}" style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; background: linear-gradient(180deg, rgba(0,80,200,0.82) 0%, rgba(0,80,200,0.62) 100%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.22); padding: 12px; min-height: 78px; box-sizing: border-box">
 {% if homeLive and homeLive.link %}<a href="{{ homeLive.link starts with '/' ? url(homeLive.link) : homeLive.link }}" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; display: inline-flex; align-items: center; height: 54px; box-sizing: border-box; padding: 0 26px; background: #45B8E2; color: #0B1B3F">Rejestracja i bilety</a>
