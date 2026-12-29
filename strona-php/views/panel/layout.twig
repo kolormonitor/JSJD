@@ -9,13 +9,14 @@
 <link rel="icon" href="/static/img/logo-kolo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 {% block head %}{% endblock %}
-<link rel="stylesheet" href="/static/css/panel.css?v=3">
+<link rel="stylesheet" href="/static/css/panel.css?v=4">
 </head>
 <body>
 {% if user %}
 <div class="pn-wrap">
   <aside class="pn-side">
     <a class="pn-brand" href="/panel"><img src="/static/img/logo-kolo.jpg" alt=""><span>Panel JSJD</span></a>
+    <a class="pn-brand pn-brand-site" href="/" target="_blank" rel="noopener" title="Otwórz stronę w nowej karcie"><span class="pn-brand-ico" aria-hidden="true">↗</span><span>Strona</span></a>
     <button type="button" class="pn-burger" aria-expanded="false" aria-controls="pn-nav">Menu</button>
     <nav class="pn-nav" id="pn-nav">
       {% for n in nav %}

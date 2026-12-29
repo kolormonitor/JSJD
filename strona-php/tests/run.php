@@ -96,6 +96,7 @@ $t = csrf('/panel/logowanie');
 check('złe hasło nie loguje', req('POST', '/panel/logowanie', ['_csrf' => $t, 'email' => 'admin@example.com', 'password' => 'zle-haslo-123'])['code'] === 401);
 $r = req('POST', '/panel/logowanie', ['_csrf' => $t, 'email' => 'admin@example.com', 'password' => 'bardzo-dlugie-haslo']);
 check('logowanie działa', $r['code'] === 303 && str_ends_with($r['location'], '/panel'));
+check('panel: link Strona otwiera stronę w nowej karcie', str_contains(req('GET', '/panel')['body'], 'class="pn-brand pn-brand-site" href="/" target="_blank"'));
 
 echo "Panel\n";
 foreach (['/panel', '/panel/strony', '/panel/aktualnosci', '/panel/aktualnosci/nowy', '/panel/wydarzenia', '/panel/ludzie', '/panel/filmy', '/panel/galerie', '/panel/media', '/panel/zgloszenia', '/panel/nabory', '/panel/nabory/nowy', '/panel/wsparcie', '/panel/zamowienia', '/panel/produkty', '/panel/produkty/nowy', '/panel/wysylka', '/panel/uzytkownicy', '/panel/uzytkownicy/nowy', '/panel/ustawienia', '/panel/konto', '/panel/import', '/panel/strony/nowa'] as $p) {
