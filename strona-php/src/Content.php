@@ -71,10 +71,16 @@ final class Content
             return;
         }
         $c = json_decode((string) $row['content'], true) ?: [];
+        $full = str_replace("\r\n", "\n", (string) @file_get_contents(APP_ROOT . '/config/darczyncy-indywidualni.txt'));
         if (array_key_exists('individuals', $c)) {
-            return;
+            // Starszy panel ucinał to pole do 500 znaków przy zapisie strony Darczyńcy. Gdy zapisany tekst
+            // jest tylko obciętym początkiem pełnej listy (nikt go nie zmieniał), przywracamy całość.
+            $cur = trim(str_replace("\r\n", "\n", (string) $c['individuals']));
+            if ($cur === '' || mb_strlen($cur) > 520 || !str_starts_with($full, $cur) || mb_strlen($cur) >= mb_strlen(trim($full))) {
+                return;
+            }
         }
-        $c['individuals'] = (string) @file_get_contents(APP_ROOT . '/config/darczyncy-indywidualni.txt');
+        $c['individuals'] = $full;
         Db::run('UPDATE pages SET content = ? WHERE id = ?', [json_encode($c, JSON_UNESCAPED_UNICODE), $row['id']]);
     }
 

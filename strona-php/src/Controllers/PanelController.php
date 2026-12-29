@@ -526,7 +526,8 @@ final class PanelController extends Controller
                 if ($s === '' && $req) {
                     $errors[$name] = 'Pole wymagane.';
                 }
-                return $s !== '' ? mb_substr($s, 0, 500) : null;
+                // Pole wielowierszowe (listy, opisy) może być długie; jednowierszowe ucinamy na 500 znakach.
+                return $s !== '' ? mb_substr($s, 0, ($f['type'] ?? 'text') === 'textarea' ? 60000 : 500) : null;
         }
     }
 
