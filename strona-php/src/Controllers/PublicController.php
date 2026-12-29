@@ -114,6 +114,24 @@ final class PublicController extends Controller
         return $rows;
     }
 
+    /** Darczyńcy podzieleni na Patronów, Sponsorów, Partnerów; nieprzypisani na końcu. */
+    public static function donorGroups(array $donors): array
+    {
+        $defs = [['patron', 'patroni', 'Patroni'], ['sponsor', 'sponsorzy', 'Sponsorzy'], ['partner', 'partnerzy', 'Partnerzy']];
+        $groups = [];
+        foreach ($defs as [$kind, $id, $label]) {
+            $items = array_values(array_filter($donors, fn ($d) => ($d['kind'] ?? '') === $kind));
+            if ($items) {
+                $groups[] = ['id' => $id, 'label' => $label, 'items' => $items];
+            }
+        }
+        $rest = array_values(array_filter($donors, fn ($d) => !in_array($d['kind'] ?? '', ['patron', 'sponsor', 'partner'], true)));
+        if ($rest) {
+            $groups[] = ['id' => 'darczyncy-lista', 'label' => $groups ? 'Pozostali darczyńcy' : 'Darczyńcy', 'items' => $rest];
+        }
+        return $groups;
+    }
+
     /** Partnerzy i sponsorzy (panel: Wsparcie), jeden w linii. */
     public static function partners(bool $fallback = false): array
     {
@@ -765,7 +783,7 @@ final class PublicController extends Controller
         $amounts = array_values(array_filter(array_map('trim', explode(',', (string) ($s['donation_amounts'] ?? '')))));
         return $this->listPage('wesprzyj', 'site/support.twig', [
             'progress' => $progress, 'amounts' => $amounts ?: ['10', '30', '50', '100', '300', '500', '1000', '3000'],
-            'partners' => self::partners(true), 'donors' => self::donors(), 'tpay' => Tpay::enabled(), 'donated' => $this->req->q('darowizna') ? ($this->req->q('platnosc') === 'blad' ? 'blad' : 'ok') : null, ...$extra,
+            'partners' => self::partners(true), 'donors' => $donors = self::donors(), 'donorGroups' => self::donorGroups($donors), 'tpay' => Tpay::enabled(), 'donated' => $this->req->q('darowizna') ? ($this->req->q('platnosc') === 'blad' ? 'blad' : 'ok') : null, ...$extra,
         ], 'Wesprzyj');
     }
 

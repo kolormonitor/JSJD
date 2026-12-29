@@ -157,6 +157,7 @@ final class PanelController extends Controller
             ['GET', '/{res}/nowy', 'resNew'],
             ['POST', '/{res}/nowy', 'resSave'],
             ['GET', '/{res}/{id}', 'resEdit'],
+            ['POST', '/{res}/zbiorczo', 'resBulk'],
             ['POST', '/{res}/{id}', 'resSave'],
             ['POST', '/{res}/{id}/usun', 'resDelete'],
         ];
@@ -1564,7 +1565,9 @@ final class PanelController extends Controller
             }
         }
         foreach ($r['filters'] ?? [] as $f) {
-            if ($this->req->q($f['name']) !== '') {
+            if ($this->req->q($f['name']) === '-') {
+                $where[] = '(' . Db::q($f['name']) . " IS NULL OR " . Db::q($f['name']) . " = '')";
+            } elseif ($this->req->q($f['name']) !== '') {
                 $where[] = Db::q($f['name']) . ' = ?';
                 $args[] = $this->req->q($f['name']);
             }
@@ -1586,14 +1589,38 @@ final class PanelController extends Controller
         }
         $out = [];
         foreach ($rows as $row) {
-            $thumb = !empty($row['media']) ? Media::url($row['media'], 'sm') : (($row['image_url'] ?? '') ?: (!empty($row['youtube_id']) ? "https://i.ytimg.com/vi/{$row['youtube_id']}/default.jpg" : ''));
+            $thumb = !empty($row['media']) ? Media::url($row['media'], 'sm') : (($row['image_url'] ?? '') ?: ($row['logo_url'] ?? '') ?: (!empty($row['youtube_id']) ? "https://i.ytimg.com/vi/{$row['youtube_id']}/default.jpg" : ''));
             $out[] = ['id' => $row['id'], 'thumb' => $thumb, 'langs' => I18n::filled($row[$r['list'][0][0]] ?? null), 'cells' => array_map(fn ($c) => $this->displayValue($r, $row, $c[0]), $r['list']), 'status' => $row['status'] ?? null];
         }
         return $this->render('panel/list.twig', [
             'title' => $r['title'], 'r' => $r, 'p' => $p, 'pages' => max(1, (int) ceil($total / self::PER_PAGE)), 'total' => $total, 'query' => $this->req->query,
             'rows' => $out, 'qs' => $this->qsWithout(['strona', 'sort', 'dir']), 'qsAll' => $this->qsWithout(['strona']),
             'hasThumbs' => (bool) array_filter($r['fields'], fn ($f) => in_array($f['type'], ['image', 'youtube'], true)),
+            'unassigned' => !empty($r['bulk']) ? (int) Db::val('SELECT COUNT(*) FROM ' . Db::q($r['table']) . ' WHERE ' . Db::q($r['bulk']['field']) . " IS NULL OR " . Db::q($r['bulk']['field']) . " = ''") : 0,
         ]);
+    }
+
+    /** Zbiorcza zmiana jednego pola (np. rodzaj darczyńcy) dla zaznaczonych wierszy listy. */
+    protected function resBulk(string $res): bool
+    {
+        $r = $this->resource($res);
+        if (!$r || empty($r['bulk'])) {
+            return false;
+        }
+        if ($this->denyRes($r)) {
+            return true;
+        }
+        $value = (string) ($this->req->body['value'] ?? '');
+        $allowed = array_column($r['bulk']['options'], 0);
+        $ids = array_values(array_filter(array_map('intval', (array) ($this->req->body['ids'] ?? []))));
+        if ($ids && ($value === '' || in_array($value, $allowed, true))) {
+            Db::pdo()->prepare('UPDATE ' . Db::q($r['table']) . ' SET ' . Db::q($r['bulk']['field']) . ' = ? WHERE id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')')
+                ->execute([$value === '' ? null : $value, ...$ids]);
+            $this->log('Zmieniono ' . count($ids) . ' poz.', $r['title']);
+            $this->pflash('Zmieniono ' . count($ids) . ' poz.');
+        }
+        $back = (string) ($this->req->body['back'] ?? '');
+        return $this->redirect('/panel/' . $r['route'] . (str_starts_with($back, '?') ? $back : ''));
     }
 
     private function rowValues(array $r, array $row): array

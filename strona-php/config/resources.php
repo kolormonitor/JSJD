@@ -17,10 +17,11 @@ $PRODUCT_CATEGORIES = [['muzyka', 'Muzyka'], ['film', 'Film'], ['budziaszek', 'J
 $PRODUCT_FORMATS = [['cd', 'CD audio'], ['dvd', 'DVD wideo'], ['pendrive', 'Pendrive MP3 + wideo'], ['ksiazka', 'Książka'], ['inne', 'Inne']];
 $VIDEO_KINDS = [['utwor', 'Utwór wideo (Muzyka)'], ['reportaz', 'Reportaż / film o koncercie'], ['transmisja', 'Transmisja']];
 $POST_CATEGORIES = [['wydarzenia', 'Wydarzenia'], ['koncert', 'Koncert'], ['chor', 'Chór'], ['plyty', 'Płyty'], ['fundacja', 'Fundacja']];
+$DONOR_KINDS = [['patron', 'Patron'], ['sponsor', 'Sponsor'], ['partner', 'Partner']];
 $FORMS = [['chor', 'Chór'], ['orkiestra', 'Orkiestra'], ['wolontariusz', 'Wolontariusz'], ['akredytacja', 'Akredytacja prasowa']];
 
 return [
-    'lists' => ['STATUS' => $STATUS, 'PEOPLE_SECTIONS' => $PEOPLE_SECTIONS, 'PRODUCT_CATEGORIES' => $PRODUCT_CATEGORIES, 'PRODUCT_FORMATS' => $PRODUCT_FORMATS, 'VIDEO_KINDS' => $VIDEO_KINDS, 'POST_CATEGORIES' => $POST_CATEGORIES, 'FORMS' => $FORMS],
+    'lists' => ['STATUS' => $STATUS, 'PEOPLE_SECTIONS' => $PEOPLE_SECTIONS, 'PRODUCT_CATEGORIES' => $PRODUCT_CATEGORIES, 'PRODUCT_FORMATS' => $PRODUCT_FORMATS, 'VIDEO_KINDS' => $VIDEO_KINDS, 'POST_CATEGORIES' => $POST_CATEGORIES, 'FORMS' => $FORMS, 'DONOR_KINDS' => $DONOR_KINDS],
     'resources' => [
   'posts' => [
     'table' => 'posts', 'title' => 'Aktualności', 'single' => 'wpis', 'roles' => ['admin', 'editor'],
@@ -94,9 +95,12 @@ return [
     'desc' => 'Logotypy darczyńców i partnerów. Na stronie głównej przewijają się w losowej kolejności; po najechaniu widać nazwę i opis, a logo z linkiem prowadzi do strony darczyńcy.',
     'order' => [['sort', 'asc'], ['name', 'asc']],
     'search' => ['name'],
-    'list' => [['name', 'Nazwa'], ['link', 'Strona'], ['since', 'Od']],
+    'filters' => [['name' => 'kind', 'label' => 'Rodzaj', 'options' => [...$DONOR_KINDS, ['-', 'Nieprzypisani']]]],
+    'bulk' => ['field' => 'kind', 'label' => 'Ustaw rodzaj zaznaczonym', 'options' => $DONOR_KINDS],
+    'list' => [['name', 'Nazwa'], ['kind', 'Rodzaj'], ['link', 'Strona'], ['since', 'Od']],
     'fields' => [
       ['name' => 'name', 'label' => 'Nazwa', 'type' => 'text', 'required' => true],
+      ['name' => 'kind', 'label' => 'Rodzaj', 'type' => 'select', 'options' => [['', 'Nieprzypisany'], ...$DONOR_KINDS]],
       ['name' => 'media_id', 'label' => 'Logo (miniatura)', 'type' => 'image'],
       ['name' => 'logo_url', 'label' => 'Logo z adresu (gdy nie wgrano pliku)', 'type' => 'url', 'hint' => 'Wypełnione przy imporcie ze starej strony. Przycisk „Przenieś kolejne 25” w Treściach startowych pobierze je do biblioteki.'],
       ['name' => 'description', 'label' => 'Opis (widoczny po najechaniu na logo)', 'type' => 'textarea', 'i18n' => true],

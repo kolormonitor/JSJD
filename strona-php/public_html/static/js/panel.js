@@ -33,6 +33,11 @@
 
   // Wysyłanie plików
   // Zdjęcia wysyłamy po jednym, żeby nie przekroczyć limitów serwera (rozmiar żądania, czas).
+  // Lista: zaznacz wszystkie (zbiorcza zmiana)
+  $$('[data-bulk-all]').forEach(function (all) {
+    all.addEventListener('change', function () { $$('[data-bulk-id]').forEach(function (c) { c.checked = all.checked; }); });
+  });
+
   // Podkatalog na serwerze: dział (data-upload-dir na formularzu), rok z daty w formularzu i adres galerii.
   function uploadHints(fd) {
     var f = document.querySelector('[data-upload-dir]');

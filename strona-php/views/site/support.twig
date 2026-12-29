@@ -8,6 +8,7 @@
 <div style="position: relative; width: 100%; background: rgba(0,35,105,0.62)">
 <div style="max-width: 1360px; margin: 0 auto; padding: 36px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 640px">
+{% if donorGroups ?? [] %}<nav aria-label="{{ 'Darczyńcy' | mk(lang) }}" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px">{% for g in donorGroups %}<a href="#{{ g.id }}" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">{{ g.label | mk(lang) }} <span style="color: #7FD3F2">{{ g.items|length }}</span></a>{% endfor %}</nav>{% endif %}
 <p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #7FD3F2">Zostań darczyńcą</p>
 <h1 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(56px, 8vw, 120px); line-height: 0.86">Koncert {{ settings.concert_date | year }}<br><span style="color: #7FD3F2">dzięki Tobie</span></h1>
 <p style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; max-width: 640px">Wstęp na koncert jest bezpłatny. Koszt organizacji to około 500 000 zł: muzyka, próby, pozwolenia, scena, nagłośnienie, światło, telebimy i honoraria artystów.</p>
@@ -118,7 +119,10 @@
 <p style="margin: 0 0 24px; font-size: 17px; color: #4A5878; line-height: 1.6">Instytucje, media i firmy, które wspierały koncerty JSJD. Dziękujemy!</p>
 {% if donors ?? [] %}
 {{ ui.donorStyles() }}
-<div class="dn-grid">{% for d in donors %}{{ ui.donor(d, lang) }}{% endfor %}</div>
+{% for g in donorGroups %}
+{% if donorGroups|length > 1 %}<h4 id="{{ g.id }}" style="margin: 40px 0 16px; scroll-margin-top: 110px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 30px; color: #0050C8">{{ g.label | mk(lang) }} <span style="color: #4A5878; font-size: 20px">{{ g.items|length }}</span></h4>{% endif %}
+<div class="dn-grid">{% for d in g.items %}{{ ui.donor(d, lang) }}{% endfor %}</div>
+{% endfor %}
 {% else %}
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
 {% for p in partners %}

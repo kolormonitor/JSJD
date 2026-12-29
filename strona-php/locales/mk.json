@@ -1074,7 +1074,11 @@
 "Płyty JSJD w sklepie": "JSJD albums in the shop",
 "Wszystkie płyty →": "All albums →",
 "Zamów →": "Order →",
-"Strona darczyńcy ↗": "Donor website ↗"
+"Strona darczyńcy ↗": "Donor website ↗",
+"Patroni": "Patrons",
+"Sponsorzy": "Sponsors",
+"Partnerzy": "Partners",
+"Pozostali darczyńcy": "Other donors"
 },
 "de": {
 "Zdjęcia z koncertów": "Fotos von den Konzerten",
@@ -2151,7 +2155,11 @@
 "Płyty JSJD w sklepie": "JSJD-Alben im Shop",
 "Wszystkie płyty →": "Alle Alben →",
 "Zamów →": "Bestellen →",
-"Strona darczyńcy ↗": "Website des Spenders ↗"
+"Strona darczyńcy ↗": "Website des Spenders ↗",
+"Patroni": "Schirmherren",
+"Sponsorzy": "Sponsoren",
+"Partnerzy": "Partner",
+"Pozostali darczyńcy": "Weitere Spender"
 },
 "es": {
 "Zdjęcia z koncertów": "Fotos de los conciertos",
@@ -3234,6 +3242,10 @@
 "Płyty JSJD w sklepie": "Discos de JSJD en la tienda",
 "Wszystkie płyty →": "Todos los discos →",
 "Zamów →": "Pedir →",
-"Strona darczyńcy ↗": "Web del donante ↗"
+"Strona darczyńcy ↗": "Web del donante ↗",
+"Patroni": "Patrocinadores honoríficos",
+"Sponsorzy": "Patrocinadores",
+"Partnerzy": "Socios",
+"Pozostali darczyńcy": "Otros donantes"
 }
 }

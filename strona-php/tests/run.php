@@ -191,6 +191,12 @@ $r = req('GET', "/uploads/media/$loose-md.webp");
 check('stary adres zdjęcia przekierowuje na nowy', $r['code'] === 301 && $r['location'] === "/uploads/media/$nf-md.webp", json_encode(array_slice($r, 0, 2)));
 check('darczyńcy ze starej strony w bazie', (int) $pdo->query('SELECT COUNT(*) FROM donors')->fetchColumn() === 171 && str_contains((string) $pdo->query("SELECT description FROM donors WHERE name = 'DREWGER'")->fetchColumn(), 'Podłogi'));
 check('panel: lista darczyńców', str_contains(req('GET', '/panel/darczyncy')['body'], 'Miasto Rzeszów'));
+$ids = $pdo->query('SELECT id FROM donors ORDER BY id LIMIT 3')->fetchAll(PDO::FETCH_COLUMN);
+req('POST', '/panel/darczyncy/zbiorczo', ['_csrf' => $t, 'value' => 'patron', 'ids' => $ids]);
+check('zbiorcze przypisanie rodzaju darczyńców', (int) $pdo->query("SELECT COUNT(*) FROM donors WHERE kind = 'patron'")->fetchColumn() === 3);
+check('panel: filtr nieprzypisanych', str_contains(req('GET', '/panel/darczyncy?kind=-')['body'], 'Nieprzypisanych: 168'));
+$w = req('GET', '/wesprzyj')['body'];
+check('Wesprzyj: link do patronów u góry i grupa', str_contains($w, 'href="#patroni"') && str_contains($w, 'id="patroni"'));
 check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 3);
 
 // Nabór i zgłoszenie do chóru
