@@ -85,6 +85,12 @@ $SLUG_FIELDS = [
   'wesprzyj' => [
     ['name' => 'amount_image', 'label' => 'Zdjęcie nad „Wybierz kwotę”', 'type' => 'image'],
   ],
+  'ludzie' => [
+    ['name' => 'orch_image', 'label' => 'Orkiestra: duże zdjęcie z napisem „Orkiestra”', 'type' => 'image'],
+    ['name' => 'orch_photos', 'label' => 'Orkiestra: 4 zdjęcia w rzędzie (pionowe kadry 4:5)', 'type' => 'images'],
+    ['name' => 'choir_image', 'label' => 'Chór: duże zdjęcie z napisem „Chór”', 'type' => 'image'],
+    ['name' => 'choir_photos', 'label' => 'Chór: 4 zdjęcia w rzędzie (pionowe kadry 4:5)', 'type' => 'images'],
+  ],
   'koncert' => [
     ['name' => 'photo1', 'label' => 'Idea: zdjęcie 1 (polaroid)', 'type' => 'image'],
     ['name' => 'photo2', 'label' => 'Idea: zdjęcie 2 (polaroid)', 'type' => 'image'],

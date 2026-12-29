@@ -75,7 +75,7 @@ html{scroll-behavior:smooth}
 
 <section id="orkiestra" style="background: #0050C8; color: #EEF6FB; padding: 0 0 96px">
 <div style="position: relative; width: 100%; aspect-ratio: 21 / 9; max-height: 720px; min-height: 420px; overflow: hidden; background: #0A2A7A">
-<img src="/static/mk/artysci-na-scenie.jpg" alt="Orkiestra i artyści na scenie JSJD" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block">
+<img src="{{ ui.pimg(page, 'orch_image', 'artysci-na-scenie.jpg', 'xl')|trim }}" alt="Orkiestra i artyści na scenie JSJD" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block">
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,80,200,0) 35%, rgba(0,80,200,0.9) 100%)"></div>
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 32px 40px"><div style="max-width: 1360px; margin: 0 auto; color: #FFFFFF">
 <p style="margin: 0; font-size: 18px; letter-spacing: 0.24em; text-transform: uppercase; color: #BFEAFA; font-weight: 700">Wielu muzyków, jeden dźwięk</p>
@@ -83,14 +83,14 @@ html{scroll-behavior:smooth}
 </div></div>
 </div>
 <div style="background: #45B8E2"><div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap">
-<div style="flex: 1 1 200px; padding: 28px 24px; border-left: 1px solid rgba(11,27,63,0.18)"><span style="display: block; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #0B1B3F">Hubert Kowalski</span><span style="display: block; margin-top: 8px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #0B1B3F; font-weight: 700">dyrygent orkiestry</span></div><div style="flex: 1 1 200px; padding: 28px 24px; border-left: 1px solid rgba(11,27,63,0.18)"><span style="display: block; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #0B1B3F">Muzycy</span><span style="display: block; margin-top: 8px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #0B1B3F; font-weight: 700">z całej Polski</span></div><div style="flex: 1 1 200px; padding: 28px 24px; border-left: 1px solid rgba(11,27,63,0.18)"><span style="display: block; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #0B1B3F">Początki</span><span style="display: block; margin-top: 8px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #0B1B3F; font-weight: 700">Filharmonia Podkarpacka</span></div><div style="flex: 1 1 200px; padding: 28px 24px; border-left: 1px solid rgba(11,27,63,0.18)"><span style="display: block; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #0B1B3F">Aranżacje</span><span style="display: block; margin-top: 8px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #0B1B3F; font-weight: 700">pisane dla koncertu</span></div>
+<div style="flex: 1 1 200px; padding: 28px 24px; border-left: 1px solid rgba(11,27,63,0.18)"><span style="display: block; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #0B1B3F">Hubert Kowalski</span><span style="display: block; margin-top: 8px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #0B1B3F; font-weight: 700">dyrygent orkiestry</span></div><div style="flex: 1 1 200px; padding: 28px 24px; border-left: 1px solid rgba(11,27,63,0.18)"><span style="display: block; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #0B1B3F">Muzycy</span><span style="display: block; margin-top: 8px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #0B1B3F; font-weight: 700">z całej Polski</span></div>
 </div></div>
 <div style="max-width: 1360px; margin: 0 auto; padding: 64px 32px 0">
 <div style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: stretch">
 <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-size: 24px; line-height: 1.5; color: #FFFFFF; font-weight: 600">Za orkiestrę odpowiada dziś Hubert Kowalski. Tworzą ją muzycy z całej Polski, a smyczki, dęte i perkusja grają na jednej scenie z zespołem.</p>
 <p style="margin: 0; font-size: 18px; color: #E3E8FF; line-height: 1.6">Na początku grali w niej muzycy Filharmonii Podkarpackiej i starsi uczniowie szkół muzycznych w Rzeszowie.</p>
-<span style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto"><a href="{{ url('/nuty') }}" style="height: 52px; display: flex; align-items: center; padding: 0 28px; background: #45B8E2; color: #0B1B3F; text-decoration: none; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: 20px">Partytury i nuty →</a><a href="{{ url('/utwory') }}" style="height: 52px; display: flex; align-items: center; padding: 0 24px; border: 1px solid rgba(255,255,255,0.6); color: #FFFFFF; text-decoration: none; font-weight: 700">Posłuchaj orkiestry</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto"><a href="{{ url('/utwory') }}" style="height: 52px; display: flex; align-items: center; padding: 0 24px; border: 1px solid rgba(255,255,255,0.6); color: #FFFFFF; text-decoration: none; font-weight: 700">Posłuchaj orkiestry</a></span>
 </div>
 <div style="flex: 1 1 420px; display: flex">
 {% set fp = (people.orkiestra ?? [])|filter(x => x.name == 'Hubert Kowalski')|first %}{% if fp %}<div style="flex: 1; display: flex">{{ ui.personBig(fp, lang, '#0A1FB8', '#0050C8', true) }}</div>{% else %}
@@ -98,19 +98,8 @@ html{scroll-behavior:smooth}
 {% endif %}
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 56px">
-<div style="background: #0A1FB8; border-radius: 2px; overflow: hidden">
-<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #0A1FB8; display: flex; align-items: center; justify-content: center; color: #C9D2FF; font-size: 13px">Zdjęcie orkiestry</div>
-<div style="padding: 24px"><h3 style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Muzycy z całej Polski</h3><p style="margin: 0; color: #E3E8FF; line-height: 1.6">Instrumentaliści z wielu miast, którzy co roku przyjeżdżają do Rzeszowa na próby i koncert.</p></div>
-</div>
-<div style="background: #0A1FB8; border-radius: 2px; overflow: hidden">
-<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #0A1FB8; display: flex; align-items: center; justify-content: center; color: #C9D2FF; font-size: 13px">Zdjęcie uczniów</div>
-<div style="padding: 24px"><h3 style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Początki</h3><p style="margin: 0; color: #E3E8FF; line-height: 1.6">Pierwsze składy tworzyli muzycy Filharmonii Podkarpackiej i starsi uczniowie rzeszowskich szkół muzycznych.</p></div>
-</div>
-<div style="background: #0A1FB8; border-radius: 2px; overflow: hidden">
-<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #0A1FB8; display: flex; align-items: center; justify-content: center; color: #C9D2FF; font-size: 13px">Zdjęcie zespołu</div>
-<div style="padding: 24px"><h3 style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Zespół muzyczny</h3><p style="margin: 0; color: #E3E8FF; line-height: 1.6">Instrumentaliści towarzyszący solistom pod kierunkiem muzycznym koncertu.</p></div>
-</div>
+<div class="lu-chor-strip" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 56px">
+{% set op = page.m.orch_photos ?? [] %}{% if op %}{% for m in op|slice(0, 4) %}<img src="{{ m | img('md') }}" alt="{{ m.alt | pick(lang) ?: 'Orkiestra JSJD' }}" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #0A1FB8">{% endfor %}{% else %}{% for f in ['artysci-na-scenie.jpg', 'basista.jpg', 'solistka.jpg', 'dron-tlum-zielony.jpg'] %}<img src="/static/mk/{{ f }}" alt="Orkiestra JSJD" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #0A1FB8">{% endfor %}{% endif %}
 </div>
 </div>
 </section>
@@ -130,7 +119,7 @@ html{scroll-behavior:smooth}
 
 <section id="chor" style="background: #EEF6FB; padding: 0 0 96px">
 <div style="position: relative; width: 100%; aspect-ratio: 21 / 9; max-height: 720px; min-height: 420px; overflow: hidden; background: #0A2A7A">
-<img src="/static/mk/chor-grupa.jpg" alt="Chór JSJD na scenie" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block">
+<img src="{{ ui.pimg(page, 'choir_image', 'chor-grupa.jpg', 'xl')|trim }}" alt="Chór JSJD na scenie" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block">
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,42,122,0) 35%, rgba(10,42,122,0.85) 100%)"></div>
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 32px 40px"><div style="max-width: 1360px; margin: 0 auto; color: #FFFFFF">
 <p style="margin: 0; font-size: 18px; letter-spacing: 0.24em; text-transform: uppercase; color: #BFEAFA; font-weight: 700">Jeden z filarów koncertu</p>
@@ -154,7 +143,7 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 <div class="lu-chor-strip" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 56px">
-<img src="/static/mk/dron-park.jpg" alt="Chórzystki JSJD" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #DCE6F2"><img src="/static/mk/swiece-dziewczyny.jpg" alt="Chórzystki ze świecami" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #DCE6F2"><img src="/static/mk/publicznosc-slonce.jpg" alt="Solistka z chórem" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #DCE6F2"><img src="/static/mk/krag-swiec.jpg" alt="Krąg świec" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #DCE6F2">
+{% set cp = page.m.choir_photos ?? [] %}{% if cp %}{% for m in cp|slice(0, 4) %}<img src="{{ m | img('md') }}" alt="{{ m.alt | pick(lang) ?: 'Chór JSJD' }}" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #DCE6F2">{% endfor %}{% else %}<img src="/static/mk/dron-park.jpg" alt="Chórzystki JSJD" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #DCE6F2"><img src="/static/mk/swiece-dziewczyny.jpg" alt="Chórzystki ze świecami" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #DCE6F2"><img src="/static/mk/publicznosc-slonce.jpg" alt="Solistka z chórem" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #DCE6F2"><img src="/static/mk/krag-swiec.jpg" alt="Krąg świec" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: #DCE6F2">{% endif %}
 </div>
 </div>
 </section>
