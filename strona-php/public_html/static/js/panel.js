@@ -33,6 +33,13 @@
 
   // Wysyłanie plików
   // Zdjęcia wysyłamy po jednym, żeby nie przekroczyć limitów serwera (rozmiar żądania, czas).
+  // Kadr zdjęcia w pionie: podgląd na żywo
+  $$('[data-focus]').forEach(function (inp) {
+    var img = document.querySelector('[data-focus-img]'), out = document.querySelector('[data-focus-val]');
+    function upd() { img.style.objectPosition = '50% ' + inp.value + '%'; if (out) out.textContent = inp.value + '%'; }
+    inp.addEventListener('input', upd); upd();
+  });
+
   // Lista: zaznacz wszystkie (zbiorcza zmiana)
   $$('[data-bulk-all]').forEach(function (all) {
     all.addEventListener('change', function () { $$('[data-bulk-id]').forEach(function (c) { c.checked = all.checked; }); });
@@ -151,7 +158,7 @@
   function thumb(m) {
     var d = document.createElement('div');
     d.className = 'pn-thumb'; d.dataset.id = m.id; d.draggable = true;
-    d.innerHTML = '<img src="' + m.url + '" alt=""><button type="button" data-remove aria-label="Usuń">×</button>';
+    d.innerHTML = '<img src="' + m.url + '" alt=""><a class="pn-thumb-crop" href="/panel/media/' + m.id + '#kadr" target="_blank" title="Ustaw kadr">Kadr</a><button type="button" data-remove aria-label="Usuń">×</button>';
     return d;
   }
 

@@ -197,6 +197,8 @@ check('zbiorcze przypisanie rodzaju darczyńców', (int) $pdo->query("SELECT COU
 check('panel: filtr nieprzypisanych', str_contains(req('GET', '/panel/darczyncy?kind=-')['body'], 'Nieprzypisanych: 168'));
 $w = req('GET', '/wesprzyj')['body'];
 check('Wesprzyj: link do patronów u góry i grupa', str_contains($w, 'href="#patroni"') && str_contains($w, 'id="patroni"'));
+req('POST', "/panel/media/$looseId", ['_csrf' => $t, 'focus_y' => '20']);
+check('kadr zdjęcia w pionie zapisany', (int) $pdo->query("SELECT focus_y FROM media WHERE id = $looseId")->fetchColumn() === 20);
 check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 3);
 
 // Nabór i zgłoszenie do chóru

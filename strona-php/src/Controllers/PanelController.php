@@ -796,8 +796,10 @@ final class PanelController extends Controller
         }
         $errors = [];
         $alt = $this->readField(['name' => 'alt', 'i18n' => true], $this->req->body, $errors);
-        Db::update('media', ['alt' => $alt, 'author' => $this->req->str('author', 120) ?: null, 'updated_at' => Util::now()], 'id = ?', [$id]);
-        $this->pflash('Zapisano opis zdjęcia.');
+        $fy = $this->req->body['focus_y'] ?? '';
+        $fy = is_numeric($fy) ? max(0, min(100, (int) $fy)) : null;
+        Db::update('media', ['alt' => $alt, 'author' => $this->req->str('author', 120) ?: null, 'focus_y' => $fy === 50 ? null : $fy, 'updated_at' => Util::now()], 'id = ?', [$id]);
+        $this->pflash('Zapisano zdjęcie.');
         return $this->redirect("/panel/media/$id");
     }
 

@@ -52,7 +52,7 @@
   {% elseif f.type == 'images' %}
     <div class="pn-imgs" data-images>
       <input type="hidden" name="{{ f.name }}" value="{{ (v) ? v | join(',') : '' }}">
-      <div class="pn-thumbs" data-sortable>{% for id in v ?: [] %}{% if previews[id] %}<div class="pn-thumb" data-id="{{ id }}" draggable="true"><img src="{{ previews[id].url }}" alt=""><button type="button" data-remove aria-label="Usuń">×</button></div>{% endif %}{% endfor %}</div>
+      <div class="pn-thumbs" data-sortable>{% for id in v ?: [] %}{% if previews[id] %}<div class="pn-thumb" data-id="{{ id }}" draggable="true"><img src="{{ previews[id].url }}" alt=""><a class="pn-thumb-crop" href="/panel/media/{{ id }}#kadr" target="_blank" title="Ustaw kadr">Kadr</a><button type="button" data-remove aria-label="Usuń">×</button></div>{% endif %}{% endfor %}</div>
       <p class="pn-hint">Przeciągnij, aby zmienić kolejność.</p>
       <div class="pn-img-btns"><button type="button" class="pn-btn" data-pick-many>Dodaj z biblioteki</button><label class="pn-btn">Wgraj zdjęcia<input type="file" accept="image/*" multiple data-upload-many hidden></label></div>
     </div>

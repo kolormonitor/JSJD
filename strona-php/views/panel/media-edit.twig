@@ -10,7 +10,13 @@
       <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
       {{ field({ name: 'alt', label: 'Opis zdjęcia (dla niewidomych i Google)', type: 'text', i18n: true }, { alt: alt }, {}, {}) }}
       {{ field({ name: 'author', label: 'Autor zdjęcia', type: 'text' }, { author: m.author }, {}, {}) }}
-      <button class="pn-btn pn-btn-primary" type="submit">Zapisz opis</button>
+      <div class="pn-focus" id="kadr">
+        <p class="pn-box-title">Kadr w pionie (slider na stronie głównej)</p>
+        <p class="pn-hint">Przesuń suwak, jeśli w sliderze ucina głowy: w lewo pokazuje górę zdjęcia, w prawo dół. Środek (50%) to ustawienie domyślne.</p>
+        <div class="pn-focus-box"><img src="{{ url }}" alt="" data-focus-img></div>
+        <label>Pozycja: <b data-focus-val></b><input type="range" name="focus_y" min="0" max="100" step="1" value="{{ m.focus_y ?? 50 }}" data-focus></label>
+      </div>
+      <button class="pn-btn pn-btn-primary" type="submit">Zapisz</button>
     </form>
   </div>
   <aside class="pn-card pn-side-box">
