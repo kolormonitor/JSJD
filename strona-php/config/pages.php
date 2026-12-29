@@ -86,10 +86,15 @@ $SLUG_FIELDS = [
     ['name' => 'amount_image', 'label' => 'Zdjęcie nad „Wybierz kwotę”', 'type' => 'image'],
   ],
   'ludzie' => [
-    ['name' => 'orch_image', 'label' => 'Orkiestra: duże zdjęcie z napisem „Orkiestra”', 'type' => 'image'],
+    ['group' => 'Orkiestra i chór (kadr w pionie: przycisk „Kadr” przy zdjęciu)'],
+    ['name' => 'orch_image', 'label' => 'Orkiestra: duże zdjęcie z napisem „Orkiestra”', 'type' => 'image', 'crop' => true],
     ['name' => 'orch_photos', 'label' => 'Orkiestra: 4 zdjęcia w rzędzie (pionowe kadry 4:5)', 'type' => 'images'],
-    ['name' => 'choir_image', 'label' => 'Chór: duże zdjęcie z napisem „Chór”', 'type' => 'image'],
+    ['name' => 'choir_image', 'label' => 'Chór: duże zdjęcie z napisem „Chór”', 'type' => 'image', 'crop' => true],
     ['name' => 'choir_photos', 'label' => 'Chór: 4 zdjęcia w rzędzie (pionowe kadry 4:5)', 'type' => 'images'],
+    ['name' => 'orch_lead', 'label' => 'Orkiestra: pierwszy, większy akapit (puste = obecny tekst)', 'type' => 'textarea', 'i18n' => true],
+    ['name' => 'orch_text', 'label' => 'Orkiestra: drugi akapit (puste = obecny tekst)', 'type' => 'textarea', 'i18n' => true],
+    ['name' => 'choir_lead', 'label' => 'Chór: pierwszy, większy akapit (puste = obecny tekst)', 'type' => 'textarea', 'i18n' => true],
+    ['name' => 'choir_text', 'label' => 'Chór: drugi akapit (puste = obecny tekst)', 'type' => 'textarea', 'i18n' => true],
   ],
   'koncert' => [
     ['name' => 'photo1', 'label' => 'Idea: zdjęcie 1 (polaroid)', 'type' => 'image'],

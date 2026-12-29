@@ -194,7 +194,8 @@
   // Pole „jedno zdjęcie”
   $$('[data-image]').forEach(function (box) {
     var input = $('input[type=hidden]', box), prev = $('.pn-img-prev', box);
-    var set = function (m) { input.value = m ? m.id : ''; prev.innerHTML = m ? '<img src="' + m.url + '" alt="">' : '<span>Brak zdjęcia</span>'; };
+    var crop = $('[data-crop]', box);
+    var set = function (m) { input.value = m ? m.id : ''; prev.innerHTML = m ? '<img src="' + m.url + '" alt="">' : '<span>Brak zdjęcia</span>'; if (crop) { crop.hidden = !m; if (m) crop.href = '/panel/media/' + m.id + '#kadr'; } };
     $('[data-pick]', box).addEventListener('click', function () { openPicker(false, function (l) { set(l[0]); }); });
     $('[data-clear]', box).addEventListener('click', function () { set(null); });
     $('[data-upload]', box).addEventListener('change', function (e) {
