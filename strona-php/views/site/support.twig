@@ -52,6 +52,13 @@
 </div>
 </div>
 <aside style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
+<div id="podatek" style="background: #45B8E2; color: #0B1B3F; padding: 30px 28px; box-shadow: 0 10px 30px rgba(0,60,140,0.15); border-top: 6px solid #0050C8">
+<p style="margin: 0 0 6px; font-weight: 800; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase">Nic nie kosztuje, a bardzo pomaga</p>
+<p style="margin: 0 0 14px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 46px; line-height: 0.9">Przekaż 1,5% podatku</p>
+<p style="margin: 0 0 4px; line-height: 1.5">W PIT-37 w polach 147–148 wpisz:</p>
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 40px; letter-spacing: 0.04em; line-height: 1">KRS {{ settings.krs ?: "0000701950" }}</p>
+<button type="button" data-copy="{{ settings.krs ?: '0000701950' }}" style="margin-top: 16px; height: 44px; padding: 0 18px; border: 2px solid #0B1B3F; background: transparent; color: #0B1B3F; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px; cursor: pointer">Kopiuj numer KRS</button>
+</div>
 <div id="przelew" style="background: #0050C8; color: #FFFFFF; padding: 28px">
 <p style="margin: 0 0 10px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px">Przelew tradycyjny</p>
 <p style="margin: 0; line-height: 1.7">{{ settings.foundation_name ?: "Fundacja Jednego Serca Jednego Ducha" }}<br>{{ settings.address ?: "ul. Witolda 11A, 35-302 Rzeszów" }}<br><strong style="font-size: 18px">{{ settings.bank_account ?: "21 1240 1792 1111 0010 7686 8350" }}</strong><br>PEKAO S.A. · SWIFT: PKOPPLPW<br>Tytuł: {{ settings.transfer_title ?: "Darowizna na cele statutowe" }}</p>
@@ -62,10 +69,6 @@
 <p style="margin: 0; line-height: 1.7">W aplikacji banku wybierz przelew na telefon BLIK i wpisz numer:<br><strong style="font-size: 22px">{{ settings.blik_phone }}</strong><br>Tytuł: {{ settings.blik_title ?: 'Darowizna na cele statutowe' }}</p>
 <button type="button" data-copy="{{ settings.blik_phone|replace({' ': ''}) }}" style="margin-top: 16px; height: 44px; padding: 0 18px; border: 2px solid #0050C8; background: transparent; color: #0050C8; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">Kopiuj numer</button>
 </div>{% endif %}
-<div id="podatek" style="background: #45B8E2; color: #0B1B3F; padding: 28px">
-<p style="margin: 0 0 10px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px">Przekaż 1,5% podatku</p>
-<p style="margin: 0; line-height: 1.6">W PIT-37 w polach 147–148 wpisz <strong>KRS {{ settings.krs ?: "0000701950" }}</strong>. To nic nie kosztuje.</p>
-</div>
 </aside>
 </div>
 </section>

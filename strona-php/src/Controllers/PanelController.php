@@ -433,6 +433,14 @@ final class PanelController extends Controller
             }
             return $out ? json_encode($out, JSON_UNESCAPED_UNICODE) : null;
         }
+        if (($f['type'] ?? '') === 'checks') {
+            $ok = array_column($f['options'], 0);
+            $vals = array_values(array_intersect($ok, array_map('strval', (array) ($raw ?? []))));
+            if (!empty($f['required']) && !$vals) {
+                $errors[$name] = 'Zaznacz co najmniej jedną grupę.';
+            }
+            return $vals ? implode(',', $vals) : null;
+        }
         $s = is_scalar($raw) ? trim((string) $raw) : '';
         $req = !empty($f['required']);
         switch ($f['type'] ?? 'text') {
@@ -1530,6 +1538,10 @@ final class PanelController extends Controller
         if ($type === 'select') {
             return array_column($f['options'], 1, 0)[$v] ?? ($v ?: '—');
         }
+        if ($type === 'checks') {
+            $labels = array_column($f['options'], 1, 0);
+            return implode(', ', array_map(fn ($k) => $labels[$k] ?? $k, array_filter(explode(',', (string) $v)))) ?: '—';
+        }
         if ($type === 'money') {
             return Util::money($v);
         }
@@ -1580,6 +1592,9 @@ final class PanelController extends Controller
         foreach ($r['filters'] ?? [] as $f) {
             if ($this->req->q($f['name']) === '-') {
                 $where[] = '(' . Db::q($f['name']) . " IS NULL OR " . Db::q($f['name']) . " = '')";
+            } elseif ($this->req->q($f['name']) !== '' && !empty($f['multi'])) {
+                $where[] = 'FIND_IN_SET(?, ' . Db::q($f['name']) . ')';
+                $args[] = $this->req->q($f['name']);
             } elseif ($this->req->q($f['name']) !== '') {
                 $where[] = Db::q($f['name']) . ' = ?';
                 $args[] = $this->req->q($f['name']);

@@ -541,7 +541,10 @@ final class PublicController extends Controller
         $people = Media::attach(Db::all("SELECT * FROM people WHERE status = 'published' ORDER BY sort ASC, name ASC"));
         $by = [];
         foreach ($people as $x) {
-            $by[$x['section'] ?: 'muzycy'][] = $x;
+            // Osoba trafia tylko do sekcji zaznaczonych w panelu (może być w kilku).
+            foreach (array_filter(explode(',', (string) $x['section'])) as $sec) {
+                $by[$sec][] = $x;
+            }
         }
         return $this->listPage('ludzie', 'site/people.twig', ['people' => $by], 'Ludzie koncertu');
     }

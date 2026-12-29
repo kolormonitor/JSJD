@@ -1,0 +1,1 @@
+ALTER TABLE people MODIFY section VARCHAR(255) NULL;

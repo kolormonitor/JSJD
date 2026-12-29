@@ -78,11 +78,11 @@ return [
     'desc' => 'Osoby i grupy z portretem, funkcją, biogramem i przypisaniem do sekcji.',
     'order' => [['section', 'asc'], ['sort', 'asc'], ['name', 'asc']],
     'search' => ['name'],
-    'filters' => [['name' => 'section', 'label' => 'Sekcja', 'options' => $PEOPLE_SECTIONS]],
+    'filters' => [['name' => 'section', 'label' => 'Sekcja', 'options' => $PEOPLE_SECTIONS, 'multi' => true]],
     'list' => [['name', 'Osoba'], ['section', 'Sekcja'], ['role', 'Funkcja'], ['editions', 'Edycje']],
     'fields' => [
       ['name' => 'name', 'label' => 'Imię i nazwisko lub nazwa grupy', 'type' => 'text', 'required' => true],
-      ['name' => 'section', 'label' => 'Sekcja', 'type' => 'select', 'options' => $PEOPLE_SECTIONS],
+      ['name' => 'section', 'label' => 'Sekcje na stronie (można zaznaczyć kilka)', 'type' => 'checks', 'options' => $PEOPLE_SECTIONS, 'hint' => 'Osoba pokaże się tylko w zaznaczonych sekcjach strony Ludzie koncertu.'],
       ['name' => 'role', 'label' => 'Funkcja', 'type' => 'text', 'i18n' => true],
       ['name' => 'bio', 'label' => 'Biogram', 'type' => 'richtext', 'i18n' => true],
       ['name' => 'media_id', 'label' => 'Portret', 'type' => 'image'],

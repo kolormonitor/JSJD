@@ -224,6 +224,9 @@ req('POST', '/panel/media/upload', ['_csrf' => $t, 'section' => 'strona', 'slug'
 $sf = $pdo->query('SELECT file FROM media ORDER BY id DESC LIMIT 1')->fetchColumn();
 $xs = @getimagesize($env['UPLOAD_DIR'] . "/media/$sf-xl.webp");
 check('zdjęcie slidera: pełne 3840 px szerokości', $xs && $xs[0] === 3840 && $xs[1] === 2560, json_encode($xs));
+req('POST', '/panel/ludzie/nowy', ['_csrf' => $t, 'name' => 'Test Dwie Role', 'section' => ['muzycy', 'kompozytorzy'], 'status' => 'published']);
+$lp = req('GET', '/ludzie')['body'];
+check('osoba w dwóch zaznaczonych sekcjach, bez przykładowych osób', substr_count($lp, 'Test Dwie Role') >= 2 && !str_contains($lp, '[Imię i nazwisko]'));
 check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 5);
 
 // Nabór i zgłoszenie do chóru
