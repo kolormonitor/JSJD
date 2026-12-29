@@ -102,21 +102,60 @@
     f.addEventListener('submit', function (e) { if (e.defaultPrevented) return; var b = f.querySelector('button[type=submit]'); if (b) { b.disabled = true; b.textContent = f.dataset.busy; } });
   });
 
+  // Stronicowanie: przejście do wpisanego numeru strony (zachowuje wyszukiwanie i filtry)
+  $$('form[data-pager-go]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var inp = f.querySelector('input'), max = Number(inp.max) || 1;
+      var n = Math.min(max, Math.max(1, parseInt(inp.value, 10) || 1));
+      location.href = f.dataset.pagerGo + n;
+    });
+  });
+
   // Biblioteka zdjęć w okienku
   var picker = $('[data-picker]');
-  var pickCb = null, pickMany = false, pickPage = 1, picked = [];
+  var pickCb = null, pickMany = false, pickPage = 1, pickPages = 1, picked = [];
+  function pickBtn(label, page, title, cls) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; if (title) b.title = title;
+    if (cls) b.className = cls;
+    if (page === null) { b.disabled = true; if (!cls) b.className = 'is-off'; } else b.dataset.page = page;
+    return b;
+  }
+  function pickGap() { var g = document.createElement('span'); g.className = 'is-gap'; g.textContent = '…'; return g; }
+  function renderPickPager() {
+    var nav = $('[data-pager]', picker); nav.innerHTML = '';
+    if (pickPages <= 1) return;
+    var p = pickPage, n = pickPages;
+    nav.appendChild(pickBtn('«', p > 1 ? 1 : null, 'Pierwsza strona'));
+    nav.appendChild(pickBtn('‹', p > 1 ? p - 1 : null, 'Poprzednia strona'));
+    var from = Math.max(1, p - 2), to = Math.min(n, p + 2);
+    if (from > 1) { nav.appendChild(pickBtn('1', 1)); if (from > 2) nav.appendChild(pickGap()); }
+    for (var i = from; i <= to; i++) nav.appendChild(i === p ? pickBtn(String(i), null, '', 'is-on') : pickBtn(String(i), i));
+    if (to < n) { if (to < n - 1) nav.appendChild(pickGap()); nav.appendChild(pickBtn(String(n), n)); }
+    nav.appendChild(pickBtn('›', p < n ? p + 1 : null, 'Następna strona'));
+    nav.appendChild(pickBtn('»', p < n ? n : null, 'Ostatnia strona'));
+    var go = document.createElement('span'); go.className = 'pn-pager-go';
+    go.innerHTML = '<label>Strona ' + p + ' z ' + n + '. Przejdź do <input class="pn-in" type="number" min="1" max="' + n + '" value="' + p + '"></label><button type="button" class="pn-btn" data-go>Idź</button>';
+    nav.appendChild(go);
+  }
+  function goPick(n) { pickPage = Math.min(pickPages, Math.max(1, n || 1)); loadPicker(false); }
   function loadPicker(reset) {
-    if (reset) { pickPage = 1; $('[data-grid]', picker).innerHTML = ''; }
+    if (reset) pickPage = 1;
     var q = $('[data-search]', picker).value;
     fetch('/panel/media.json?strona=' + pickPage + '&q=' + encodeURIComponent(q), { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+      $('[data-grid]', picker).innerHTML = '';
+      pickPage = d.p; pickPages = d.pages;
       d.items.forEach(function (m) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'pn-grid-item'; b.dataset.id = m.id; b.dataset.url = m.url;
         b.innerHTML = '<img src="' + m.url + '" alt="" loading="lazy"><span></span>';
         b.querySelector('span').textContent = m.name;
+        if (picked.some(function (x) { return x.id === Number(m.id); })) b.classList.add('is-picked');
         $('[data-grid]', picker).appendChild(b);
       });
-      $('[data-more]', picker).hidden = d.p >= d.pages;
+      renderPickPager();
+      $('[data-grid]', picker).scrollTop = 0;
     });
   }
   function openPicker(many, cb) {
@@ -126,7 +165,13 @@
   }
   if (picker) {
     $('[data-close]', picker).addEventListener('click', function () { picker.hidden = true; });
-    $('[data-more]', picker).addEventListener('click', function () { pickPage++; loadPicker(false); });
+    var pnav = $('[data-pager]', picker);
+    pnav.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.page) goPick(Number(b.dataset.page));
+      else if (b.hasAttribute('data-go')) goPick(parseInt($('input', pnav).value, 10));
+    });
+    pnav.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); goPick(parseInt(e.target.value, 10)); } });
     var t; $('[data-search]', picker).addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { loadPicker(true); }, 300); });
     $('[data-grid]', picker).addEventListener('click', function (e) {
       var b = e.target.closest('.pn-grid-item'); if (!b) return;

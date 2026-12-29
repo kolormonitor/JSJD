@@ -32,6 +32,6 @@
     {% else %}<tr><td colspan="9">Brak pozycji.</td></tr>{% endfor %}
     </tbody>
   </table>
-  <div class="pn-foot"><span>{{ total }} pozycji</span>{% include "panel/pager.twig" %}</div>
+  <div class="pn-foot"><span>{{ total }} pozycji</span>{% include "panel/pager.twig" with { qs: qsAll } %}</div>
 </div>
 {% endblock %}

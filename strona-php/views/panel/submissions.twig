@@ -32,7 +32,7 @@
   <div class="pn-foot">
     <span>{{ total }} zgłoszeń · {{ newCount }} nowych</span>
     <span class="pn-bulk">Zaznaczone: <select class="pn-in" name="action"><option value="">— wybierz —</option>{% for st in statuses %}<option value="{{ st[0] }}">{{ st[1] }}</option>{% endfor %}{% if user.role == 'admin' %}<option value="usun">Usuń</option>{% endif %}</select><button class="pn-btn" type="submit">Zastosuj</button></span>
-    {% include "panel/pager.twig" %}
+    {% include "panel/pager.twig" with { qs: qsAll ?? qs } %}
   </div>
 </form>
 {% endblock %}
