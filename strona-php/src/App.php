@@ -27,9 +27,15 @@ final class App
                 http_response_code(500);
                 header('Content-Type: text/html; charset=utf-8');
             }
-            echo Env::isProd()
-                ? '<!doctype html><meta charset="utf-8"><p style="font:16px sans-serif;padding:2rem">Wystąpił błąd. Spróbuj ponownie za chwilę.</p>'
-                : '<pre>' . Util::e((string) $e) . '</pre>';
+            if (!Env::isProd()) {
+                echo '<pre>' . Util::e((string) $e) . '</pre>';
+                return;
+            }
+            // Zalogowany administrator widzi krótki opis błędu (bez szczegółów dla zwykłych gości).
+            $admin = ($_SESSION['user']['role'] ?? '') === 'admin';
+            echo '<!doctype html><meta charset="utf-8"><div style="font:16px sans-serif;padding:2rem"><p>Wystąpił błąd. Spróbuj ponownie za chwilę.</p>'
+                . ($admin ? '<p style="color:#555;font-size:14px">Dla administratora: ' . Util::e(get_class($e) . ': ' . $e->getMessage() . ' (' . basename($e->getFile()) . ':' . $e->getLine() . ')') . '</p>' : '')
+                . '</div>';
         }
     }
 

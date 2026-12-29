@@ -116,6 +116,12 @@ $r = req('POST', "/panel/strony/$pid", ['_csrf' => $t, 'title__pl' => 'Strona g�
 check('zapis strony głównej', $r['code'] === 303);
 check('nowy nagłówek na stronie głównej', str_contains(req('GET', '/')['body'], 'Śpiewamy przez cały rok'));
 
+// Wydarzenie dodane w panelu tak, jak wysyła je formularz (puste pola opcjonalne)
+$t = csrf('/panel/wydarzenia/nowy');
+$r = req('POST', '/panel/wydarzenia/nowy', ['_csrf' => $t, 'title__pl' => 'Kolędowanie testowe', 'title__en' => '', 'title__de' => '', 'title__es' => '', 'starts_at' => '2027-01-10T18:00', 'ends_at' => '', 'place' => 'Hala', 'city' => 'Rzeszów', 'admission' => 'free', 'kind' => 'own', 'link' => '', 'description__pl' => '', 'description__en' => '', 'description__de' => '', 'description__es' => '', 'media_id' => '', 'status' => 'published']);
+check('dodanie wydarzenia w panelu', $r['code'] === 303);
+check('wydarzenie na stronie', str_contains(req('GET', '/wydarzenia')['body'], 'Kolędowanie testowe'));
+
 // Zdjęcia
 $img = imagecreatetruecolor(3000, 2000);
 imagefill($img, 0, 0, imagecolorallocate($img, 0, 80, 200));
