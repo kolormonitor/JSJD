@@ -61,6 +61,7 @@ return [
       ['name' => 'reg_max', 'label' => 'Najwięcej osób lub biletów w jednym zgłoszeniu', 'type' => 'number', 'hint' => 'Puste = 5 osób.'],
       ['name' => 'description', 'label' => 'Opis', 'type' => 'richtext', 'i18n' => true],
       ['name' => 'media_id', 'label' => 'Zdjęcie lub plakat', 'type' => 'image'],
+      ['name' => 'image_url', 'label' => 'Plakat z linku (gdy nie ma zdjęcia z biblioteki)', 'type' => 'url'],
       ['name' => 'featured', 'label' => 'Wyróżnij na stronie głównej', 'type' => 'bool'],
       ['name' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => $STATUS],
     ],
