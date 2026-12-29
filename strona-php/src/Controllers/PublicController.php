@@ -184,7 +184,7 @@ final class PublicController extends Controller
     {
         $page = Content::page('home');
         $now = Util::now();
-        $posts = Media::attach(Db::all("SELECT * FROM posts WHERE status = 'published' ORDER BY published_at DESC LIMIT 3"));
+        $posts = self::cards(Db::all("SELECT * FROM posts WHERE status = 'published' ORDER BY published_at DESC LIMIT 3"));
         $events = Media::attach(Db::all("SELECT * FROM events WHERE status = 'published' AND starts_at >= ? ORDER BY starts_at ASC LIMIT 4", [$now]));
         $albums = Media::attach(Db::all("SELECT * FROM products WHERE active = 1 AND category = 'muzyka' AND format = 'cd' ORDER BY year DESC LIMIT 2"));
         $songs = Db::all("SELECT * FROM videos WHERE status = 'published' AND kind = 'utwor' ORDER BY year DESC, sort ASC LIMIT 7");
@@ -221,11 +221,11 @@ final class PublicController extends Controller
         // Na pierwszej stronie bez filtrów najnowszy wpis jest „wyróżniony” (duża karta u góry).
         $featured = null;
         if ($p === 1 && $cat === '' && $q === '') {
-            $featured = Media::attach(Db::all("SELECT * FROM posts WHERE $where ORDER BY published_at DESC LIMIT 1", $args))[0] ?? null;
+            $featured = self::cards(Db::all("SELECT * FROM posts WHERE $where ORDER BY published_at DESC LIMIT 1", $args))[0] ?? null;
         }
         $skip = $featured ? 1 : 0;
         $total = max(0, (int) Db::val("SELECT COUNT(*) FROM posts WHERE $where", $args) - $skip);
-        $posts = Media::attach(Db::all("SELECT * FROM posts WHERE $where ORDER BY published_at DESC LIMIT " . self::PER_PAGE . ' OFFSET ' . (($p - 1) * self::PER_PAGE + $skip), $args));
+        $posts = self::cards(Db::all("SELECT * FROM posts WHERE $where ORDER BY published_at DESC LIMIT " . self::PER_PAGE . ' OFFSET ' . (($p - 1) * self::PER_PAGE + $skip), $args));
         return $this->listPage('aktualnosci', 'site/news-list.twig', ['posts' => $posts, 'featured' => $featured, 'p' => $p, 'pages' => (int) ceil($total / self::PER_PAGE), 'cat' => $cat, 'q' => $q, 'cats' => Config::list('POST_CATEGORIES')], 'Aktualności');
     }
 
@@ -239,7 +239,7 @@ final class PublicController extends Controller
             return $this->redirect(str_starts_with((string) $post['link'], '/') ? $this->url((string) $post['link']) : (string) $post['link'], 302);
         }
         [$post] = Media::attach([$post]);
-        $more = Media::attach(Db::all("SELECT * FROM posts WHERE status = 'published' AND id <> ? ORDER BY published_at DESC LIMIT 3", [$post['id']]));
+        $more = self::cards(Db::all("SELECT * FROM posts WHERE status = 'published' AND id <> ? ORDER BY published_at DESC LIMIT 3", [$post['id']]));
         return $this->render('site/news-item.twig', ['post' => $post, 'more' => $more, 'title' => I18n::pick($post['title'], $this->req->lang), 'description' => mb_substr(Util::stripHtml(I18n::pick($post['lead'], $this->req->lang)), 0, 160)]);
     }
 
@@ -272,6 +272,21 @@ final class PublicController extends Controller
             default => $withMain,
         };
         return $this->listPage('wydarzenia', 'site/events.twig', ['upcoming' => $upcoming, 'byYear' => $pairs, 'list' => $list, 'tab' => $tab, 'main' => $main], 'Wydarzenia');
+    }
+
+    /** Kafelki aktualności: miniatura zamiast zdjęcia głównego albo całe zdjęcie bez przycinania. */
+    private static function cards(array $posts): array
+    {
+        $posts = Media::attach(Media::attach($posts), 'thumb_id', 'thumb');
+        foreach ($posts as &$p) {
+            if (($p['tile'] ?? 'thumb') === 'poster') {
+                $p['img_fit'] = 'contain';
+            } elseif (!empty($p['thumb'])) {
+                $p['media'] = $p['thumb'];
+                $p['img_fit'] = null;
+            }
+        }
+        return $posts;
     }
 
     /** Najnowsze płyty ze sklepu, po jednej na rok (wersja z okładką, cena „od”). */
