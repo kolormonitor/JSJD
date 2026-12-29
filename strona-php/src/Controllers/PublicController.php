@@ -247,10 +247,18 @@ final class PublicController extends Controller
 
     private function findEvent(string $id): ?array
     {
-        if (!preg_match('/^(\d+)/', $id, $m)) {
-            return null;
+        $e = null;
+        if (preg_match('/^(\d+)/', $id, $m)) {
+            $e = Db::one("SELECT * FROM events WHERE status = 'published' AND id = ?", [(int) $m[1]]);
+        } elseif (preg_match('/^[a-z0-9-]+$/', $id)) {
+            // Adres bez numeru, np. /wydarzenia/wieczor-koled-z-rodzina-jsjd-2027 (link z aktualności).
+            foreach (Db::all("SELECT * FROM events WHERE status = 'published' ORDER BY starts_at DESC LIMIT 300") as $row) {
+                if (Util::slugify(I18n::pick($row['title'], 'pl'), 60) === $id) {
+                    $e = $row;
+                    break;
+                }
+            }
         }
-        $e = Db::one("SELECT * FROM events WHERE status = 'published' AND id = ?", [(int) $m[1]]);
         return $e ? Media::attach([$e])[0] : null;
     }
 

@@ -19,7 +19,7 @@
   <span class="ev-side">
     <span class="tag{% if e.admission == 'free' %} tag-blue{% endif %}">{{ t('events.' ~ (e.admission ?: 'free')) }}</span>
     {% if e.place or e.city %}<a class="more" href="https://www.google.com/maps/search/?api=1&query={{ ((e.place ?: '') ~ ', ' ~ (e.city ?: '')) |url_encode }}">{{ t('events.map') }} ↗</a>{% endif %}
-    {% if e.link %}<a class="more" href="{{ e.link }}">{{ t('events.more') }} ↗</a>{% endif %}
+    {% if e.id ?? 0 %}<a class="more" href="{{ url(path(e)) }}">{{ t('events.more') }} →</a>{% elseif e.link %}<a class="more" href="{{ e.link }}">{{ t('events.more') }} ↗</a>{% endif %}
   </span>
 </div>
 {% endmacro %}
