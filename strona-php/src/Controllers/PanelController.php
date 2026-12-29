@@ -50,6 +50,7 @@ final class PanelController extends Controller
         ['key' => 'nabory', 'label' => 'Nabory', 'roles' => ['admin', 'forms']],
         ['key' => 'wsparcie', 'label' => 'Wsparcie', 'roles' => ['admin']],
         ['key' => 'darczyncy', 'label' => 'Darczyńcy', 'roles' => ['admin', 'editor']],
+        ['key' => 'darczyncy-indywidualni', 'label' => 'Darczyńcy indywidualni', 'roles' => ['admin', 'editor']],
         ['head' => 'Sklep'],
         ['key' => 'zamowienia', 'label' => 'Zamówienia', 'roles' => ['admin', 'shop'], 'badge' => 'orders'],
         ['key' => 'produkty', 'label' => 'Produkty', 'roles' => ['admin', 'shop']],
@@ -140,6 +141,8 @@ final class PanelController extends Controller
             ['POST', '/zamowienia/{id}', 'orderStatus'],
             ['GET', '/wysylka', 'shipping'],
             ['POST', '/wysylka', 'shippingSave'],
+            ['GET', '/darczyncy-indywidualni', 'individuals'],
+            ['POST', '/darczyncy-indywidualni', 'individualsSave'],
             ['GET', '/wsparcie', 'support'],
             ['POST', '/wsparcie', 'supportSave'],
             ['GET', '/ustawienia', 'settings'],
@@ -1328,6 +1331,35 @@ final class PanelController extends Controller
         }
         return $this->render('panel/support.twig', ['title' => 'Wsparcie', 's' => Settings::all(), 'tpay' => Tpay::enabled(), 'sandbox' => Tpay::sandbox(),
             'donations' => Db::all('SELECT * FROM donations ORDER BY id DESC LIMIT 100'), 'donationsSum' => (int) Db::one("SELECT COALESCE(SUM(amount), 0) AS s FROM donations WHERE status = 'paid'")['s'], 'defaultPartners' => count(\Jsjd\Controllers\PublicController::partners(true))]);
+    }
+
+    protected function individuals(): bool
+    {
+        if (!$this->allow('darczyncy-indywidualni')) {
+            return true;
+        }
+        $page = Db::one("SELECT content FROM pages WHERE slug = 'darczyncy'");
+        $c = json_decode((string) ($page['content'] ?? '{}'), true) ?: [];
+        $raw = (string) I18n::pick($c['individuals'] ?? '', 'pl');
+        $groups = \Jsjd\Controllers\PublicController::individuals($raw);
+        return $this->render('panel/individuals.twig', ['title' => 'Darczyńcy indywidualni', 'raw' => $raw, 'groups' => $groups, 'count' => array_sum(array_map(fn ($g) => count($g['names']), $groups))]);
+    }
+
+    protected function individualsSave(): bool
+    {
+        if (!$this->allow('darczyncy-indywidualni')) {
+            return true;
+        }
+        $page = Db::one("SELECT id, content FROM pages WHERE slug = 'darczyncy'");
+        if (!$page) {
+            $this->pflash('Brak strony Darczyńcy.');
+            return $this->redirect('/panel/darczyncy-indywidualni');
+        }
+        $c = json_decode((string) $page['content'], true) ?: [];
+        $c['individuals'] = mb_substr(str_replace("\r\n", "\n", trim((string) ($this->req->body['individuals'] ?? ''))), 0, 200000);
+        Db::run('UPDATE pages SET content = ?, updated_by = ?, updated_at = ? WHERE id = ?', [json_encode($c, JSON_UNESCAPED_UNICODE), $this->user['name'], Util::now(), $page['id']]);
+        $this->pflash('Zapisano listę darczyńców indywidualnych.');
+        return $this->redirect('/panel/darczyncy-indywidualni');
     }
 
     protected function supportSave(): bool

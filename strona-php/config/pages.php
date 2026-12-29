@@ -85,9 +85,6 @@ $SLUG_FIELDS = [
   'wesprzyj' => [
     ['name' => 'amount_image', 'label' => 'Zdjęcie nad „Wybierz kwotę”', 'type' => 'image'],
   ],
-  'darczyncy' => [
-    ['name' => 'individuals', 'label' => 'Darczyńcy indywidualni: jedna osoba w wierszu; wiersz z samym rokiem (np. 2027) zaczyna nowy rok. Wpisuj tylko osoby, które zgodziły się na publikację. Puste pole = sekcja ukryta.', 'type' => 'textarea'],
-  ],
   'koncert' => [
     ['name' => 'photo1', 'label' => 'Idea: zdjęcie 1 (polaroid)', 'type' => 'image'],
     ['name' => 'photo2', 'label' => 'Idea: zdjęcie 2 (polaroid)', 'type' => 'image'],

@@ -1,0 +1,18 @@
+{% extends "panel/layout.twig" %}
+{% from "panel/macros.twig" import header %}
+{% block main %}
+{{ header('Darczyńcy', 'Darczyńcy indywidualni', 'Lista osób na końcu strony Darczyńcy. Jedna osoba w wierszu; wiersz z samym rokiem (np. 2027) zaczyna nowy rok. Wpisuj tylko osoby, które zgodziły się na publikację.') }}
+<form method="post" class="pn-edit">
+  <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+  <div class="pn-card pn-fields">
+    <label class="pn-label">Lista (puste pole = sekcja ukryta na stronie)<textarea class="pn-in" name="individuals" rows="28" spellcheck="false" style="font-family: ui-monospace, Consolas, monospace; line-height: 1.5">{{ raw }}</textarea></label>
+  </div>
+  <div class="pn-card pn-fields">
+    <p class="pn-box-title">Na stronie</p>
+    <p style="margin: 0">{{ count }} osób{% if groups %} w {{ groups|length }} {{ groups|length == 1 ? 'grupie' : 'grupach' }}{% endif %}.</p>
+    {% if groups %}<ul style="margin: 0; padding-left: 18px">{% for g in groups %}<li>{{ g.year ?: 'bez roku' }}: {{ g.names|length }}</li>{% endfor %}</ul>{% endif %}
+    <button type="submit" class="pn-btn pn-btn-primary">Zapisz</button>
+    <a class="pn-btn" href="/darczyncy#indywidualni" target="_blank" rel="noopener">↗ Zobacz na stronie</a>
+  </div>
+</form>
+{% endblock %}
