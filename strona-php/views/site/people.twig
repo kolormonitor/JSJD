@@ -18,9 +18,9 @@ html{scroll-behavior:smooth}
 <h1 style="margin: 16px 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: clamp(56px, 8.5vw, 128px); line-height: 0.86; text-transform: uppercase">Ludzie<br><span class="jsjd-out-w">koncertu</span></h1>
 <p style="margin: 0 0 36px; font-size: 18px; line-height: 1.6; color: #E3E8FF; max-width: 680px">Pomysłodawcy, muzycy z całej Polski, orkiestra, kompozytorzy, chór, duszpasterze, organizatorzy i wolontariusze. Poznaj tych, którzy co roku tworzą koncert.</p>
 <nav aria-label="Sekcje" style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#filary" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Filary koncertu</a>
 <a href="#muzycy" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Muzycy i soliści</a>
 <a href="#orkiestra" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Orkiestra</a>
-<a href="#pomyslodawcy" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Pomysłodawcy</a>
 <a href="#kompozytorzy" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Kompozytorzy i aranżerzy</a>
 <a href="#chor" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Chór</a>
 <a href="#duszpasterze" style="height: 44px; display: flex; align-items: center; padding: 0 18px; border-radius: 0; border: 1px solid rgba(246,241,231,0.4); color: #EEF6FB; text-decoration: none; font-weight: 600">Duszpasterze</a>
@@ -41,6 +41,19 @@ html{scroll-behavior:smooth}
 {% set stl = ['', ' class="jsjd-out-w"', ' style="color: #45B8E2"'] %}{% for c in creators ?? [] %}{% set more = (c.bio | pick(lang) | striptags | trim) != '' or (c.years ?? '') != '' %}<a href="{{ more ? personUrl(c) : '#o-' ~ c.id }}" class="lu-tw" style="color: #FFFFFF; text-decoration: none"><span{{ stl[loop.index0 % 3]|raw }}>{{ c.name }}</span></a> <span style="color: #45B8E2">·</span> {% endfor %}<a href="#chor" class="lu-tw" style="color: #FFFFFF; text-decoration: none"><span{{ stl[(creators|length) % 3]|raw }}>Chór JSJD</span></a> <span style="color: #45B8E2">·</span> <a href="#muzycy" class="lu-tw" style="color: #FFFFFF; text-decoration: none"><span{{ stl[(creators|length + 1) % 3]|raw }}>Artyści z całej Polski</span></a>
 </p>
 
+</div>
+</section>
+
+<section id="filary" style="background: #EEF6FB; padding: 96px 32px; scroll-margin-top: 20px"><span id="pomyslodawcy"></span>
+<div style="max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #0050C8; font-weight: 600">Filary koncertu</p>
+<h2 style="margin: 12px 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Na nich opiera się koncert</h2>
+<p style="margin: 0 0 40px; font-size: 18px; color: #4A5878; max-width: 680px; line-height: 1.6">Pomysłodawcy i twórcy, którzy od lat niosą koncert Jednego Serca Jednego Ducha.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px">
+{% if people.pomyslodawcy ?? [] %}{% for p in people.pomyslodawcy %}{{ ui.personCard(p, lang, '#DCE6F2') }}{% endfor %}{% else %}
+<p style="margin: 0; grid-column: 1 / -1; color: #4A5878; font-size: 16px">{{ 'Lista w przygotowaniu.' | mk(lang) }}</p>
+{% endif %}
+</div>
 </div>
 </section>
 
@@ -98,19 +111,6 @@ html{scroll-behavior:smooth}
 <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #0A1FB8; display: flex; align-items: center; justify-content: center; color: #C9D2FF; font-size: 13px">Zdjęcie zespołu</div>
 <div style="padding: 24px"><h3 style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 25px; font-weight: 900">Zespół muzyczny</h3><p style="margin: 0; color: #E3E8FF; line-height: 1.6">Instrumentaliści towarzyszący solistom pod kierunkiem muzycznym koncertu.</p></div>
 </div>
-</div>
-</div>
-</section>
-
-<section id="pomyslodawcy" style="background: #EEF6FB; padding: 96px 32px">
-<div style="max-width: 1360px; margin: 0 auto">
-<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #0050C8; font-weight: 600">Pomysłodawcy</p>
-<h2 style="margin: 12px 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Ci, od których wszystko się zaczęło</h2>
-<p style="margin: 0 0 40px; font-size: 18px; color: #4A5878; max-width: 680px; line-height: 1.6">Duchowi i muzyczni ojcowie koncertu.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px">
-{% if people.pomyslodawcy ?? [] %}{% for p in people.pomyslodawcy %}{{ ui.personCard(p, lang, '#DCE6F2') }}{% endfor %}{% else %}
-<p style="margin: 0; grid-column: 1 / -1; color: #4A5878; font-size: 16px">{{ 'Lista w przygotowaniu.' | mk(lang) }}</p>
-{% endif %}
 </div>
 </div>
 </section>

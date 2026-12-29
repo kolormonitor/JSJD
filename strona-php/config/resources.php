@@ -8,8 +8,8 @@
 $STATUS = [['published', 'Opublikowane'], ['draft', 'Szkic']];
 
 $PEOPLE_SECTIONS = [
-  ['tworcy', 'Twórcy'], ['muzycy', 'Muzycy i soliści'], ['orkiestra', 'Orkiestra'],
-  ['pomyslodawcy', 'Pomysłodawcy'], ['kompozytorzy', 'Kompozytorzy'], ['chor', 'Chór'],
+  ['tworcy', 'Twórcy'], ['pomyslodawcy', 'Filary koncertu (pomysłodawcy i najważniejsi twórcy)'], ['muzycy', 'Muzycy i soliści'],
+  ['orkiestra', 'Orkiestra'], ['kompozytorzy', 'Kompozytorzy'], ['chor', 'Chór'],
   ['duszpasterze', 'Duszpasterze'], ['organizatorzy', 'Organizatorzy'], ['bez-nich', 'Bez nich nie byłoby koncertu'], ['media', 'Media'], ['dawni', 'Dołożyli swoje serce (współtwórcy z poprzednich lat)'],
 ];
 
