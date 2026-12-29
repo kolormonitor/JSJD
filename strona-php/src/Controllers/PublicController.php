@@ -271,6 +271,26 @@ final class PublicController extends Controller
         return $this->listPage('wydarzenia', 'site/events.twig', ['upcoming' => $upcoming, 'byYear' => $pairs, 'list' => $list, 'tab' => $tab, 'main' => $main], 'Wydarzenia');
     }
 
+    /** Najnowsze płyty ze sklepu, po jednej na rok (wersja z okładką, cena „od”). */
+    public static function latestAlbums(int $n): array
+    {
+        $by = [];
+        foreach (Media::attach(Db::all("SELECT * FROM products WHERE active = 1 AND category = 'muzyka' AND year IS NOT NULL ORDER BY year DESC, FIELD(format, 'cd', 'dvd', 'pendrive'), sort ASC LIMIT 60")) as $p) {
+            $y = (int) $p['year'];
+            if (!isset($by[$y])) {
+                if (count($by) >= $n) {
+                    break;
+                }
+                $by[$y] = ['year' => $y, 'title' => self::ALBUM_TITLES[$y] ?? '', 'product' => $p, 'from' => (int) $p['price']];
+            }
+            $by[$y]['from'] = min($by[$y]['from'], (int) $p['price']);
+            if (!$by[$y]['product']['media'] && !$by[$y]['product']['image_url'] && ($p['media'] || $p['image_url'])) {
+                $by[$y]['product'] = [...$p, 'slug' => $by[$y]['product']['slug']];
+            }
+        }
+        return array_values($by);
+    }
+
     private function findEvent(string $id): ?array
     {
         $e = null;
@@ -295,6 +315,7 @@ final class PublicController extends Controller
             'e' => $e, 'slots' => Events::slots($e), 'regOpen' => $open, 'tpay' => Tpay::enabled(), 'maxPer' => Events::maxPerOrder($e),
             'past' => (string) $e['starts_at'] < Util::now(), 'values' => [], 'errors' => [], 'startedAt' => (int) (microtime(true) * 1000),
             'title' => I18n::pick($e['title'], $this->req->lang), 'description' => mb_substr(Util::stripHtml(I18n::pick($e['description'] ?? null, $this->req->lang)), 0, 160),
+            'shopAlbums' => self::latestAlbums(3),
         ];
     }
 
