@@ -1,13 +1,13 @@
 {% extends "panel/layout.twig" %}
 {% from "panel/macros.twig" import header, field %}
 {% block main %}
-{{ header('Biblioteka zdjęć', title, m.width ~ ' × ' ~ m.height ~ ' px', '<a class="pn-btn" href="/panel/media">← Biblioteka</a>') }}
+{{ header('Biblioteka zdjęć', title, m.width ~ ' × ' ~ m.height ~ ' px', back ? '<a class="pn-btn pn-btn-primary" href="' ~ (back|e('html_attr')) ~ '" data-back-close>← Wróć do edycji strony</a>' : '<a class="pn-btn" href="/panel/media">← Biblioteka</a>') }}
 <div class="pn-edit">
   <div class="pn-card">
     <img class="pn-big-img" src="{{ url }}" alt="">
     <p class="pn-hint">Pliki: <a href="{{ urls.lg }}" target="_blank">duży</a> · <a href="{{ urls.md }}" target="_blank">średni</a> · <a href="{{ urls.sm }}" target="_blank">miniatura</a></p>
     <form method="post" class="pn-fields">
-      <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+      <input type="hidden" name="_csrf" value="{{ csrfToken() }}">{% if back %}<input type="hidden" name="wroc" value="{{ back }}">{% endif %}
       {{ field({ name: 'alt', label: 'Opis zdjęcia (dla niewidomych i Google)', type: 'text', i18n: true }, { alt: alt }, {}, {}) }}
       {{ field({ name: 'author', label: 'Autor zdjęcia', type: 'text' }, { author: m.author }, {}, {}) }}
       <div class="pn-focus" id="kadr">

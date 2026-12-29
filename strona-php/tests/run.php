@@ -198,7 +198,10 @@ check('panel: filtr nieprzypisanych', str_contains(req('GET', '/panel/darczyncy?
 $w = req('GET', '/wesprzyj')['body'];
 check('Wesprzyj: link do patronów u góry i grupa', str_contains($w, 'href="#patroni"') && str_contains($w, 'id="patroni"'));
 req('POST', "/panel/media/$looseId", ['_csrf' => $t, 'focus_y' => '20']);
-check('kadr zdjęcia w pionie zapisany', (int) $pdo->query("SELECT focus_y FROM media WHERE id = $looseId")->fetchColumn() === 20);
+$r = req('POST', "/panel/media/$looseId", ['_csrf' => $t, 'focus_y' => '30', 'wroc' => '/panel/strony/1']);
+check('po zapisie kadru zostaje powrót do edycji strony', str_contains($r['location'], 'wroc=%2Fpanel%2Fstrony%2F1') && str_contains(req('GET', "/panel/media/$looseId?wroc=/panel/strony/1")['body'], 'Wróć do edycji strony'));
+check('obcy adres powrotu jest ignorowany', !str_contains(req('GET', "/panel/media/$looseId?wroc=https://zla.pl")['body'], 'Wróć do edycji strony'));
+check('kadr zdjęcia w pionie zapisany', (int) $pdo->query("SELECT focus_y FROM media WHERE id = $looseId")->fetchColumn() === 30);
 check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 3);
 
 // Nabór i zgłoszenie do chóru

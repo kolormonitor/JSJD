@@ -40,6 +40,15 @@
     inp.addEventListener('input', upd); upd();
   });
 
+  // „Kadr” z formularza: zdjęcie otwiera się w nowej karcie z przyciskiem powrotu do tej strony
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.pn-thumb-crop');
+    if (a) a.href = a.href.split('?')[0].split('#')[0] + '?wroc=' + encodeURIComponent(location.pathname) + '#kadr';
+    var b = e.target.closest('[data-back-close]');
+    // Karta otwarta z edytora: zamknij ją, edytor z niezapisanymi zmianami czeka w poprzedniej karcie
+    if (b && window.opener && !window.opener.closed) { e.preventDefault(); window.close(); }
+  });
+
   // Lista: zaznacz wszystkie (zbiorcza zmiana)
   $$('[data-bulk-all]').forEach(function (all) {
     all.addEventListener('change', function () { $$('[data-bulk-id]').forEach(function (c) { c.checked = all.checked; }); });
@@ -158,7 +167,7 @@
   function thumb(m) {
     var d = document.createElement('div');
     d.className = 'pn-thumb'; d.dataset.id = m.id; d.draggable = true;
-    d.innerHTML = '<img src="' + m.url + '" alt=""><a class="pn-thumb-crop" href="/panel/media/' + m.id + '#kadr" target="_blank" title="Ustaw kadr">Kadr</a><button type="button" data-remove aria-label="Usuń">×</button>';
+    d.innerHTML = '<img src="' + m.url + '" alt=""><a class="pn-thumb-crop" href="/panel/media/' + m.id + '#kadr" target="_blank" rel="opener" title="Ustaw kadr">Kadr</a><button type="button" data-remove aria-label="Usuń">×</button>';
     return d;
   }
 

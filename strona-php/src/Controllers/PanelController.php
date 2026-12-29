@@ -786,7 +786,15 @@ final class PanelController extends Controller
         return $this->render('panel/media-edit.twig', [
             'title' => $m['original_name'] ?: $m['file'], 'm' => $m, 'alt' => I18n::parse($m['alt']), 'url' => Media::url($m, 'md'),
             'urls' => ['lg' => Media::url($m, 'lg'), 'md' => Media::url($m, 'md'), 'sm' => Media::url($m, 'sm')], 'used' => $used,
+            'back' => $this->backUrl($this->req->q('wroc')),
         ]);
+    }
+
+    /** Adres powrotu z edycji zdjęcia (tylko strony panelu). */
+    private function backUrl(?string $u): string
+    {
+        $u = (string) $u;
+        return preg_match('#^/panel/[a-z0-9/_-]*$#i', $u) && !str_starts_with($u, '/panel/media') ? $u : '';
     }
 
     protected function mediaSave(string $id): bool
@@ -800,7 +808,8 @@ final class PanelController extends Controller
         $fy = is_numeric($fy) ? max(0, min(100, (int) $fy)) : null;
         Db::update('media', ['alt' => $alt, 'author' => $this->req->str('author', 120) ?: null, 'focus_y' => $fy === 50 ? null : $fy, 'updated_at' => Util::now()], 'id = ?', [$id]);
         $this->pflash('Zapisano zdjęcie.');
-        return $this->redirect("/panel/media/$id");
+        $back = $this->backUrl($this->req->str('wroc', 200));
+        return $this->redirect("/panel/media/$id" . ($back ? '?wroc=' . rawurlencode($back) : ''));
     }
 
     protected function mediaReplace(string $id): bool
