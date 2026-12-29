@@ -49,8 +49,8 @@ html{scroll-behavior:smooth}
 <p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: #0050C8; font-weight: 600">Pomysłodawcy</p>
 <h2 style="margin: 12px 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 64px; font-weight: 900">Ci, od których wszystko się zaczęło</h2>
 <p style="margin: 0 0 40px; font-size: 18px; color: #4A5878; max-width: 680px; line-height: 1.6">Duchowi i muzyczni ojcowie koncertu.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 32px">
-{% if people.pomyslodawcy ?? [] %}{% for p in people.pomyslodawcy %}{{ ui.personBig(p, lang) }}{% endfor %}{% else %}
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px">
+{% if people.pomyslodawcy ?? [] %}{% for p in people.pomyslodawcy %}{{ ui.personCard(p, lang, '#EEF6FB') }}{% endfor %}{% else %}
 <p style="margin: 0; grid-column: 1 / -1; color: #4A5878; font-size: 16px">{{ 'Lista w przygotowaniu.' | mk(lang) }}</p>
 {% endif %}
 </div>

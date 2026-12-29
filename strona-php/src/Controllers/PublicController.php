@@ -575,7 +575,7 @@ final class PublicController extends Controller
     protected function person(string $id): bool
     {
         $p = Db::one("SELECT * FROM people WHERE id = ? AND status = 'published'", [(int) $id]);
-        if (!$p || trim(strip_tags((string) I18n::pick($p['bio'], 'pl'))) === '') {
+        if (!$p || (trim(strip_tags((string) I18n::pick($p['bio'], 'pl'))) === '' && trim((string) ($p['years'] ?? '')) === '')) {
             return $this->notFound();
         }
         $p = Media::attach([$p])[0];
