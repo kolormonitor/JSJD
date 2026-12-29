@@ -15,12 +15,24 @@ final class View
     /** Zmienne bieżącego renderowania (dostępne też w makrach). */
     public static array $vars = [];
 
+    private static function viewsStamp(): string
+    {
+        $h = '';
+        $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(APP_ROOT . '/views', \FilesystemIterator::SKIP_DOTS));
+        foreach ($it as $f) {
+            $h .= $f->getPathname() . ':' . $f->getSize() . ':' . $f->getMTime() . ';';
+        }
+        return substr(md5($h), 0, 12);
+    }
+
     public static function twig(): Environment
     {
         if (self::$twig) {
             return self::$twig;
         }
-        $cacheDir = APP_ROOT . '/storage/cache/twig';
+        // Pamięć szablonów w katalogu zależnym od stanu plików widoków (rozmiar i data każdego pliku).
+        // Po wgraniu nowej paczki powstaje nowy katalog, nawet gdy rozpakowane pliki mają starszą datę niż zapamiętana wersja.
+        $cacheDir = APP_ROOT . '/storage/cache/twig/' . self::viewsStamp();
         $twig = new Environment(new FilesystemLoader(APP_ROOT . '/views'), [
             'cache' => Env::isProd() ? $cacheDir : false,
             'auto_reload' => true,
