@@ -14,7 +14,7 @@ $TEMPLATES = [
     'label' => 'Strona główna',
     'fields' => [
       ['group' => 'Slider na górze'],
-      ['name' => 'slider', 'label' => 'Zdjęcia slidera (kolejność losowana przy każdym otwarciu strony)', 'type' => 'images'],
+      ['name' => 'slider', 'label' => 'Zdjęcia slidera (kolejność losowana przy każdym otwarciu strony)', 'type' => 'images', 'hint' => 'Wgrywaj zdjęcia tutaj: poziome zapiszą się w pełnej szerokości 3840 px. Zdjęcie oznaczone „małe” ma mniej niż 2400 px szerokości i na dużym ekranie może być nieostre.'],
       ['name' => 'marquee', 'label' => 'Pasek przewijany (hasła oddzielone średnikiem)', 'type' => 'text', 'i18n' => true],
       ['group' => 'Sekcje (puste pole = tekst domyślny)'],
       ['name' => 'news_label', 'label' => 'Aktualności: podpis sekcji', 'type' => 'text', 'i18n' => true],

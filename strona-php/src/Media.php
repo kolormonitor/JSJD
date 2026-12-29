@@ -11,6 +11,8 @@ namespace Jsjd;
 final class Media
 {
     /** Rozmiary: ramka szerokość × wysokość (bez powiększania). xl = 4K: poziome do 3840 × 2160, pionowe do 2160 wysokości. */
+    /** Poziome zdjęcia slidera: pełne 3840 px szerokości, bez limitu 2160 wysokości (slider ucina górę/dół na ekranie, nie w pliku). */
+    public const SLIDER_XL = [3840, 3840];
     public const SIZES = ['xl' => [3840, 2160], 'lg' => [2400, 2400], 'md' => [1200, 1200], 'sm' => [480, 480]];
 
     public static function mediaDir(): string
@@ -86,7 +88,11 @@ final class Media
         }
         $base = ($dir !== '' ? "$dir/" : '') . self::slugName($originalName) . '-' . bin2hex(random_bytes(4));
 
-        $dims = class_exists(\Imagick::class) ? self::withImagick($path, $base, self::SIZES) : self::withGd($path, $base, $info, self::SIZES);
+        $sizes = self::SIZES;
+        if (str_starts_with($dir, 'strona/home') && $info[0] >= $info[1]) {
+            $sizes['xl'] = self::SLIDER_XL;
+        }
+        $dims = class_exists(\Imagick::class) ? self::withImagick($path, $base, $sizes) : self::withGd($path, $base, $info, $sizes);
         return ['file' => $base, 'width' => $dims[0], 'height' => $dims[1], 'xl' => 1];
     }
 
@@ -101,9 +107,19 @@ final class Media
         @ini_set('memory_limit', '1024M');
         @set_time_limit(300);
         $sizes = ['xl' => self::SIZES['xl']];
+        if ($info[0] >= $info[1] && in_array((int) $m['id'], self::sliderIds(), true)) {
+            $sizes['xl'] = self::SLIDER_XL;
+        }
         class_exists(\Imagick::class) ? self::withImagick($orig, $m['file'], $sizes) : self::withGd($orig, $m['file'], $info, $sizes);
         Db::update('media', ['xl' => 1], 'id = ?', [$m['id']]);
         return true;
+    }
+
+    /** Id zdjęć w sliderze strony głównej. */
+    public static function sliderIds(): array
+    {
+        $c = json_decode((string) Db::val("SELECT content FROM pages WHERE slug = 'home'"), true) ?: [];
+        return array_map('intval', (array) ($c['slider'] ?? []));
     }
 
     /** Ile zdjęć czeka na wersję 4K i ma jeszcze oryginał. */

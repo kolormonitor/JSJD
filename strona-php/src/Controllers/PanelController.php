@@ -541,7 +541,7 @@ final class PanelController extends Controller
         }
         $out = [];
         foreach (Media::map($ids) as $id => $m) {
-            $out[$id] = ['id' => $id, 'url' => Media::url($m, 'sm'), 'name' => $m['original_name'] ?: $m['file']];
+            $out[$id] = ['id' => $id, 'url' => Media::url($m, 'sm'), 'name' => $m['original_name'] ?: $m['file'], 'small' => (int) $m['width'] > 0 && (int) $m['width'] < 2400];
         }
         return $out;
     }

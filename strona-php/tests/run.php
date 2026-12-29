@@ -214,7 +214,13 @@ req('POST', '/panel/media/upload', ['_csrf' => $t, 'files[]' => new CURLFile($bi
 $pf = $pdo->query('SELECT file FROM media ORDER BY id DESC LIMIT 1')->fetchColumn();
 $xs = @getimagesize($env['UPLOAD_DIR'] . "/media/$pf-xl.webp");
 check('pionowe zdjęcie 4K: 2160 px wysokości, bez kadrowania', $xs && $xs[1] === 2160 && $xs[0] === 1296, json_encode($xs));
-check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 4);
+$wide = sys_get_temp_dir() . '/jsjd-poziom.jpg';
+$im = imagecreatetruecolor(6000, 4000); imagejpeg($im, $wide); imagedestroy($im);
+req('POST', '/panel/media/upload', ['_csrf' => $t, 'section' => 'strona', 'slug' => 'home', 'files[]' => new CURLFile($wide, 'image/jpeg', 'slider.jpg')], ['Accept: application/json', "X-CSRF-Token: $t"], true);
+$sf = $pdo->query('SELECT file FROM media ORDER BY id DESC LIMIT 1')->fetchColumn();
+$xs = @getimagesize($env['UPLOAD_DIR'] . "/media/$sf-xl.webp");
+check('zdjęcie slidera: pełne 3840 px szerokości', $xs && $xs[0] === 3840 && $xs[1] === 2560, json_encode($xs));
+check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 5);
 
 // Nabór i zgłoszenie do chóru
 $t = csrf('/panel/nabory/nowy');
