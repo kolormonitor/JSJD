@@ -99,7 +99,7 @@
 
   // Przyciski, które długo pracują (np. import): pokaż komunikat i zablokuj ponowne kliknięcie
   $$('form[data-busy]').forEach(function (f) {
-    f.addEventListener('submit', function () { var b = f.querySelector('button[type=submit]'); if (b) { b.disabled = true; b.textContent = f.dataset.busy; } });
+    f.addEventListener('submit', function (e) { if (e.defaultPrevented) return; var b = f.querySelector('button[type=submit]'); if (b) { b.disabled = true; b.textContent = f.dataset.busy; } });
   });
 
   // Biblioteka zdjęć w okienku

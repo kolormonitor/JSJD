@@ -79,6 +79,7 @@ final class Importer
             'srcPhotos' => count(glob(self::photosDir() . '/*.{jpg,jpeg,png,webp}', GLOB_BRACE) ?: []),
             'remoteImages' => $remote,
             'looseMedia' => self::looseMedia(),
+            'originals' => Media::originalsStats(),
         ];
     }
 

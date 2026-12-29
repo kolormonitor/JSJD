@@ -9,5 +9,5 @@
 <table><thead><tr><th>#</th><th>Nazwisko i imię</th><th>Miejscowość</th><th>Telefon</th><th>Podpis</th></tr></thead>
 <tbody>{% for r in g[1] %}<tr><td>{{ loop.index }}</td><td>{{ r.last_name }} {{ r.first_name }}</td><td>{{ r.data.city }}</td><td>{{ r.data.phone }}</td><td class="sig"></td></tr>{% endfor %}</tbody></table>
 {% endfor %}
-<script src="/static/js/panel.js?v=6"></script>
+<script src="/static/js/panel.js?v=7"></script>
 </body></html>

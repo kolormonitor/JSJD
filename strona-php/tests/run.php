@@ -202,6 +202,12 @@ $r = req('POST', "/panel/media/$looseId", ['_csrf' => $t, 'focus_y' => '30', 'wr
 check('po zapisie kadru zostaje powrót do edycji strony', str_contains($r['location'], 'wroc=%2Fpanel%2Fstrony%2F1') && str_contains(req('GET', "/panel/media/$looseId?wroc=/panel/strony/1")['body'], 'Wróć do edycji strony'));
 check('obcy adres powrotu jest ignorowany', !str_contains(req('GET', "/panel/media/$looseId?wroc=https://zla.pl")['body'], 'Wróć do edycji strony'));
 check('kadr zdjęcia w pionie zapisany', (int) $pdo->query("SELECT focus_y FROM media WHERE id = $looseId")->fetchColumn() === 30);
+check('nowe zdjęcia bez oryginału', !glob($env['ORIGINALS_DIR'] . '/wydarzenia/2027/*') && !glob($env['ORIGINALS_DIR'] . '/biblioteka/*/*'));
+@mkdir($env['ORIGINALS_DIR'] . '/stare', 0775, true);
+file_put_contents($env['ORIGINALS_DIR'] . '/stare/x.jpg', str_repeat('x', 1000));
+check('panel pokazuje rozmiar starych oryginałów', str_contains(req('GET', '/panel/import')['body'], 'Usuń oryginały'));
+req('POST', '/panel/import', ['_csrf' => $t, 'what' => 'oryginaly']);
+check('przycisk usuwa stare oryginały', !is_file($env['ORIGINALS_DIR'] . '/stare/x.jpg'));
 check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 3);
 
 // Nabór i zgłoszenie do chóru

@@ -34,5 +34,12 @@
     <p class="pn-hint">Przenosi zdjęcia wgrane wcześniej do katalogów: galeria/nazwa-galerii, wydarzenia/rok, aktualnosci/rok, ludzie, sklep, strona, biblioteka/rok. Stare adresy zdjęć dalej działają. Jedno kliknięcie przenosi do 300 zdjęć; luzem leży jeszcze: {{ status.looseMedia }}.</p>
     <button class="pn-btn" type="submit"{% if not status.looseMedia %} disabled{% endif %}>Uporządkuj kolejne 300</button>
   </form>
+  {% set mb = (status.originals[1] / 1048576) | round(1) %}
+  <form method="post" data-busy="Usuwam oryginały…" data-confirm="Usunąć {{ status.originals[0] }} oryginałów ({{ mb }} MB)? Zdjęcia na stronie zostaną, ale pełnej rozdzielczości nie da się potem odzyskać z serwera.">
+    <input type="hidden" name="_csrf" value="{{ csrfToken() }}"><input type="hidden" name="what" value="oryginaly">
+    <p class="pn-box-title">5. Usuń stare oryginały zdjęć</p>
+    <p class="pn-hint">Nowe zdjęcia nie zachowują już oryginału (strona używa wersji do 2400 px). Wcześniej wgrane oryginały leżą w storage/originals: {{ status.originals[0] }} plików, {{ mb }} MB. Usunięcie nie zmienia niczego na stronie.</p>
+    <button class="pn-btn pn-btn-danger" type="submit"{% if not status.originals[0] %} disabled{% endif %}>Usuń oryginały ({{ mb }} MB)</button>
+  </form>
 </div>
 {% endblock %}

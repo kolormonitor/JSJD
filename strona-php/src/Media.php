@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace Jsjd;
 
 /**
- * Zdjęcia: oryginał zostaje w storage/originals, a na stronę trafiają trzy rozmiary WebP
+ * Zdjęcia: na stronę trafiają trzy rozmiary WebP (oryginału nie zachowujemy; stare oryginały w storage/originals można usunąć w panelu)
  * (lg 2400 px, md 1200 px, sm 480 px) w public_html/uploads/media.
  * Używa Imagick, jeśli serwer go ma, a w przeciwnym razie GD.
  */
@@ -75,16 +75,12 @@ final class Media
         if (!$info || empty($info[0])) {
             throw new \RuntimeException('To nie jest obraz.');
         }
-        foreach ([self::mediaDir(), self::originalsDir()] as $d) {
-            $d .= $dir !== '' ? "/$dir" : '';
-            if (!is_dir($d)) {
-                mkdir($d, 0775, true);
-            }
+        // Oryginału nie zachowujemy (Grzegorz, 29.12.2026): wystarczą rozmiary do strony.
+        $d = self::mediaDir() . ($dir !== '' ? "/$dir" : '');
+        if (!is_dir($d)) {
+            mkdir($d, 0775, true);
         }
         $base = ($dir !== '' ? "$dir/" : '') . self::slugName($originalName) . '-' . bin2hex(random_bytes(4));
-        $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION)) ?: 'jpg';
-        $ext = preg_match('/^[a-z0-9]{2,5}$/', $ext) ? $ext : 'jpg';
-        copy($path, self::originalsDir() . "/$base.$ext");
 
         $dims = class_exists(\Imagick::class) ? self::withImagick($path, $base) : self::withGd($path, $base, $info);
         return ['file' => $base, 'width' => $dims[0], 'height' => $dims[1]];
@@ -189,6 +185,42 @@ final class Media
         foreach (glob(self::originalsDir() . "/$base.*") ?: [] as $f) {
             @unlink($f);
         }
+    }
+
+    /** Stare oryginały w storage/originals: [liczba plików, bajty]. */
+    public static function originalsStats(): array
+    {
+        $n = 0;
+        $bytes = 0;
+        $dir = self::originalsDir();
+        if (is_dir($dir)) {
+            foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)) as $f) {
+                if ($f->isFile()) {
+                    $n++;
+                    $bytes += $f->getSize();
+                }
+            }
+        }
+        return [$n, $bytes];
+    }
+
+    /** Usuwa wszystkie stare oryginały (zdjęcia na stronie zostają). */
+    public static function deleteOriginals(): int
+    {
+        $dir = self::originalsDir();
+        if (!is_dir($dir)) {
+            return 0;
+        }
+        $n = 0;
+        $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
+        foreach ($it as $f) {
+            if ($f->isDir()) {
+                @rmdir($f->getPathname());
+            } elseif (@unlink($f->getPathname())) {
+                $n++;
+            }
+        }
+        return $n;
     }
 
     /** Przenosi pliki zdjęcia (3 rozmiary i oryginał) do podkatalogu i zapisuje nową nazwę. */
