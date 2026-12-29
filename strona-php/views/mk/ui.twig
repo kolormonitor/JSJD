@@ -102,11 +102,13 @@
 
 {#- Ludzie: mała karta osoby (portret 4:5, imię, funkcja) -#}
 {% macro personCard(p, lang, bg = '#E3E8FF', dark = false) %}
-<div id="o-{{ p.id }}" style="display: flex; flex-direction: column; gap: 6px">
+{% set more = (p.bio | pick(lang) | striptags | trim) != '' %}
+{% if more %}<a href="{{ personUrl(p) }}" id="o-{{ p.id }}" class="pp-card" style="display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none">{% else %}<div id="o-{{ p.id }}" style="display: flex; flex-direction: column; gap: 6px">{% endif %}
 {% if p.media %}<img src="{{ p.media | img('md') }}" alt="{{ p.name }}" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 2px; background: {{ bg }}; object-fit: cover; display: block">{% else %}<div style="width: 100%; aspect-ratio: 4 / 5; border-radius: 2px; background: {{ bg }}; display: flex; align-items: center; justify-content: center; color: {{ dark ? '#BFEAFA' : '#4A5878' }}; font-size: 13px">Portret</div>{% endif %}
 <p style="margin: 10px 0 0; font-weight: 700; font-size: 17px;{% if dark %} color: #FFFFFF{% endif %}">{{ p.name }}</p>
 <p style="margin: 0; color: {{ dark ? '#BFEAFA' : '#4A5878' }}; font-size: 15px;{% if dark %} font-weight: 600{% endif %}">{{ p.role | pick(lang) }}</p>
-</div>
+{% if p.yearsLabel ?? '' %}<p style="margin: 0; color: {{ dark ? '#7FD3F2' : '#0050C8' }}; font-size: 13px; font-weight: 700">{{ 'Na koncercie' | mk(lang) }}: {{ p.yearsLabel }}</p>{% endif %}
+{% if more %}<span class="pp-more" style="margin-top: 2px; font-weight: 800; font-size: 14px; color: {{ dark ? '#7FD3F2' : '#0050C8' }}">{{ 'Poznaj bliżej →' | mk(lang) }}</span></a>{% else %}</div>{% endif %}
 {% endmacro %}
 
 {#- Ludzie: duża karta (portret obok, biogram) -#}
@@ -116,6 +118,7 @@
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 32px; font-weight: 900">{{ p.name }}</h3>
 <p style="margin: 0; color: {{ dark ? '#BFEAFA' : '#0050C8' }}; font-weight: 600">{{ p.role | pick(lang) }}</p>
+{% if p.yearsLabel ?? '' %}<p style="margin: 0; color: {{ dark ? '#BFEAFA' : '#4A5878' }}; font-size: 14px; font-weight: 700">{{ 'Na koncercie' | mk(lang) }}: {{ p.yearsLabel }}</p>{% endif %}
 {% if p.bio | pick(lang) %}<div style="margin: 0; color: {{ dark ? '#E3E8FF' : '#4A5878' }}; line-height: 1.6">{{ p.bio | pick(lang) | raw }}</div>{% endif %}
 </div>
 </article>

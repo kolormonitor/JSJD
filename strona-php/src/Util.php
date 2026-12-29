@@ -51,6 +51,22 @@ final class Util
         return $t === false ? null : $t;
     }
 
+    /** Lata zapisane po przecinku jako krótki opis: „2003–2010, 2015, 2026”. */
+    public static function yearsLabel(?string $csv): string
+    {
+        $ys = array_values(array_unique(array_map('intval', array_filter(explode(',', (string) $csv), 'is_numeric'))));
+        sort($ys);
+        $parts = [];
+        for ($i = 0, $n = count($ys); $i < $n; $i++) {
+            $start = $ys[$i];
+            while ($i + 1 < $n && $ys[$i + 1] === $ys[$i] + 1) {
+                $i++;
+            }
+            $parts[] = $start === $ys[$i] ? (string) $start : ($ys[$i] - $start === 1 ? $start . ", " . $ys[$i] : $start . "–" . $ys[$i]);
+        }
+        return implode(', ', $parts);
+    }
+
     public static function fmtDate(mixed $v, string $lang = 'pl', array $opts = []): string
     {
         $t = self::ts($v);

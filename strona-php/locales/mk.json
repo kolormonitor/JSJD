@@ -1129,7 +1129,10 @@
 "Patronat honorowy": "Honorary patronage",
 "Darczyńcy indywidualni": "Individual donors",
 "Dziękujemy wszystkim, którzy wsparli koncert. Publikujemy osoby, które się na to zgodziły. Jeśli Twojego nazwiska brakuje, napisz:": "Thank you to everyone who supported the concert. We list the people who agreed to it. If your name is missing, write to:",
-"Patronat medialny": "Media patronage"
+"Patronat medialny": "Media patronage",
+"Poznaj bliżej →": "Read more →",
+"← Ludzie koncertu": "← Concert people",
+"← Wszyscy ludzie koncertu": "← All concert people"
 },
 "de": {
 "Zdjęcia z koncertów": "Fotos von den Konzerten",
@@ -2261,7 +2264,10 @@
 "Patronat honorowy": "Schirmherrschaft",
 "Darczyńcy indywidualni": "Einzelspender",
 "Dziękujemy wszystkim, którzy wsparli koncert. Publikujemy osoby, które się na to zgodziły. Jeśli Twojego nazwiska brakuje, napisz:": "Danke an alle, die das Konzert unterstützt haben. Wir nennen die Personen, die zugestimmt haben. Fehlt Ihr Name, schreiben Sie an:",
-"Patronat medialny": "Medienpartnerschaft"
+"Patronat medialny": "Medienpartnerschaft",
+"Poznaj bliżej →": "Mehr erfahren →",
+"← Ludzie koncertu": "← Menschen des Konzerts",
+"← Wszyscy ludzie koncertu": "← Alle Menschen des Konzerts"
 },
 "es": {
 "Zdjęcia z koncertów": "Fotos de los conciertos",
@@ -3399,6 +3405,9 @@
 "Patronat honorowy": "Patrocinio de honor",
 "Darczyńcy indywidualni": "Donantes individuales",
 "Dziękujemy wszystkim, którzy wsparli koncert. Publikujemy osoby, które się na to zgodziły. Jeśli Twojego nazwiska brakuje, napisz:": "Gracias a todos los que apoyaron el concierto. Publicamos a las personas que dieron su permiso. Si falta su nombre, escriba a:",
-"Patronat medialny": "Patrocinio mediático"
+"Patronat medialny": "Patrocinio mediático",
+"Poznaj bliżej →": "Conocer más →",
+"← Ludzie koncertu": "← Personas del concierto",
+"← Wszyscy ludzie koncertu": "← Todas las personas del concierto"
 }
 }

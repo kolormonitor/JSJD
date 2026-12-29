@@ -34,6 +34,7 @@ final class PublicController extends Controller
             ['GET', '/wydarzenia/{id}', 'eventPage'],
             ['POST', '/wydarzenia/{id}', 'eventRegister'],
             ['GET', '/ludzie', 'people'],
+            ['GET', '/ludzie/{id}', 'person'],
             ['GET', '/utwory', 'songs'],
             ['GET', '/reportaze', 'reports'],
             ['GET', '/filmy', 'filmsRedirect'],
@@ -540,6 +541,13 @@ final class PublicController extends Controller
     protected function people(): bool
     {
         $people = Media::attach(Db::all("SELECT * FROM people WHERE status = 'published' ORDER BY sort ASC, name ASC"));
+        $last = 0;
+        foreach ($people as &$x) {
+            $x['yearList'] = array_map('intval', array_filter(explode(',', (string) ($x['years'] ?? '')), 'is_numeric'));
+            $x['yearsLabel'] = Util::yearsLabel($x['years'] ?? '');
+            $last = max($last, ...($x['yearList'] ?: [0]));
+        }
+        unset($x);
         $by = [];
         foreach ($people as $x) {
             // Osoba trafia tylko do sekcji zaznaczonych w panelu (może być w kilku).
@@ -547,7 +555,34 @@ final class PublicController extends Controller
                 $by[$sec][] = $x;
             }
         }
+        // Soliści: najpierw ci z ostatniej edycji i grający od początku (2003), potem według liczby lat.
+        // Gdy nikt nie ma zaznaczonych lat, kolejność zostaje z panelu.
+        if ($last && !empty($by['muzycy'])) {
+            $rank = function (array $x) use ($last): array {
+                $inLast = in_array($last, $x['yearList'], true);
+                $first = in_array(2003, $x['yearList'], true);
+                return [($inLast && $first) ? 0 : (($inLast || $first) ? 1 : 2), -count($x['yearList'])];
+            };
+            $idx = array_flip(array_keys($by['muzycy']));
+            $list = $by['muzycy'];
+            uksort($list, fn ($a, $b) => [$rank($list[$a]), $idx[$a]] <=> [$rank($list[$b]), $idx[$b]]);
+            $by['muzycy'] = array_values($list);
+        }
         return $this->listPage('ludzie', 'site/people.twig', ['people' => $by], 'Ludzie koncertu');
+    }
+
+    /** Podstrona osoby z pełnym biogramem. */
+    protected function person(string $id): bool
+    {
+        $p = Db::one("SELECT * FROM people WHERE id = ? AND status = 'published'", [(int) $id]);
+        if (!$p || trim(strip_tags((string) I18n::pick($p['bio'], 'pl'))) === '') {
+            return $this->notFound();
+        }
+        $p = Media::attach([$p])[0];
+        $p['yearsLabel'] = Util::yearsLabel($p['years'] ?? '');
+        $name = (string) $p['name'];
+        $bio = mb_substr(Util::stripHtml((string) I18n::pick($p['bio'], $this->req->lang)), 0, 160);
+        return $this->render('site/person.twig', ['page' => Content::page('ludzie'), 'title' => $name, 'description' => $bio, 'person' => $p]);
     }
 
     // --- Filmy ---

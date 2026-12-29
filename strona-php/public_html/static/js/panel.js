@@ -102,6 +102,14 @@
     f.addEventListener('submit', function (e) { if (e.defaultPrevented) return; var b = f.querySelector('button[type=submit]'); if (b) { b.disabled = true; b.textContent = f.dataset.busy; } });
   });
 
+  // Pola wyboru: zaznacz / odznacz wszystkie
+  $$('[data-checks-all],[data-checks-none]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var box = b.parentNode.nextElementSibling, on = b.hasAttribute('data-checks-all');
+      $$('input[type=checkbox]', box).forEach(function (c) { c.checked = on; });
+    });
+  });
+
   // Stronicowanie: przejście do wpisanego numeru strony (zachowuje wyszukiwanie i filtry)
   $$('form[data-pager-go]').forEach(function (f) {
     f.addEventListener('submit', function (e) {

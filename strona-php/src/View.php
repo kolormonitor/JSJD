@@ -58,6 +58,7 @@ final class View
         $twig->addFunction(new TwigFunction('money', fn ($v) => Util::money($v)));
         $twig->addFunction(new TwigFunction('mediaUrl', fn ($m, string $s = 'lg') => Media::url(is_array($m) ? $m : null, $s)));
         $twig->addFunction(new TwigFunction('csrfToken', fn () => App::csrfToken()));
+        $twig->addFunction(new TwigFunction('personUrl', fn (array $ctx, array $p) => I18n::url($lang($ctx), '/ludzie/' . (int) $p['id'] . '-' . \Jsjd\Util::slugify((string) $p['name'], 60)), ['needs_context' => true]));
         $twig->addFunction(new TwigFunction('postUrl', fn (array $ctx, array $p) => !empty($p['link']) ? (str_starts_with((string) $p['link'], '/') ? I18n::url($lang($ctx), (string) $p['link']) : (string) $p['link']) : I18n::url($lang($ctx), '/aktualnosci/' . ($p['slug'] ?? '')), ['needs_context' => true]));
         $twig->addFunction(new TwigFunction('path', fn (array $e) => \Jsjd\Events::path($e)));
         $twig->addFunction(new TwigFunction('evTimes', fn (array $e) => \Jsjd\Events::times($e['times'] ?? '')));

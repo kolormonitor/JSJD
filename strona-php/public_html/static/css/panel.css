@@ -125,3 +125,5 @@ textarea.pn-in{height:auto;padding:10px 12px}
 .pn-brand-site:hover .pn-brand-ico{background:#45B8E2}
 .pn-checks{display:flex;flex-wrap:wrap;gap:8px 18px}.pn-checks label{display:flex;align-items:center;gap:6px;font-weight:600}
 [hidden]{display:none!important}
+.pn-checks-tools{display:flex;gap:8px;margin:0 0 8px}.pn-checks-tools .pn-btn{height:32px;font-size:13px}
+.pn-checks-compact{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px 10px}

@@ -1570,6 +1570,9 @@ final class PanelController extends Controller
         if ($type === 'select') {
             return array_column($f['options'], 1, 0)[$v] ?? ($v ?: '—');
         }
+        if ($type === 'checks' && !empty($f['compact'])) {
+            return Util::yearsLabel((string) $v) ?: '—';
+        }
         if ($type === 'checks') {
             $labels = array_column($f['options'], 1, 0);
             return implode(', ', array_map(fn ($k) => $labels[$k] ?? $k, array_filter(explode(',', (string) $v)))) ?: '—';
