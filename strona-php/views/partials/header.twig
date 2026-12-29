@@ -20,7 +20,7 @@
   { label: t('nav.shop'), href: '/sklep' },
   { label: t('nav.contact'), href: '/kontakt' }
 ] %}
-<header class="jh-bar{% if not isHome %} jh-solid{% endif %}">
+<header class="jh-bar{% if not isHome and not overlay %} jh-solid{% endif %}">
   <div class="jh-row">
     <a href="{{ url('/') }}" class="jh-brand">
       <span class="jh-logo"><img src="/static/img/logo-kolo.jpg" alt="{{ t('site.logoAlt') }}" width="64" height="64"></span>
@@ -30,8 +30,8 @@
     <nav class="jh-nav" aria-label="{{ t('nav.main') }}">
       {% for item in menu %}
       <div class="jh-dd">
-        <a href="{{ url(item.href) }}" class="jh-link"{% if item.kids %} aria-haspopup="true"{% endif %}>{{ item.label }}{% if item.kids %}{{ icon('chevron') |raw }}{% endif %}</a>
-        {% if item.kids %}<div class="jh-sub" role="menu">{% for k in item.kids %}<a href="{{ url(k.href) }}" role="menuitem" class="jh-sublink">{{ k.label }}</a>{% endfor %}</div>{% endif %}
+        {% set on = section == item.href or (item.kids and section in item.kids|map(k => k.href)) %}<a href="{{ url(item.href) }}" class="jh-link{% if on %} is-on{% endif %}"{% if item.kids %} aria-haspopup="true"{% endif %}>{{ item.label }}{% if item.kids %}{{ icon('chevron') |raw }}{% endif %}</a>
+        {% if item.kids %}<div class="jh-sub" role="menu">{% for k in item.kids %}<a href="{{ url(k.href) }}" role="menuitem" class="jh-sublink"{% if section == k.href %} style="color:#7FD3F2"{% endif %}>{{ k.label }}</a>{% endfor %}</div>{% endif %}
       </div>
       {% endfor %}
     </nav>

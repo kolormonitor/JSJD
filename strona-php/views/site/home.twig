@@ -1,140 +1,211 @@
-{% extends "site/layout.twig" %}
-{% from "site/macros.twig" import kicker, newsCard, eventRow %}
-{% block content %}
-<section class="hero" aria-roledescription="{{ t('home.carousel') }}" aria-label="{{ t('home.photos') }}">
-  {% for m in slides %}
-  <img class="hero-slide{% if loop.first %} is-on{% endif %}" src="{{ m | img('lg') }}" srcset="{{ m | img('md') }} 1200w, {{ m | img('lg') }} 2400w" sizes="100vw" alt="{{ m.alt | pick(lang) }}" {% if not loop.first %}loading="lazy"{% endif %}>
-  {% else %}
-  <div class="hero-empty"></div>
-  {% endfor %}
-  {% if slides|length > 1 %}
-  <button type="button" class="hero-arrow hero-prev" aria-label="{{ t('home.prev') }}">‹</button>
-  <button type="button" class="hero-arrow hero-next" aria-label="{{ t('home.next') }}">›</button>
-  {% endif %}
-  <div class="hero-inner wrap">
-    <div class="hero-belt">
-      <div class="belt belt-btns">
-        <a class="btn btn-white" href="{{ url('/wesprzyj') }}">{{ t('cta.support') }}</a>
-        <a class="btn btn-white" href="{{ url('/dolacz') }}">{{ t('cta.join') }}</a>
-        {% if settings.live_on %}<a class="btn btn-outline-white" href="{{ url('/transmisja') }}">▶ {{ t('nav.live') }}</a>{% endif %}
-      </div>
-      <div class="belt belt-count" data-countdown="{{ settings.concert_date | inputDate }}" aria-label="{{ t('home.countdown') }}">
-        <div class="cnt"><b data-u="d">–</b><span>{{ t('home.days') }}</span></div>
-        <div class="cnt"><b data-u="h">–</b><span>{{ t('home.hours') }}</span></div>
-        <div class="cnt"><b data-u="m">–</b><span>{{ t('home.min') }}</span></div>
-        <div class="cnt"><b data-u="s">–</b><span>{{ t('home.sec') }}</span></div>
-      </div>
-    </div>
-    {% if slides|length > 1 %}<div class="hero-dots">{% for m in slides %}<button type="button" aria-label="{{ t('home.photo') }} {{ loop.index }}"{% if loop.first %} class="is-on"{% endif %}></button>{% endfor %}</div>{% endif %}
-  </div>
+{% extends "site/mk.twig" %}
+{% import "mk/ui.twig" as ui %}
+{% block mkstyle %}<style>
+@keyframes jsjd-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.jsjd-track{display:inline-flex;animation:jsjd-marquee 60s linear infinite}
+.jsjd-slide{transition:opacity 1.2s ease}
+@media (max-width: 760px){.jsjd-belt{display:grid !important;width:100% !important;gap:8px !important;padding:10px !important}.jsjd-belt-btns{grid-template-columns:repeat(2,1fr) !important}.jsjd-belt-btns.has-stream{grid-template-columns:repeat(3,1fr) !important}.jsjd-belt-btns a{justify-content:center !important;padding:0 6px !important;font-size:18px !important;white-space:nowrap}.jsjd-belt-count{grid-template-columns:repeat(4,1fr) !important}.jsjd-cnt{min-width:0 !important}}
+@media (max-width: 760px){.jsjd-arrow{display:none !important}.jsjd-yt-big{grid-column:auto !important;grid-row:auto !important}}
+@media (max-width: 520px){.mk-albums{grid-template-columns:1fr !important}.mk-album-txt{padding-left:0 !important}}
+@media (prefers-reduced-motion: reduce){.jsjd-track{animation:none}.jsjd-slide{transition:none}}
+</style>{% endblock %}
+{% block page %}
+{% set pool = slides|length ? slides : ['dron-park.jpg','chor-na-scenie.jpg','publicznosc-slonce.jpg','dron-tlum-czerwony.jpg','krag-swiec.jpg','zdjecie-grupowe.jpg','dron-tlum-zielony.jpg','chor-grupa.jpg','swiece-dziewczyny.jpg','artysci-na-scenie.jpg']|map(f => '/static/mk/' ~ f) %}
+{% set live = settings.live_on %}
+<section class="hero" aria-roledescription="karuzela" aria-label="Zdjęcia z koncertów" style="position: relative; min-height: 780px; color: #FFFFFF; display: flex; align-items: flex-end; background: #0050C8; border-radius: 4px">
+{% for s in pool %}
+<img class="jsjd-slide hero-slide{% if loop.first %} is-on{% endif %}" src="{{ ui.src(s, 'lg')|trim }}"{% if s.file is defined %} srcset="{{ s | img('md') }} 1200w, {{ s | img('lg') }} 2400w" sizes="100vw"{% endif %} alt="{{ s.alt is defined ? s.alt|pick(lang) : '' }}"{% if not loop.first %} loading="lazy"{% endif %} style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: {{ loop.first ? 1 : 0 }}">
+{% endfor %}
+{% if pool|length > 1 %}
+<button type="button" class="jsjd-arrow hero-prev" aria-label="Poprzednie zdjęcie" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); background: rgba(0,80,200,0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; left: 24px">‹</button>
+<button type="button" class="jsjd-arrow hero-next" aria-label="Następne zdjęcie" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); background: rgba(0,80,200,0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; right: 24px">›</button>
+{% endif %}
+<div style="position: relative; width: 100%">
+<div style="max-width: 1360px; margin: 0 auto; padding: 40px 32px 36px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-end; justify-content: space-between">
+<div class="jsjd-belt jsjd-belt-btns{% if live %} has-stream{% endif %}" style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; background: linear-gradient(180deg, rgba(0,80,200,0.82) 0%, rgba(0,80,200,0.62) 100%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.22); padding: 12px; min-height: 78px; box-sizing: border-box">
+<a href="{{ url('/wesprzyj') }}" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; display: inline-flex; align-items: center; height: 54px; box-sizing: border-box; padding: 0 26px; background: #45B8E2; color: #0B1B3F">Wesprzyj</a>
+<a href="{{ url('/dolacz') }}" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; display: inline-flex; align-items: center; height: 54px; box-sizing: border-box; padding: 0 26px; background: #FFFFFF; color: #0050C8">Dołącz</a>
+{% if live %}
+<a href="{{ url('/transmisja') }}" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; display: inline-flex; align-items: center; height: 54px; box-sizing: border-box; padding: 0 26px; border: 2px solid #FFFFFF; color: #FFFFFF">▶ Transmisja</a>
+{% endif %}
+</div>
+<div class="jsjd-belt jsjd-belt-count" data-countdown="{{ settings.concert_date | inputDate }}" aria-label="{{ t('home.countdown') }}" style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(180deg, rgba(0,80,200,0.82) 0%, rgba(0,80,200,0.62) 100%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.22); padding: 12px; min-height: 78px; box-sizing: border-box">
+{% for c in [['d', 'dni'], ['h', 'godz'], ['m', 'min'], ['s', 'sek']] %}
+<div class="jsjd-cnt" style="min-width: 76px; height: 54px; box-sizing: border-box; padding: 6px 8px; background: rgba(255,255,255,0.1); text-align: center; display: flex; flex-direction: column; justify-content: center">
+<div data-u="{{ c[0] }}" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 0.9">–</div>
+<div style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 3px">{{ c[1] }}</div>
+</div>
+{% endfor %}
+</div>
+</div>
+</div>
+</div>
 </section>
 
-<h1 class="sr-only">Koncert Jednego Serca Jednego Ducha</h1>
+<h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">Koncert Jednego Serca Jednego Ducha</h1>
 
-{% set marquee = f('marquee') ?: (settings.concert_date |fdate(lang)) ~ '; ' ~ settings.concert_place ~ '; ' ~ t('home.corpusChristi') ~ '; ' ~ t('home.worship') %}
-<div class="marquee" aria-hidden="true"><div class="marquee-track">{% for i in range(0, (8) - 1) %}{% for part in marquee|split(';') %}<span>{{ part | trim }}</span><span>·</span>{% endfor %}{% endfor %}</div></div>
+{% set marquee = f('marquee') ?: (settings.concert_date | date('d.m.Y')) ~ ';' ~ settings.concert_place ~ ';' ~ 'Boże Ciało' ~ ';' ~ 'Uwielbienie' %}
+<div aria-hidden="true" style="background: #45B8E2; color: #0B1B3F; overflow: hidden; white-space: nowrap; padding: 12px 0">
+<div class="jsjd-track" style="font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; font-weight: 700; font-size: 30px; gap: 36px; letter-spacing: 0.06em; padding-right: 36px">{% for i in 1..8 %}{% for part in marquee|split(';') %}<span>{{ part|trim }}</span><span>·</span>{% endfor %}{% endfor %}</div>
+</div>
 
-<section id="aktualnosci" class="sec sec-tint">
-  <div class="wrap">
-    <div class="sec-head"><p class="kicker">01 — {{ f('news_label') ?: t('nav.news') }}</p><a class="more" href="{{ url('/aktualnosci') }}">{{ t('home.allNews') }} ↗</a></div>
-    <div class="cards3">
-      {% for p in posts %}{{ newsCard(p, loop.index, lang, url, t) }}{% else %}<p>{{ t('news.none') }}</p>{% endfor %}
-    </div>
-  </div>
+<section id="aktualnosci" style="background: #EEF6FB; padding: 104px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px">{{ ui.kicker('01 — ' ~ (f('news_label') ?: 'Aktualności'), '#45B8E2', '0 0 28px') }}{{ ui.more('Wszystkie aktualności ↗', url('/aktualnosci')) }}</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
+{% for p in posts %}{{ ui.newsCard(p, loop.index, lang, url) }}{% else %}<p style="margin: 0; color: #4A5878">{{ t('news.none') }}</p>{% endfor %}
+</div>
+</div>
 </section>
 
-<section id="wydarzenia" class="sec">
-  <div class="wrap">
-    <div class="sec-head sec-head-end"><div>{{ kicker('02', t('nav.events')) }}<h2 class="h-xl">{{ f('events_title') ?: t('home.eventsTitle') }}</h2></div><a class="more" href="{{ url('/wydarzenia') }}">{{ t('home.calendar') }} ↗</a></div>
-    <div class="ev-list">
-      {% for e in events %}{{ eventRow(e, lang, t) }}{% else %}<p class="muted">{{ t('events.none') }}</p>{% endfor %}
-    </div>
-  </div>
+<section id="wydarzenia" style="background: #FFFFFF; padding: 104px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">
+<div>{{ ui.kicker('02 — Wydarzenia') }}{{ ui.h2(f('events_title') ?: 'Śpiewamy cały rok') }}</div>
+{{ ui.more('Kalendarz wydarzeń ↗', url('/wydarzenia')) }}
+</div>
+<div style="display: flex; flex-direction: column; border-top: 2px solid #DCE6F2">
+{% for e in events %}{{ ui.eventRow(e, lang, t, url) }}{% else %}<p style="margin: 22px 0; color: #4A5878">{{ t('events.none') }}</p>{% endfor %}
+</div>
+</div>
 </section>
 
-<section class="live-sec"{% if page.m.live_image %} style="background-image:linear-gradient(180deg,rgba(0,40,120,.55),rgba(0,40,120,.85)),url('{{ page.m.live_image | img('lg') }}')"{% endif %}>
-  <div class="wrap">
-    <p class="kicker kicker-light">{{ t('home.wherever') }}</p>
-    <h2 class="h-xxl">{{ f('live_title') ?: t('home.liveTitle') }}</h2>
-    <p class="lead-light">{{ f('live_text') ?: (t('home.liveText', { date: settings.concert_date |fdate(lang), time: settings.concert_date | time })) }}</p>
-    <a class="btn btn-white" href="{{ url('/transmisja') }}">{{ t('nav.live') }} ↗</a>
-  </div>
+<section style="position: relative; color: #FFFFFF; padding: 150px 32px; text-align: center; overflow: hidden">
+<img src="{{ page.m.live_image ? page.m.live_image | img('lg') : '/static/mk/dron-tlum-zielony.jpg' }}" alt="Panorama koncertu JSJD w Rzeszowie" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,40,120,0.45)"></div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<p style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.04em">Gdziekolwiek jesteś</p>
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(72px, 11vw, 170px); line-height: 0.82">{{ f('live_title') ?: 'Na żywo' }}</h2>
+<a href="{{ url('/transmisja') }}" aria-label="Oglądaj transmisję" style="width: 112px; height: 112px; border-radius: 50%; background: #45B8E2; display: flex; align-items: center; justify-content: center; color: #0B1B3F"><svg width="42" height="42" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="currentColor"></path></svg></a>
+<p style="margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em">{{ f('live_text') ?: 'Transmisja ' ~ (settings.concert_date | date('d.m.Y')) ~ ' · start ' ~ (settings.concert_date | time) ~ ' · archiwum koncertów' }}</p>
+</div>
 </section>
 
 {% if albums|length %}
-<section class="sec sec-tint">
-  <div class="wrap">
-    <div class="sec-head sec-head-end"><div>{{ kicker('03', t('nav.albums')) }}<h2 class="h-xl">{{ f('albums_title') ?: t('home.albumsTitle') }}</h2></div><a class="more" href="{{ url('/plyty') }}">{{ t('home.allAlbums') }} ↗</a></div>
-    <div class="albums2">
-      {% for a in albums %}
-      <a class="album" href="{{ url('/sklep/' ~ a.slug) }}">
-        <span class="album-cover">{% if a.media %}<img src="{{ a.media | img('md') }}" alt="" loading="lazy">{% elseif a.image_url %}<img src="{{ a.image_url }}" alt="" loading="lazy">{% endif %}</span>
-        <span class="album-body"><span class="meta">{{ t('home.live') }} · Rzeszów {{ a.year }}</span><span class="h-md">{{ a.name | pick(lang) |rx_replace('/\\s*\\[.*\\]/') }}</span><span class="muted">CD · DVD · Pendrive</span><span class="more">{{ t('home.buy') }} ↗</span></span>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
+<section style="background: #EEF6FB; padding: 104px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 48px">
+<div>{{ ui.kicker('03 — Płyty', '#0B1B3F') }}{{ ui.h2(f('albums_title') ?: 'Zabierz koncert do domu', ' color: #0050C8') }}</div>
+{{ ui.more('Wszystkie płyty ↗', url('/plyty')) }}
+</div>
+<div class="mk-albums" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 56px 40px">
+{% for a in albums %}
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="position: relative; width: 240px; height: 240px; flex: none">
+<div aria-hidden="true" style="position: absolute; left: 80px; top: 12px; width: 216px; height: 216px; border-radius: 50%; background: repeating-radial-gradient(circle, #1B2440 0 3px, #0B1B3F 3px 6px)"><div style="position: absolute; left: 78px; top: 78px; width: 60px; height: 60px; border-radius: 50%; background: #45B8E2"></div></div>
+{% set cover = ui.src(a, 'md', '/static/mk/okladka-2026.jpg')|trim %}
+<img src="{{ cover }}" alt="{{ a.name | pick(lang) }}" loading="lazy" style="position: absolute; inset: 0; width: 240px; height: 240px; object-fit: cover; display: block; box-shadow: 0 14px 34px rgba(0,40,110,0.25); background: #FFFFFF">
+</div>
+<div class="mk-album-txt" style="flex: 1 1 160px; padding-left: 56px">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.12em; color: #0050C8">{{ 'Koncert live · Rzeszów ' ~ a.year }}</p>
+<p style="margin: 6px 0 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.95">{{ a.albumTitle ?: (a.name | pick(lang) | rx_replace('/\\s*\\[.*\\]|:?\\s*płyta.*$/iu')) }}</p>
+<p style="margin: 10px 0 16px; color: #4A5878">{{ a.priceLine }}</p>
+{{ ui.btn('Kup płytę ↗', url('/sklep/' ~ a.slug), 'blue', true) }}
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
 </section>
 {% endif %}
 
 {% if songs|length %}
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head sec-head-end"><div>{{ kicker('04', t('home.listen')) }}<h2 class="h-xl">{{ f('listen_title') ?: t('home.listenTitle') }}</h2><p class="lead">{{ f('listen_text') ?: t('home.listenText') }}</p></div><a class="more" href="{{ settings.social_youtube }}">{{ t('home.channel') }} ↗</a></div>
-    <div class="yt-grid">
-      {% for v in songs %}
-      <a class="yt{% if loop.first %} yt-big{% endif %}" href="https://www.youtube.com/watch?v={{ v.youtube_id }}" data-yt="{{ v.youtube_id }}">
-        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/{{ v.youtube_id }}/{{ (loop.first) ? 'maxresdefault' : 'hqdefault' }}.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></span>
-        <span class="yt-title">{{ v.title | pick(lang) }}</span><span class="meta">JSJD {{ v.year }}</span>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
+<section id="youtube" style="background: #0A2A7A; color: #FFFFFF; padding: 104px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">
+<div>
+{{ ui.kicker('04 — Posłuchaj', '#7FD3F2') }}{{ ui.h2(f('listen_title') ?: 'Śpiewaj z nami w domu') }}
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.55; color: #D6E4FF; max-width: 640px">{% if f('listen_text') %}{{ f('listen_text') }}{% else %}Utwory z koncertów z dopracowanym dźwiękiem. Pełne transmisje na żywo znajdziesz w <a href="{{ url('/transmisja') }}" style="color: #FFFFFF; font-weight: 700">archiwum transmisji</a>.{% endif %}</p>
+</div>
+<a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; color: #0B1B3F; text-decoration: none; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 20px; letter-spacing: 0.04em; padding: 12px 22px"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="#E0144C"></path><path d="M10 15.2V8.8l5.2 3.2z" fill="#FFFFFF"></path></svg>Cały kanał na YouTube ↗</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+{% set newest = (songs|first).year %}
+{% for v in songs %}{{ ui.ytCard(v, lang, loop.first, 'JSJD ' ~ v.year ~ (v.year == newest ? ' · nowość' : '')) }}{% endfor %}
+<a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" class="jsjd-yt-big" style="grid-column: span 2; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 32px; background: linear-gradient(135deg, #0050C8 0%, #45B8E2 100%); color: #FFFFFF; text-decoration: none; min-height: 150px">
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.95">Setki utworów na naszym kanale</span>
+<span style="font-size: 16px; line-height: 1.5">Nagrania z koncertów od 2003 roku, kolędowanie i wydarzenia. Subskrybuj, żeby nie przegapić nowych utworów.</span>
+<span style="font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Przejdź do YouTube ↗</span>
+</a>
+</div>
+</div>
 </section>
 {% endif %}
 
-<section class="sec sec-blue">
-  <div class="wrap join-grid">
-    <div>
-      {{ kicker('05', t('home.bePart'), true) }}
-      <h2 class="h-xl">{{ f('join_title') ?: t('home.joinTitle') }}</h2>
-      <p class="lead-light">{{ f('join_text') ?: t('home.joinText') }}</p>
-    </div>
-    <div class="tiles">
-      <a href="{{ url('/transmisja') }}"><b>{{ t('nav.live') }} ↗</b><span>{{ t('home.tileLive') }}</span></a>
-      <a href="{{ url('/dolacz') }}"><b>{{ t('home.tileChoirT') }} ↗</b><span>{{ t('home.tileChoir') }}</span></a>
-      <a href="{{ url('/sklep') }}"><b>{{ t('home.tileShopT') }} ↗</b><span>{{ t('home.tileShop') }}</span></a>
-      <a href="{{ url('/wesprzyj') }}"><b>{{ t('cta.support') }} ↗</b><span>{{ t('home.tileSupport') }}</span></a>
-    </div>
-  </div>
+<section id="dolacz" style="background: #FFFFFF; padding: 104px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+{{ ui.kicker('05 — Bądź częścią', '#0B1B3F') }}
+{{ ui.h2(f('join_title') ?: 'Dołącz do rodziny JSJD', ' color: #0050C8', '0 0 40px') }}
+<p style="margin: -20px 0 40px; font-size: 20px; line-height: 1.55; color: #4A5878">{{ f('join_text') ?: 'Największy koncert ewangelizacyjny w Europie. Tysiące głosów, orkiestra, chóry i artyści z całej Polski w Rzeszowie. Zostań częścią tej wspólnoty: śpiewaj w chórze, pomagaj jako wolontariusz albo wesprzyj koncert.' }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+{% for tile in [
+  ['/transmisja', page.m.tile1_image ?? null, 'dron-tlum-czerwony.jpg', 'Transmisja', 'Oglądaj koncert na żywo i wracaj do nagrań z poprzednich lat.'],
+  ['/dolacz', page.m.join_image ?? null, 'chor-grupa.jpg', 'Śpiewaj w chórze', 'Dołącz do połączonych chórów młodzieżowych i stań na scenie.'],
+  ['/plyty', page.m.tile3_image ?? null, 'solistka.jpg', 'Płyty i sklep', 'Nagrania koncertów na CD, DVD i pendrive. Zakup wspiera koncert.'],
+  ['/wesprzyj', page.m.tile4_image ?? null, 'swiece-dziewczyny.jpg', 'Wesprzyj', 'Koncert jest bezpłatny dla wszystkich dzięki darczyńcom.']
+] %}
+<a href="{{ url(tile[0]) }}" style="display: flex; flex-direction: column; background: #FFFFFF; color: #0B1B3F; text-decoration: none; box-shadow: 0 10px 30px rgba(0,60,140,0.10)">
+<img src="{{ tile[1] ? tile[1] | img('md') : '/static/mk/' ~ tile[2] }}" alt="" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<span style="padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.9; color: #0050C8">{{ tile[3] }}</span><span style="font-size: 28px; color: #45B8E2">↗</span></span>
+<span style="color: #4A5878; font-size: 16px; line-height: 1.5">{{ tile[4] }}</span>
+</span>
+</a>
+{% endfor %}
+</div>
+</div>
 </section>
 
-<section class="sec sec-tint">
-  <div class="wrap support-grid">
-    <div>
-      {{ kicker('06', t('home.supportKicker')) }}
-      <h2 class="h-xl">{{ f('support_title') ?: t('home.supportTitle', { year: settings.concert_date | year }) }}</h2>
-      <p class="lead">{{ f('support_text') ?: t('home.supportText') }}</p>
-      <div class="btn-row"><a class="btn btn-blue" href="{{ url('/wesprzyj') }}">{{ t('cta.support') }}</a><a class="btn btn-outline" href="{{ url('/dolacz') }}">{{ t('cta.join') }}</a><a class="btn btn-outline" href="{{ url('/wesprzyj') }}#podatek">{{ t('support.tax') }}</a></div>
-    </div>
-    {% if settings.donation_show_progress and settings.donation_goal %}
-    {% set progress = ((settings.donation_collected / settings.donation_goal) * 100) | round %}
-    <div class="progress-box"><p class="h-xxl">{{ progress }}%</p><div class="bar"><span style="width:{{ progress }}%"></span></div><p>{{ t('home.progress', { goal: (settings.donation_goal | string) }) }}</p></div>
-    {% endif %}
-  </div>
+{% set goal = settings.donation_goal|default(0) %}
+{% set progress = goal ? ((settings.donation_collected / goal) * 100)|round : 0 %}
+<section style="background: #0050C8; color: #FFFFFF; padding: 104px 32px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 560px">
+{{ ui.kicker('06 — Wesprzyj i dołącz', '#7FD3F2') }}
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 72px; line-height: 0.9">{{ f('support_title') ?: 'Koncert ' ~ (settings.concert_date | year) ~ ' powstaje także dzięki Tobie' }}</h2>
+<p style="margin: 24px 0 32px; font-size: 18px; line-height: 1.7; max-width: 640px">{{ f('support_text') ?: 'Wstęp na koncert jest bezpłatny. Koncert nie otrzymuje dofinansowania ministerialnego. Powstaje dzięki wsparciu województwa, miasta, firm i ludzi dobrej woli.' }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+{{ ui.btn('Wesprzyj', url('/wesprzyj'), 'sky') }}
+{{ ui.btn('Dołącz', url('/dolacz'), 'white') }}
+{{ ui.btn('1,5% podatku', url('/wesprzyj') ~ '#podatek', 'outlineWhite') }}
+</div>
+</div>
+{% if settings.donation_show_progress and goal %}
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 190px; line-height: 0.8">{{ progress }}<span style="font-size: 96px">%</span></p>
+<p style="margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em">{{ 'budżetu koncertu zebrane (ok. ' ~ goal|number_format(0, ',', ' ') ~ ' zł)' }}</p>
+<div style="height: 18px; background: rgba(255,255,255,0.25)"><div style="height: 100%; width: {{ min(progress, 100) }}%; background: #45B8E2"></div></div>
+</div>
+{% endif %}
+</div>
 </section>
 
-<section id="newsletter" class="sec">
-  <div class="wrap nl">
-    <h2 class="h-lg">{{ f('newsletter_title') ?: t('home.newsletter') }}</h2>
-    <form method="post" action="{{ url('/newsletter') }}" class="nl-form">
-      <input type="hidden" name="_csrf" value="{{ csrfToken() }}">
-      <label class="sr-only" for="nl-email">{{ t('form.email') }}</label>
-      <input id="nl-email" type="email" name="email" placeholder="{{ t('form.email') }}" required>
-      <button class="btn btn-blue" type="submit">{{ t('home.subscribe') }}</button>
-      <label class="check"><input type="checkbox" name="zgoda" required> {{ t('home.nlConsent') }}</label>
-    </form>
-  </div>
+<section id="newsletter" style="background: #45B8E2; color: #0B1B3F; padding: 64px 32px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; flex: 1 1 420px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 52px; line-height: 0.9">{{ f('newsletter_title') ?: 'Nie przegap żadnego koncertu' }}</h2>
+<form method="post" action="{{ url('/newsletter') }}" style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 12px">
+<input type="hidden" name="_csrf" value="{{ csrfToken() }}">
+<div style="display: flex; flex-wrap: wrap">
+<label for="nl-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Adres e-mail</label>
+<input id="nl-email" type="email" name="email" required placeholder="Twój e-mail" style="flex: 1 1 240px; height: 58px; border: 0; padding: 0 20px; font: inherit; font-size: 18px; background: #FFFFFF">
+<button type="submit" style="height: 58px; padding: 0 28px; border: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; cursor: pointer">Zapisz się</button>
+</div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px"><input type="checkbox" name="zgoda" required style="margin-top: 3px">Zgadzam się na informacje o wydarzeniach Fundacji JSJD.</label>
+</form>
+</div>
+</section>
+
+<section style="background: #FFFFFF; padding: 80px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+{{ ui.kicker('Patroni i sponsorzy', '#0050C8') }}
+{% if page.m.partners_logos ?? [] %}
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; padding: 32px; background: #EEF6FB">{% for m in page.m.partners_logos %}<img src="{{ m | img('sm') }}" alt="{{ m.alt | pick(lang) }}" loading="lazy" style="height: 72px; width: auto; max-width: 200px; object-fit: contain; display: block">{% endfor %}</div>
+{% else %}
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 28px; background: #EEF6FB">{% for p in partners|slice(0, 40) %}<span style="padding: 6px 10px; background: #FFFFFF; border: 1px solid #DCE6F2; font-size: 13px; font-weight: 700">{{ p }}</span>{% endfor %}</div>
+{% endif %}
+<p style="margin: 20px 0 0">{{ ui.more('Lista darczyńców ↗', url('/wesprzyj') ~ '#darczyncy') }}</p>
+</div>
 </section>
 {% include "partials/yt-modal.twig" %}
 {% endblock %}

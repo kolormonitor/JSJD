@@ -1,13 +1,40 @@
-{% extends "site/layout.twig" %}
-{% block content %}
-{% include "partials/page-hero.twig" %}
-<section class="sec">
-  <div class="wrap">
-    <div class="cards3">
-      {% for g in galleries %}
-      <a class="card" href="{{ url('/galeria/' ~ g.slug) }}"><span class="card-img">{% if g.cover %}<img src="{{ g.cover | img('md') }}" alt="" loading="lazy">{% else %}<span class="card-ph"></span>{% endif %}</span><span class="card-body"><span class="meta">{{ g.year }}{% if g.author %} · {{ t('gallery.photos') }}: {{ g.author }}{% endif %}</span><span class="h-md">{{ g.title | pick(lang) }}</span><span class="muted">{{ g.count }} {{ t('gallery.count') }}</span></span></a>
-      {% else %}<p class="muted">{{ t('gallery.none') }}</p>{% endfor %}
-    </div>
-  </div>
+{% extends "site/mk.twig" %}
+{% import "mk/ui.twig" as ui %}
+{% block mkstyle %}<style>
+.jsjd-out-w{color:transparent;-webkit-text-stroke:2px #FFFFFF}
+.gl-tile img{transition:transform .5s ease}
+.gl-tile:hover img{transform:scale(1.04)}
+@media (max-width: 760px){.gl-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-rows:160px !important}.gl-big{grid-column:span 2 !important}}
+</style>{% endblock %}
+{% block page %}
+<section style="position: relative; overflow: hidden; background: #07071A; color: #FFFFFF; padding: 200px 32px 64px">
+<img src="{{ ui.pimg(page, 'hero', 'dron-tlum-zielony.jpg')|trim }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,35,105,0.3) 0%, rgba(0,35,105,0.72) 100%)"></div>
+<div style="position: relative; z-index: 1; max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #7FD3F2">Galeria</p>
+<h1 style="margin: 16px 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(56px, 8.5vw, 128px); line-height: 0.86">Tysiące<br><span class="jsjd-out-w">chwil</span></h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E3E8FF; max-width: 640px">Zdjęcia z koncertów, prób i wydarzeń JSJD. Wybierz album, kliknij zdjęcie, żeby je powiększyć.</p>
+</div>
 </section>
+<section style="padding: 48px 32px 24px">
+<div style="max-width: 1360px; margin: 0 auto">
+<div role="group" aria-label="Albumy" style="display: flex; flex-wrap: wrap; gap: 10px">
+{% for a in galleries %}{% set on = cur and a.id == cur.id %}<a href="{{ url('/galeria/' ~ a.slug) }}" aria-current="{{ on ? 'true' : 'false' }}" style="display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border: 2px solid {{ on ? '#0050C8' : '#C9D6EA' }}; background: {{ on ? '#0050C8' : '#FFFFFF' }}; color: {{ on ? '#FFFFFF' : '#0B1B3F' }}; text-decoration: none; font: inherit; cursor: pointer; text-align: left">{% if a.cover %}<img src="{{ a.cover | img('sm') }}" alt="" style="width: 52px; height: 52px; object-fit: cover; display: block"><span>{% else %}<span style="width: 52px; height: 52px; display: block; background: #DCE6F2"></span>{% endif %}<span><span style="display: block; font-weight: 800">{{ a.title | pick(lang) }}</span><span style="display: block; font-size: 13px; opacity: 0.8">{{ a.count }} zdjęć</span></span></a>{% else %}<span aria-current="true" style="display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border: 2px solid #0050C8; background: #0050C8; color: #FFFFFF"><img src="/static/mk/dron-park.jpg" alt="" style="width: 52px; height: 52px; object-fit: cover; display: block"><span><span style="display: block; font-weight: 800">Koncerty JSJD</span><span style="display: block; font-size: 13px; opacity: 0.8">15 zdjęć</span></span></span>{% endfor %}
+</div>
+</div>
+</section>
+<section style="padding: 16px 32px 96px">
+<div style="max-width: 1360px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px">
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 48px; line-height: 0.95">{{ cur ? cur.title | pick(lang) : 'Koncerty JSJD' }}</h2>
+<p style="margin: 0; color: #4A5878; font-size: 15px">{% if cur %}{{ cur.year }}{% if cur.description | pick(lang) %} · {{ cur.description | pick(lang) }}{% endif %} · Zdjęcia: {% if cur.author %}{{ cur.author }}{% else %}<a href="{{ url('/ludzie') }}#media">zespół mediów JSJD</a>{% endif %}{% else %}Park Sybiraków, Rzeszów · Zdjęcia: <a href="{{ url('/ludzie') }}#media">zespół mediów JSJD</a>{% endif %}</p>
+</div>
+<div class="gl-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 220px; grid-auto-flow: dense; gap: 10px">
+{% set pats = [[2, 2], [1, 1], [1, 1], [1, 2], [1, 1], [2, 1], [1, 1], [1, 1]] %}{% if cur %}{% for i in items %}{% set pat = pats[loop.index0 % 8] %}<a href="{{ i.media | img('lg') }}" data-lb class="gl-tile{% if pat[0] == 2 %} gl-big{% endif %}" aria-label="Powiększ: {{ i.media.alt | pick(lang) }}" style="display: block; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; background: #DCE6F2; grid-column: span {{ pat[0] }}; grid-row: span {{ pat[1] }}"><img src="{{ i.media | img('md') }}" alt="{{ i.media.alt | pick(lang) }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>{% else %}<p style="color: #4A5878">Ten album nie ma jeszcze zdjęć.</p>{% endfor %}{% else %}{% set st = [["dron-park.jpg", "Park Sybiraków z drona"], ["chor-na-scenie.jpg", "Chór na scenie"], ["publicznosc-slonce.jpg", "Publiczność w słońcu"], ["dron-tlum-czerwony.jpg", "Tłum z drona"], ["krag-swiec.jpg", "Krąg świec"], ["zdjecie-grupowe.jpg", "Zdjęcie grupowe"], ["dron-tlum-zielony.jpg", "Tłum z drona o zmierzchu"], ["chor-grupa.jpg", "Chór w bieli"], ["swiece-dziewczyny.jpg", "Dziewczyny ze świecami"], ["chorzystki.jpg", "Chórzystki"], ["solistka-chor-kwiaty.jpg", "Solistka z chórem i kwiatami"], ["artysci-na-scenie.jpg", "Artyści na scenie"], ["solistka.jpg", "Solistka"], ["dyrygentka.jpg", "Dyrygentka"], ["basista.jpg", "Basista"]] %}{% for x in st %}{% set pat = pats[loop.index0 % 8] %}<a href="/static/mk/{{ x[0] }}" data-lb class="gl-tile{% if pat[0] == 2 %} gl-big{% endif %}" aria-label="Powiększ: {{ x[1] }}" style="display: block; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; background: #DCE6F2; grid-column: span {{ pat[0] }}; grid-row: span {{ pat[1] }}"><img src="/static/mk/{{ x[0] }}" alt="{{ x[1] }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>{% endfor %}{% endif %}
+</div>
+</div>
+</section>
+
+<div class="lightbox" hidden><button type="button" class="lb-close" aria-label="Zamknij">×</button><button type="button" class="lb-prev" aria-label="Poprzednie zdjęcie">‹</button><img alt=""><button type="button" class="lb-next" aria-label="Następne zdjęcie">›</button></div>
+{% if f('body') %}<section style="padding: 0 32px 72px"><div class="prose" style="max-width: 900px; margin: 0 auto">{{ f('body')|raw }}</div></section>{% endif %}
 {% endblock %}

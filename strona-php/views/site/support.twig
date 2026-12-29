@@ -1,26 +1,107 @@
-{% extends "site/layout.twig" %}
-{% block content %}
-{% include "partials/page-hero.twig" %}
-<section class="sec">
-  <div class="wrap support-cols">
-    <div class="box">
-      <h2 class="h-lg">{{ t('support.transfer') }}</h2>
-      <p>{{ settings.foundation_name }}<br>{{ settings.address }}</p>
-      {% if settings.bank_account %}<p class="h-sm copy" data-copy="{{ settings.bank_account }}">{{ settings.bank_account }}</p>{% endif %}
-      {% if settings.transfer_title %}<p><span class="meta">{{ t('support.title') }}:</span> {{ settings.transfer_title }}</p>{% endif %}
-      {% if amounts|length %}<p class="chips">{% for a in amounts %}<span class="chip-static">{{ a }} zł</span>{% endfor %}</p>{% endif %}
-      <p class="muted">{{ t('support.online') }}</p>
-    </div>
-    <div class="box" id="podatek">
-      <h2 class="h-lg">{{ t('support.tax') }}</h2>
-      <p>{{ t('support.taxText') }}</p>
-      <p class="h-md">KRS {{ settings.krs }}</p>
-    </div>
-    {% if settings.donation_show_progress and settings.donation_goal %}
-    <div class="box progress-box"><p class="h-xxl">{{ progress }}%</p><div class="bar"><span style="width:{{ progress }}%"></span></div><p>{{ t('home.progress', { goal: settings.donation_goal | string }) }}</p></div>
-    {% endif %}
-  </div>
-  {% if f('body') %}<div class="wrap prose">{{ f('body') |raw }}</div>{% endif %}
-  <div class="wrap btn-row"><a class="btn btn-outline" href="{{ url('/dolacz') }}">{{ t('cta.join') }}</a></div>
+{% extends "site/mk.twig" %}
+{% import "mk/ui.twig" as ui %}
+{% block mkstyle %}<style>
+</style>{% endblock %}
+{% block page %}
+<section style="position: relative; min-height: 600px; display: flex; align-items: flex-end; color: #FFFFFF">
+<img src="{{ ui.pimg(page, 'hero', 'swiece-dziewczyny.jpg')|trim }}" alt="Uczestniczki koncertu ze świecami" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="position: relative; width: 100%; background: rgba(0,35,105,0.62)">
+<div style="max-width: 1360px; margin: 0 auto; padding: 36px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 640px">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #7FD3F2">Zostań darczyńcą</p>
+<h1 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(56px, 8vw, 120px); line-height: 0.86">Koncert {{ settings.concert_date | year }}<br><span style="color: #7FD3F2">dzięki Tobie</span></h1>
+<p style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; max-width: 640px">Wstęp na koncert jest bezpłatny. Koszt organizacji to około 500 000 zł: muzyka, próby, pozwolenia, scena, nagłośnienie, światło, telebimy i honoraria artystów.</p>
+<p style="margin: 14px 0 0; font-weight: 800; font-size: 16px; color: #BFEAFA">{{ ui.when(settings, lang) }} · {{ settings.concert_place }}</p>
+</div>
+<div style="flex: 0 1 340px">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 120px; line-height: 0.8">{{progress}}<span style="font-size: 60px">%</span></p>
+<p style="margin: 8px 0 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em">budżetu zebrane</p>
+<div style="height: 14px; background: rgba(255,255,255,0.3)"><div style="height: 100%; width: {{ progress }}%; background: #45B8E2"></div></div>
+</div>
+</div>
+</div>
 </section>
+
+<section style="background: #EEF6FB; padding: 88px 32px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; padding: 36px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 10px 30px rgba(0,60,140,0.1)">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; margin: 0; color: #45B8E2">Szybka darowizna online</p>
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 56px; line-height: 0.9">Wybierz kwotę</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px">
+{% for a in amounts %}<button type="button" class="mk-amt" data-mk-amt="{{ a }}" aria-pressed="{{ loop.index == 4 ? 'true' : 'false' }}" style="height: 60px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 24px">{{ a }} zł</button>{% endfor %}<button type="button" class="mk-amt" data-mk-amt="" aria-pressed="false" style="height: 60px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 24px">Inna</button>
+</div>
+<label for="kwota" data-mk-custom hidden style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Twoja kwota (zł)<input id="kwota" data-mk-amt-in type="number" min="5" style="height: 52px; border: 1px solid #C5D5EA; padding: 0 14px; font: inherit; font-size: 18px"></label>
+<a href="#przelew" style="display: flex; align-items: center; justify-content: center; text-decoration: none; height: 62px; border: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 26px">Wpłać <span data-mk-amt-out>&nbsp;{{ amounts[3] ?? 100 }} zł&nbsp;</span> przelewem</a>
+<p style="margin: 0; font-size: 14px; color: #4A5878; text-align: center">{{ settings.donation_online_note ?: "Płatności online (BLIK, karta) uruchomimy wkrótce. Do tego czasu prosimy o przelew na konto Fundacji." }}</p>
+</div>
+<aside style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
+<div id="przelew" style="background: #0050C8; color: #FFFFFF; padding: 28px">
+<p style="margin: 0 0 10px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px">Przelew tradycyjny</p>
+<p style="margin: 0; line-height: 1.7">{{ settings.foundation_name ?: "Fundacja Jednego Serca Jednego Ducha" }}<br>{{ settings.address ?: "ul. Witolda 11A, 35-302 Rzeszów" }}<br><strong style="font-size: 18px">{{ settings.bank_account ?: "21 1240 1792 1111 0010 7686 8350" }}</strong><br>PEKAO S.A. · SWIFT: PKOPPLPW<br>Tytuł: {{ settings.transfer_title ?: "Darowizna na cele statutowe" }}</p>
+<button type="button" data-copy="{{ (settings.bank_account ?: '21 1240 1792 1111 0010 7686 8350')|replace({' ': ''}) }}" style="margin-top: 16px; height: 44px; padding: 0 18px; border: 2px solid #FFFFFF; background: transparent; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">Kopiuj numer konta</button>
+</div>
+<div id="podatek" style="background: #45B8E2; color: #0B1B3F; padding: 28px">
+<p style="margin: 0 0 10px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px">Przekaż 1,5% podatku</p>
+<p style="margin: 0; line-height: 1.6">W PIT-37 w polach 147–148 wpisz <strong>KRS {{ settings.krs ?: "0000701950" }}</strong>. To nic nie kosztuje.</p>
+</div>
+</aside>
+</div>
+</section>
+
+<section style="background: #FFFFFF; padding: 96px 32px">
+<div style="max-width: 1360px; margin: 0 auto">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #45B8E2">Wszystkie sposoby</p>
+<h2 style="margin: 0 0 40px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 72px; line-height: 0.9">Jak możesz pomóc</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,60,140,0.08)"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: 0.9; color: #45B8E2">01</span><p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; color: #0050C8">BLIK</p><p style="margin: 0; line-height: 1.6; color: #4A5878">Przelew na telefon fundacji z tytułem „Darowizna na cele statutowe”.</p></div>
+<div style="background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,60,140,0.08)"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: 0.9; color: #45B8E2">02</span><p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; color: #0050C8">Darowizna online</p><p style="margin: 0; line-height: 1.6; color: #4A5878">Szybka płatność Tpay: 10, 30, 50, 100, 300, 500, 1000, 3000 zł lub dowolna kwota.</p></div>
+<div style="background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,60,140,0.08)"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: 0.9; color: #45B8E2">03</span><p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; color: #0050C8">Zrzutka</p><p style="margin: 0; line-height: 1.6; color: #4A5878">Zbiórka na koncert w serwisie zrzutka.pl.</p><a href="{{ settings.zrzutka_url ?: 'https://zrzutka.pl' }}" target="_blank" rel="noopener" style="font-weight: 800">Przejdź do zrzutki ↗</a></div>
+<div style="background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,60,140,0.08)"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: 0.9; color: #45B8E2">04</span><p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; color: #0050C8">Przelew</p><p style="margin: 0; line-height: 1.6; color: #4A5878">Na konto fundacji w PEKAO S.A.: 21 1240 1792 1111 0010 7686 8350.</p></div>
+<div style="background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,60,140,0.08)"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: 0.9; color: #45B8E2">05</span><p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; color: #0050C8">1,5% podatku</p><p style="margin: 0; line-height: 1.6; color: #4A5878">KRS 0000701950, PIT-37 pola 147–148.</p></div>
+<div style="background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,60,140,0.08)"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: 0.9; color: #45B8E2">06</span><p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; color: #0050C8">Modlitwa</p><p style="margin: 0; line-height: 1.6; color: #4A5878">Módl się za koncert i wszystkich, którzy go tworzą.</p></div>
+</div>
+</div>
+</section>
+
+<section style="position: relative; color: #FFFFFF; padding: 96px 32px; overflow: hidden">
+<img src="/static/mk/dron-tlum-czerwony.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,40,120,0.72)"></div>
+<div style="position: relative; max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 520px">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #7FD3F2">Dla firm</p>
+<h2 style="margin: 0 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 72px; line-height: 0.9">Zostań sponsorem koncertu</h2>
+<p style="margin: 0 0 24px; font-size: 18px; line-height: 1.7">Umowa sponsorska w zamian za usługi reklamowe. Faktury wystawia <strong>PRO JSJD Sp. z o.o.</strong> (KRS 0000713664), a darowizny przyjmuje Fundacja (KRS 0000701950).</p>
+<a href="{{ url('/kontakt') }}" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; padding: 14px 26px; display: inline-block; background: #45B8E2; color: #0B1B3F">Zapytaj o współpracę</a>
+</div>
+<ul style="flex: 1 1 420px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<li style="background: rgba(255,255,255,0.14); padding: 16px 20px">Logo na 1000 zaproszeń i 1000 plakatów A3/A2</li>
+<li style="background: rgba(255,255,255,0.14); padding: 16px 20px">Banery przy scenie głównej i na terenie koncertu</li>
+<li style="background: rgba(255,255,255,0.14); padding: 16px 20px">Reklama na telebimie podczas koncertu</li>
+<li style="background: rgba(255,255,255,0.14); padding: 16px 20px">Logo na stronie internetowej</li>
+<li style="background: rgba(255,255,255,0.14); padding: 16px 20px">Możliwość rozdawania materiałów firmy na koncercie</li>
+</ul>
+</div>
+</section>
+
+<section id="darczyncy" style="background: #EEF6FB; padding: 88px 32px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px">
+<p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #0050C8">Darczyńcy</p>
+<h2 style="margin: 0 0 12px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 56px; line-height: 0.9">Dziękujemy wszystkim darczyńcom</h2>
+<p style="margin: 0; font-size: 17px; color: #4A5878; line-height: 1.6">Lista darczyńców indywidualnych, którzy zgodzili się na publikację. Kontakt w sprawie sponsoringu: <a href="mailto:fundacja@jednegoserca.pl">fundacja@jednegoserca.pl</a>, ks. Andrzej Cypryś, ks. Mariusz Mik, Stanisław Futyma.</p>
+</div>
+<a href="#partnerzy" style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; padding: 14px 26px; display: inline-block; background: #0050C8; color: #FFFFFF">Zobacz partnerów</a>
+</div>
+<div style="max-width: 1360px; margin: 64px auto 0">
+<h3 id="partnerzy" style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.95">Partnerzy, patroni i sponsorzy</h3>
+<p style="margin: 0 0 24px; font-size: 17px; color: #4A5878; line-height: 1.6">Instytucje, media i firmy, które wspierały koncerty JSJD. Dziękujemy!</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+{% for p in partners %}
+<li style="background: #FFFFFF; border: 1px solid #DCE6F2; padding: 10px 14px; font-size: 15px; font-weight: 700">{{ p }}</li>
+{% endfor %}
+</ul>
+</div>
+</section>
+
+{% if f('body') %}<section style="padding: 0 32px 72px"><div class="prose" style="max-width: 900px; margin: 0 auto">{{ f('body')|raw }}</div></section>{% endif %}
 {% endblock %}

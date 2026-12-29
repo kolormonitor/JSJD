@@ -49,6 +49,9 @@ final class View
         foreach ($filters as $name => $fn) {
             $twig->addFilter(new TwigFilter($name, $fn));
         }
+        // Teksty z makiety w wersjach językowych: {% apply mk %}…{% endapply %} albo 'tekst'|mk
+        $twig->addFilter(new TwigFilter('mk', fn (array $ctx, $v) => MockupI18n::html((string) $v, $lang($ctx)), ['needs_context' => true, 'is_safe' => ['html'], 'pre_escape' => 'html']));
+        $twig->addFilter(new TwigFilter('mkt', fn (array $ctx, $v) => MockupI18n::tr((string) $v, $lang($ctx)), ['needs_context' => true]));
         $twig->addFunction(new TwigFunction('t', fn (array $ctx, string $key, array $vars = []) => I18n::t($lang($ctx), $key, $vars), ['needs_context' => true]));
         $twig->addFunction(new TwigFunction('url', fn (array $ctx, string $p = '/') => I18n::url($lang($ctx), $p), ['needs_context' => true]));
         $twig->addFunction(new TwigFunction('pick', fn ($v, ?string $l = null) => I18n::pick($v, $l)));

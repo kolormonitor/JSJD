@@ -21,6 +21,13 @@
     <label class="pn-label">Zebrano (zł)<input class="pn-in" type="number" name="donation_collected" value="{{ s.donation_collected }}"></label>
     <label class="pn-check"><input type="checkbox" name="donation_show_progress"{% if s.donation_show_progress %} checked{% endif %}> Pokazuj pasek postępu</label>
   </div>
+  <div class="pn-card pn-fields">
+    <p class="pn-box-title">Zrzutka i partnerzy</p>
+    <label class="pn-label">Link do zrzutki<input class="pn-in" name="zrzutka_url" value="{{ s.zrzutka_url }}" placeholder="https://zrzutka.pl/..."></label>
+    <label class="pn-label">Notka pod przyciskiem wpłaty<input class="pn-in" name="donation_online_note" value="{{ s.donation_online_note }}" placeholder="Płatności online (BLIK, karta) uruchomimy wkrótce…"></label>
+    <label class="pn-label">Partnerzy, patroni i sponsorzy (jeden w wierszu)<textarea class="pn-in" name="partners" rows="10" placeholder="Puste = lista z makiety">{{ s.partners }}</textarea></label>
+    <p class="pn-hint">Lista jest na stronie Wesprzyj. Gdy pole jest puste, pokazujemy listę z makiety ({{ defaultPartners }} nazw).</p>
+  </div>
   <div><button class="pn-btn pn-btn-primary pn-btn-big" type="submit">Zapisz ustawienia</button></div>
 </form>
 {% endblock %}

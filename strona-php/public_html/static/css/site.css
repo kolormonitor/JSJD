@@ -243,3 +243,38 @@ details summary{cursor:pointer;font-weight:800}
 .ft-bottom span:last-child{display:flex;gap:18px}
 .to-top{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:40;box-shadow:0 8px 20px rgba(0,30,90,.3);display:flex;align-items:center;justify-content:center}
 .to-top.is-on{opacity:1;pointer-events:auto}
+
+/* Strony z makiety (szablony site/mk.twig): układ jak w makiecie */
+.mk-main{font-size:16px;line-height:normal}
+.mk-main *{box-sizing:content-box}
+.mk-main img{max-width:none}
+.mk-main button,.mk-main input,.mk-main select,.mk-main textarea{font:inherit}
+.is-overlay .flash{position:absolute;top:96px;left:0;right:0}
+.is-overlay .live-bar{position:absolute;top:89px;left:0;right:0}
+.jh-link{padding:12px 0 9px;border-bottom:2px solid transparent;letter-spacing:.08em}
+.jh-link.is-on{color:#BFEAFA;border-bottom-color:#7FD3F2}
+.mk-tabs [aria-pressed=true],.mk-tabs [aria-selected=true]{background:#0050C8 !important;color:#FFFFFF !important;border-color:#0050C8 !important}
+[data-mk-hide]{display:none !important}
+.mk-amt{border:2px solid #C5D5EA !important;background:#FFFFFF !important;color:#0B1B3F !important;cursor:pointer}
+.mk-amt[aria-pressed=true]{border-color:#0050C8 !important;background:#0050C8 !important;color:#FFFFFF !important}
+.mk-main [hidden]{display:none !important}
+.mk-fmt{border:2px solid #DCE6F2 !important;background:#FFFFFF !important}
+.mk-fmt[aria-pressed=true]{border-color:#0050C8 !important;background:#E3E8FF !important}
+.mk-main [data-mk-f]{cursor:pointer;border:1px solid #C9D6EA !important;background:#FFFFFF !important;color:#0B1B3F !important}
+.mk-main [data-mk-f][aria-pressed=true]{border-color:#0050C8 !important;background:#0050C8 !important;color:#FFFFFF !important}
+.mk-cat{border:1px solid #C9CFE6 !important;background:#FFFFFF !important;color:#07071A !important}
+.mk-cat[aria-pressed=true]{border-color:#0050C8 !important;background:#0050C8 !important;color:#EEF6FB !important}
+.mk-main .mk-tab{border:0 !important;border-bottom:3px solid transparent !important;background:transparent !important;color:#4A5878 !important}
+.mk-main .mk-tab[aria-pressed=true]{border-bottom-color:#0050C8 !important;color:#0050C8 !important;background:transparent !important}
+/* Formularze zgłoszeń w układzie makiety */
+.mk-form .big-form{background:transparent;padding:0;box-shadow:none}
+.mk-form{counter-reset:fs}
+.mk-form .fs-title{counter-increment:fs;display:flex;align-items:baseline;gap:10px;font-size:26px;margin:36px 0 18px;padding:0 0 10px;border-top:0;border-bottom:1px solid #DCE6F2}
+.mk-form .fs-title::before{content:counter(fs,decimal-leading-zero);color:#45B8E2}
+.mk-form .fs-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.mk-form .fld input:not([type=checkbox]):not([type=radio]),.mk-form .fld select,.mk-form .fld textarea{border:1px solid #C5D5EA;box-sizing:border-box}
+.mk-form .chip{border:1px solid #C5D5EA;font-weight:600}
+.mk-form .notice{background:#EEF6FB;border-left:4px solid #45B8E2;padding:28px}
+.mk-form .btn{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:20px;border-radius:0;background:#0050C8;color:#fff;border:0;height:52px;padding:0 28px;cursor:pointer}
+.mk-form .hp{position:absolute;left:-9999px}
+.mk-main .jsjd-out-w{color:transparent;-webkit-text-stroke:2px #FFFFFF}.mk-main .jsjd-out-y{color:transparent;-webkit-text-stroke:2px #45B8E2}

@@ -554,7 +554,7 @@ final class PanelController extends Controller
     private function pageForm(array $page): array
     {
         $content = json_decode((string) ($page['content'] ?: '{}'), true) ?: [];
-        $fields = Config::pageFields($page['template']);
+        $fields = Config::pageFields($page['template'], (string) $page['slug']);
         $values = [...$content, 'title' => I18n::parse($page['title']), 'seo_title' => I18n::parse($page['seo_title']), 'seo_desc' => I18n::parse($page['seo_desc'])];
         foreach ($fields as $f) {
             if (!empty($f['i18n'])) {
@@ -598,7 +598,7 @@ final class PanelController extends Controller
         $title = $this->readField(['name' => 'title', 'i18n' => true, 'required' => true], $b, $errors);
         $seoTitle = $this->readField(['name' => 'seo_title', 'i18n' => true], $b, $errors);
         $seoDesc = $this->readField(['name' => 'seo_desc', 'i18n' => true], $b, $errors);
-        $fields = Config::pageFields($page['template']);
+        $fields = Config::pageFields($page['template'], (string) $page['slug']);
         $content = json_decode((string) ($page['content'] ?: '{}'), true) ?: [];
         foreach ($fields as $f) {
             if (empty($f['name'])) {
@@ -1196,7 +1196,7 @@ final class PanelController extends Controller
         if (!$this->allow('wsparcie')) {
             return true;
         }
-        return $this->render('panel/support.twig', ['title' => 'Wsparcie', 's' => Settings::all()]);
+        return $this->render('panel/support.twig', ['title' => 'Wsparcie', 's' => Settings::all(), 'defaultPartners' => count(\Jsjd\Controllers\PublicController::partners(true))]);
     }
 
     protected function supportSave(): bool
@@ -1214,6 +1214,9 @@ final class PanelController extends Controller
             'donation_goal' => $num('donation_goal'),
             'donation_collected' => $num('donation_collected'),
             'donation_show_progress' => ($b['donation_show_progress'] ?? '') === 'on',
+            'zrzutka_url' => preg_match('#^https?://#i', $this->req->str('zrzutka_url', 300)) ? $this->req->str('zrzutka_url', 300) : '',
+            'donation_online_note' => $this->req->str('donation_online_note', 300),
+            'partners' => mb_substr(trim((string) ($b['partners'] ?? '')), 0, 20000),
         ]);
         $this->pflash('Zapisano ustawienia wsparcia.');
         return $this->redirect('/panel/wsparcie');

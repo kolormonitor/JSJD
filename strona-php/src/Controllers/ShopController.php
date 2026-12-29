@@ -83,7 +83,7 @@ final class ShopController extends Controller
         $cats = Config::list('PRODUCT_CATEGORIES');
         $cat = in_array($this->req->q('kategoria'), array_column($cats, 0), true) ? $this->req->q('kategoria') : null;
         $products = Media::attach(Db::all('SELECT * FROM products WHERE active = 1' . ($cat ? ' AND category = ?' : '') . ' ORDER BY sort ASC, year DESC, id DESC', $cat ? [$cat] : []));
-        return $this->render('site/shop.twig', ['page' => $page, 'products' => $products, 'cat' => $cat, 'categories' => $cats, 'title' => I18n::pick($page['title'] ?? null, $this->req->lang) ?: 'Sklep']);
+        return $this->render('site/shop.twig', ['page' => $page, 'products' => $products, 'cat' => $cat, 'categories' => $cats, 'cart' => $this->cartView(), 'title' => I18n::pick($page['title'] ?? null, $this->req->lang) ?: 'Sklep']);
     }
 
     protected function product(string $slug): bool
@@ -93,8 +93,32 @@ final class ShopController extends Controller
             return false;
         }
         [$p] = Media::attach([$p]);
-        $related = $p['year'] ? Media::attach(Db::all('SELECT * FROM products WHERE year = ? AND active = 1 AND id <> ? LIMIT 4', [$p['year'], $p['id']])) : [];
-        return $this->render('site/product.twig', ['p' => $p, 'related' => $related, 'title' => I18n::pick($p['name'], $this->req->lang), 'description' => mb_substr(Util::stripHtml(I18n::pick($p['description'], $this->req->lang)), 0, 160)]);
+        $same = $p['year'] ? Db::all("SELECT * FROM products WHERE year = ? AND active = 1 AND category <> 'budziaszek' ORDER BY FIELD(format, 'cd', 'dvd', 'pendrive'), id", [$p['year']]) : [];
+        $variants = $p['category'] !== 'budziaszek' && count($same) > 1 ? $same : [];
+        $related = $p['year'] ? Media::attach(Db::all("SELECT * FROM products WHERE year = ? AND active = 1 AND category <> 'budziaszek' ORDER BY FIELD(format, 'cd', 'dvd', 'pendrive') LIMIT 4", [(int) $p['year'] - 1])) : [];
+        if (!$related) {
+            $related = Media::attach(Db::all('SELECT * FROM products WHERE active = 1 AND id <> ? AND category = ? ORDER BY year DESC, id DESC LIMIT 4', [$p['id'], $p['category']]));
+        }
+        [$tracks, $desc] = self::tracks(I18n::pick($p['description'], $this->req->lang));
+        return $this->render('site/product.twig', ['p' => $p, 'tracks' => $tracks, 'desc' => $desc, 'related' => $related, 'variants' => $variants, 'shipping' => $this->cartView()['shippingOptions'], 'title' => I18n::pick($p['name'], $this->req->lang), 'description' => mb_substr(Util::stripHtml(I18n::pick($p['description'], $this->req->lang)), 0, 160)]);
+    }
+
+    /** Lista utworów z opisu ze starego sklepu („1. **Tytuł** muz. …”) i reszta opisu. */
+    public static function tracks(string $html): array
+    {
+        $text = html_entity_decode(strip_tags(str_replace(['<br>', '<br />', '<br/>', '</p>'], "\n", $html)), ENT_QUOTES, 'UTF-8');
+        $parts = preg_split('/\s+(?=\d{1,2}\.\s*\*\*)/u', ' ' . $text) ?: [];
+        $rest = trim((string) array_shift($parts));
+        $tracks = [];
+        foreach ($parts as $part) {
+            if (preg_match('/^(\d{1,2})\.\s*\*\*(.+?)\*\*\s*(.*)$/su', trim($part), $x)) {
+                $tracks[] = ['n' => str_pad($x[1], 2, '0', STR_PAD_LEFT), 't' => trim($x[2]), 'c' => trim(preg_replace('/\s+/u', ' ', $x[3]) ?? '')];
+            }
+        }
+        if (count($tracks) < 3) {
+            return [[], $html];
+        }
+        return [$tracks, $rest !== '' ? '<p>' . nl2br(htmlspecialchars($rest)) . '</p>' : ''];
     }
 
     protected function add(): bool
@@ -117,7 +141,7 @@ final class ShopController extends Controller
             }
             $this->flash($this->t('cart.added', ['name' => I18n::pick($p['name'], $this->req->lang)]));
         }
-        return $this->redirect($this->url('/koszyk'));
+        return $this->redirect($this->back() ?? $this->url('/koszyk'));
     }
 
     protected function cart(): bool
@@ -142,7 +166,14 @@ final class ShopController extends Controller
             $c = array_values(array_filter($c, fn ($l) => $l['qty'] > 0));
         }
         $_SESSION['cart'] = $c;
-        return $this->redirect($this->url('/koszyk'));
+        return $this->redirect($this->back() ?? $this->url('/koszyk'));
+    }
+
+    /** Powrót na stronę sklepu po dodaniu/usunięciu (tylko ścieżki tej strony). */
+    private function back(): ?string
+    {
+        $b = (string) ($this->req->body['back'] ?? '');
+        return preg_match('#^/(?:(?:en|de|es)/)?(?:sklep|plyty)(?:/[a-z0-9-]+)?(?:\?[a-z0-9=&%-]*)?$#i', $b) ? $b : null;
     }
 
     protected function checkout(): bool

@@ -1,0 +1,126 @@
+{#- Wspólne elementy z makiety (style 1:1 z plików .dc.html) -#}
+{% macro D() %}font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase;{% endmacro %}
+
+{% macro kicker(text, color = '#45B8E2', margin = '0 0 16px') %}<p style="margin: {{ margin }}; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: {{ color }}">{{ text }}</p>{% endmacro %}
+
+{% macro h2(text, extra = '', margin = '0') %}<h2 style="margin: {{ margin }}; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 72px; line-height: 0.9;{{ extra }}">{{ text }}</h2>{% endmacro %}
+
+{% macro btn(text, href, variant = 'blue', small = false, attrs = '') %}
+{%- set v = {
+  blue: 'background: #0050C8; color: #FFFFFF',
+  sky: 'background: #45B8E2; color: #0B1B3F',
+  white: 'background: #FFFFFF; color: #0050C8',
+  outline: 'border: 2px solid #0050C8; color: #0050C8; padding: 12px 24px',
+  outlineWhite: 'border: 2px solid #FFFFFF; color: #FFFFFF; padding: 12px 24px'
+} -%}
+<a href="{{ href }}"{{ attrs|raw }} style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; text-decoration: none; padding: 14px 26px; display: inline-block; {% if small %}font-size: 18px; padding: 10px 18px; {% endif %}{{ v[variant] ?? variant }}">{{ text }}</a>
+{%- endmacro %}
+
+{% macro more(text, href, color = '') %}<a href="{{ href }}" style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px;{% if color %} color: {{ color }}{% endif %}">{{ text }}</a>{% endmacro %}
+
+{#- Zdjęcie: media z biblioteki (panel) albo adres zewnętrzny albo zdjęcie z makiety -#}
+{% macro src(m, size = 'lg', fallback = '') %}{% if m and m.file is defined %}{{ m | img(size) }}{% elseif m is iterable and m.media is defined and m.media %}{{ m.media | img(size) }}{% elseif m is iterable and m.image_url is defined and m.image_url %}{{ m.image_url }}{% elseif m is not iterable and m %}{{ m }}{% else %}{{ fallback }}{% endif %}{% endmacro %}
+
+{% macro newsCard(p, n, lang, url) %}
+{% import _self as ui %}
+{% set img = ui.src(p, 'md', '')|trim %}
+<a href="{{ url('/aktualnosci/' ~ p.slug) }}" style="display: flex; flex-direction: column; gap: 12px; color: #0B1B3F; text-decoration: none; background: #FFFFFF; box-shadow: 0 10px 30px rgba(0,60,140,0.10)">
+<span style="position: relative; display: block">{% if img %}<img src="{{ img }}" alt="" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">{% else %}<span style="width: 100%; aspect-ratio: 16 / 9; display: block; background: linear-gradient(135deg, #0050C8 0%, #45B8E2 100%)"></span>{% endif %}<span style="position: absolute; left: 0; top: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; padding: 6px 14px">{{ n|pad }}</span></span>
+<span style="padding: 6px 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 700; font-size: 14px; letter-spacing: 0.02em; text-transform: uppercase; color: #0050C8">{{ p.published_at | fdate(lang) }}{% if p.category %} · {{ p.category }}{% endif %}</span>
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 0.95">{{ p.title | pick(lang) }}</span>
+<span style="font-size: 16px; line-height: 1.55; color: #4A5878">{{ (p.lead | pick(lang) ?: p.body | pick(lang)) | strip | truncate_words(28) }}</span>
+<span style="font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #0050C8">{{ 'Czytaj więcej ↗'|mkt }}</span>
+</span>
+</a>
+{% endmacro %}
+
+{% macro eventRow(e, lang, t, url) %}
+{% set where = ((e.place ?: '') ~ (e.place and e.city ? ', ' : '') ~ (e.city ?: '')) %}
+{% set tm = e.starts_at | time %}
+{% set entry = t('events.' ~ (e.admission ?: 'free')) %}
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; padding: 22px 0; border-bottom: 2px solid #DCE6F2; color: #0B1B3F; text-decoration: none">
+<span style="display: flex; align-items: stretch; gap: 12px; min-width: 200px"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 84px; line-height: 0.85; color: #0050C8; width: 92px; text-align: right; font-variant-numeric: tabular-nums">{{ e.starts_at | day }}</span><span style="display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 0 0 6px"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 0.9; color: #45B8E2">{{ e.starts_at | month(lang) }}</span><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; line-height: 1; color: #8A9BB8">{{ e.starts_at | year }}</span></span></span>
+<span style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 1">{% if e.link %}<a href="{{ e.link }}" style="color: inherit; text-decoration: none">{{ e.title | pick(lang) }}</a>{% else %}{{ e.title | pick(lang) }}{% endif %}</span><span style="font-size: 16px; color: #4A5878">{{ (e.city ?: '') ~ (e.city and e.place ? ', ' : '') ~ (e.place ?: '') }}{% if tm != '00:00' %} · {{ t('events.at') }} {{ tm }}{% endif %}{% if e.note is defined and e.note %} · {{ e.note }}{% endif %}</span></span>
+<span style="display: flex; align-items: center; gap: 14px; min-width: 170px; margin-left: auto; justify-content: flex-end"><span style="display: inline-flex; align-items: center; gap: 6px; min-width: 124px; font-size: 15px; font-weight: 800; color: {{ e.admission == 'tickets' ? '#0B1B3F' : '#0050C8' }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z" transform="translate(0 2)"/></svg>{{ entry }}</span>{% if where %}<a href="https://www.google.com/maps/search/?api=1&amp;query={{ where|url_encode }}" target="_blank" rel="noopener" aria-label="{{ 'Pokaż na mapie'|mkt }}: {{ where }}" title="{{ 'Pokaż na mapie'|mkt }}" style="display: inline-flex; align-items: center; line-height: 0"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#0050C8"/></svg></a>{% endif %}</span>
+</div>
+{% endmacro %}
+
+{% macro ytCard(v, lang, big = false, sub = '', dark = true) %}
+<a href="https://www.youtube.com/watch?v={{ v.youtube_id }}" data-yt="{{ v.youtube_id }}" target="_blank" rel="noopener"{% if big %} class="jsjd-yt-big"{% endif %} style="display: flex; flex-direction: column; gap: 12px; color: {{ dark ? '#FFFFFF' : '#0B1B3F' }}; text-decoration: none;{% if big %} grid-column: span 2; grid-row: span 2;{% endif %}">
+<span style="position: relative; display: block; flex: 1 1 auto; min-height: {{ big ? '420px' : '150px' }}; overflow: hidden"><img src="https://i.ytimg.com/vi/{{ v.youtube_id }}/hqdefault.jpg" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,20,70,0) 40%, rgba(0,20,70,0.55) 100%)"></span><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: {{ big ? '88px' : '56px' }}; height: {{ big ? '88px' : '56px' }}; border-radius: 50%; background: rgba(255,255,255,0.92); box-shadow: 0 8px 24px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center"><svg width="{{ big ? 36 : 24 }}" height="{{ big ? 36 : 24 }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#E0144C"></path></svg></span></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: {{ big ? '44px' : '24px' }}; line-height: 0.95">{{ v.title | pick(lang) }}</span><span style="font-size: 14px; color: {{ dark ? '#BFEAFA' : '#0050C8' }}; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">{{ sub }}</span></span>
+</a>
+{% endmacro %}
+
+{#- Nagłówek podstrony: zdjęcie na całą szerokość, napis w granatowych paskach -#}
+{% macro hero(kicker, line1, line2, img, alt = '', minh = 580, extra = '') %}
+<section style="position: relative; min-height: {{ minh }}px; display: flex; align-items: flex-end; color: #FFFFFF">
+<img src="{{ img }}" alt="{{ alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="position: relative; width: 100%">
+<div style="max-width: 1360px; margin: 0 auto; padding: 36px 32px; box-sizing: border-box">
+<p style="margin: 0 0 10px; display: inline-block; background: rgba(10,42,122,0.9); padding: 8px 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #7FD3F2">{{ kicker }}</p>
+<h1 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(56px, 8.5vw, 128px); line-height: 0.86"><span style="display: inline-block; background: rgba(10,42,122,0.9); padding: 10px 20px {{ line2 ? '4px' : '10px' }}">{{ line1 }}</span>{% if line2 %}<br><span style="display: inline-block; background: rgba(10,42,122,0.9); padding: 4px 20px 10px; color: #7FD3F2">{{ line2 }}</span>{% endif %}</h1>
+{{ extra|raw }}
+</div>
+</div>
+</section>
+{% endmacro %}
+
+{#- Obrazek strony: pole zdjęcia z panelu albo zdjęcie z makiety -#}
+{% macro pimg(page, field, fallback, size = 'lg') %}{% if page and page.m[field] ?? null %}{{ page.m[field] | img(size) }}{% else %}/static/mk/{{ fallback }}{% endif %}{% endmacro %}
+
+{% macro newsletterBand(t, csrf, url, title = 'Nie przegap żadnej wiadomości', text = 'Zapisz się do newslettera, a o kolędowaniu, zapisach do chóru i koncercie dowiesz się pierwszy.') %}
+<section id="newsletter" style="background: #45B8E2; color: #0B1B3F; padding: 64px 32px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 480px">
+<h2 style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 56px; line-height: 0.9">{{ title }}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55">{{ text }}</p>
+</div>
+<form method="post" action="{{ url('/newsletter') }}" style="display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 420px">
+<input type="hidden" name="_csrf" value="{{ csrf }}"><input type="hidden" name="zgoda" value="on">
+<input type="email" name="email" required placeholder="Twój e-mail" aria-label="Adres e-mail" style="flex: 1 1 240px; height: 56px; border: 0; padding: 0 18px; font: inherit; font-size: 17px">
+<button type="submit" style="height: 56px; border: 0; padding: 0 28px; background: #0A2A7A; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; cursor: pointer">Zapisz się</button>
+</form>
+</div>
+</section>
+{% endmacro %}
+
+{% macro pager(p, pages, base, t) %}
+{% if pages > 1 %}
+{% set box = "width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 22px; text-decoration: none; box-sizing: border-box;" %}
+{% set sep = '?' in base ? '&' : '?' %}
+<nav aria-label="Strony" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 56px">
+{% if p > 1 %}<a href="{{ base }}{{ sep }}strona={{ p - 1 }}" style="height: 48px; display: flex; align-items: center; padding: 0 18px; background: #FFFFFF; border: 2px solid #C5D5EA; box-sizing: border-box; color: #0050C8; text-decoration: none; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">← Nowsze wpisy</a>{% endif %}
+{% for i in max(1, p - 2)..min(pages, p + 2) %}
+{% if i == p %}<span aria-current="page" style="{{ box }} background: #0050C8; color: #FFFFFF">{{ i }}</span>{% else %}<a href="{{ base }}{{ sep }}strona={{ i }}" style="{{ box }} background: #FFFFFF; border: 2px solid #C5D5EA; color: #0B1B3F">{{ i }}</a>{% endif %}
+{% endfor %}
+{% if p < pages %}<a href="{{ base }}{{ sep }}strona={{ p + 1 }}" style="height: 48px; display: flex; align-items: center; padding: 0 18px; background: #FFFFFF; border: 2px solid #C5D5EA; box-sizing: border-box; color: #0050C8; text-decoration: none; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">Starsze wpisy →</a>{% endif %}
+</nav>
+{% endif %}
+{% endmacro %}
+
+{#- Ludzie: mała karta osoby (portret 4:5, imię, funkcja) -#}
+{% macro personCard(p, lang, bg = '#E3E8FF', dark = false) %}
+<div id="o-{{ p.id }}" style="display: flex; flex-direction: column; gap: 6px">
+{% if p.media %}<img src="{{ p.media | img('md') }}" alt="{{ p.name }}" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 2px; background: {{ bg }}; object-fit: cover; display: block">{% else %}<div style="width: 100%; aspect-ratio: 4 / 5; border-radius: 2px; background: {{ bg }}; display: flex; align-items: center; justify-content: center; color: {{ dark ? '#BFEAFA' : '#4A5878' }}; font-size: 13px">Portret</div>{% endif %}
+<p style="margin: 10px 0 0; font-weight: 700; font-size: 17px;{% if dark %} color: #FFFFFF{% endif %}">{{ p.name }}</p>
+<p style="margin: 0; color: {{ dark ? '#BFEAFA' : '#4A5878' }}; font-size: 15px;{% if dark %} font-weight: 600{% endif %}">{{ p.role | pick(lang) }}</p>
+</div>
+{% endmacro %}
+
+{#- Ludzie: duża karta (portret obok, biogram) -#}
+{% macro personBig(p, lang, bg = '#EEF6FB', slotBg = '#DCE6F2', dark = false) %}
+<article id="o-{{ p.id }}" style="display: flex; flex-wrap: wrap; gap: 24px; background: {{ bg }}; border-radius: 2px; padding: 24px">
+{% if p.media %}<img src="{{ p.media | img('md') }}" alt="{{ p.name }}" loading="lazy" style="flex: 0 0 180px; width: 180px; aspect-ratio: 4 / 5; border-radius: 2px; object-fit: cover; display: block">{% else %}<div style="flex: 0 0 180px; aspect-ratio: 4 / 5; border-radius: 2px; background: {{ slotBg }}; display: flex; align-items: center; justify-content: center; color: {{ dark ? '#C9D2FF' : '#4A5878' }}; font-size: 13px">Portret</div>{% endif %}
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; font-size: 32px; font-weight: 900">{{ p.name }}</h3>
+<p style="margin: 0; color: {{ dark ? '#BFEAFA' : '#0050C8' }}; font-weight: 600">{{ p.role | pick(lang) }}</p>
+{% if p.bio | pick(lang) %}<div style="margin: 0; color: {{ dark ? '#E3E8FF' : '#4A5878' }}; line-height: 1.6">{{ p.bio | pick(lang) | raw }}</div>{% endif %}
+</div>
+</article>
+{% endmacro %}
+
+{#- „Boże Ciało, 27 maja 2027, godz. 19:00” w języku strony -#}
+{% macro cc(lang) %}{{ {pl: 'Boże Ciało', en: 'Corpus Christi', de: 'Fronleichnam', es: 'Corpus Christi'}[lang] ?? 'Boże Ciało' }}{% endmacro %}
+{% macro when(settings, lang, withTime = true) %}{% import _self as ui %}{{ ui.cc(lang) }}, {{ settings.concert_date | fdate(lang) }}{% if withTime %}, {{ lang == 'pl' ? 'godz. ' : '' }}{{ settings.concert_date | time }}{% endif %}{% endmacro %}

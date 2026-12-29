@@ -53,6 +53,7 @@ return [
       ['name' => 'place', 'label' => 'Miejsce (np. Park Sybiraków)', 'type' => 'text'],
       ['name' => 'city', 'label' => 'Miejscowość', 'type' => 'text'],
       ['name' => 'admission', 'label' => 'Wstęp', 'type' => 'select', 'options' => [['free', 'Wstęp wolny'], ['tickets', 'Bilety'], ['invite', 'Zaproszenia']]],
+      ['name' => 'kind', 'label' => 'Rodzaj', 'type' => 'select', 'options' => [['own', 'Organizujemy'], ['guest', 'Występ gościnny']]],
       ['name' => 'link', 'label' => 'Link (bilety, wpis, mapa)', 'type' => 'url'],
       ['name' => 'description', 'label' => 'Opis', 'type' => 'richtext', 'i18n' => true],
       ['name' => 'media_id', 'label' => 'Zdjęcie lub plakat', 'type' => 'image'],

@@ -12,10 +12,11 @@
 {% if ogImage %}<meta property="og:image" content="{{ ogImage }}">{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Caveat+Brush&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/site.css?v=4">
+{% block mkstyle %}{% endblock %}
 </head>
-<body class="{% if isHome %}is-home{% endif %} {% block bodyClass %}{% endblock %}">
+<body class="{% if isHome %}is-home{% endif %}{% if overlay %} is-overlay{% endif %} {% block bodyClass %}{% endblock %}">
 <a class="skip" href="#tresc">{{ t('nav.skip') }}</a>
 {% include "partials/header.twig" %}
 {% if settings.live_on %}<a class="live-bar" href="{{ url('/transmisja') }}"><span></span>{{ t('live.now') }} ↗</a>{% endif %}
@@ -24,6 +25,6 @@
 {% block content %}{% endblock %}
 </main>
 {% include "partials/footer.twig" %}
-<script src="/static/js/site.js" defer></script>
+<script src="/static/js/site.js?v=4" defer></script>
 </body>
 </html>

@@ -39,11 +39,13 @@ final class Config
     }
 
     /** Pola strony danego szablonu (wspólne + własne). */
-    public static function pageFields(string $template): array
+    public static function pageFields(string $template, string $slug = ''): array
     {
         $tpls = self::templates();
         $tpl = $tpls[$template] ?? $tpls['content'];
-        return (($tpl['common'] ?? true) === false) ? $tpl['fields'] : [...self::get('pages')['COMMON'], ...$tpl['fields']];
+        $fields = (($tpl['common'] ?? true) === false) ? $tpl['fields'] : [...self::get('pages')['COMMON'], ...$tpl['fields']];
+        $extra = self::get('pages')['SLUG_FIELDS'][$slug] ?? [];
+        return $extra ? [...$fields, ['group' => 'Zdjęcia i elementy tej strony (puste = jak w makiecie)'], ...$extra] : $fields;
     }
 
     public static function isSystemPage(string $slug): bool

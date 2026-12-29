@@ -1,11 +1,53 @@
-{% extends "site/layout.twig" %}
-{% from "site/macros.twig" import newsCard %}
-{% block content %}
-{% include "partials/page-hero.twig" %}
-<section class="sec sec-tint">
-  <div class="wrap">
-    <div class="cards3">{% for p in posts %}{{ newsCard(p, null, lang, url, t) }}{% else %}<p>{{ t('news.none') }}</p>{% endfor %}</div>
-    {% include "partials/pager.twig" %}
-  </div>
+{% extends "site/mk.twig" %}
+{% import "mk/ui.twig" as ui %}
+{% block page %}
+{{ ui.hero(page.title|pick(lang) ?: 'Aktualności', 'Co słychać', 'w rodzinie JSJD', ui.pimg(page, 'hero', 'chor-na-scenie.jpg')|trim, 'Chór JSJD podczas koncertu') }}
+<section style="background: #EEF6FB; padding: 72px 32px 96px">
+<div style="max-width: 1360px; margin: 0 auto">
+
+{% if featured %}
+{% set fimg = ui.src(featured, 'lg', '')|trim %}
+<a href="{{ url('/aktualnosci/' ~ featured.slug) }}" style="display: flex; flex-wrap: wrap; background: #FFFFFF; color: #0B1B3F; text-decoration: none; box-shadow: 0 10px 30px rgba(0,60,140,0.10); margin-bottom: 56px">
+{% if fimg %}<img src="{{ fimg }}" alt="" style="flex: 0 1 380px; min-width: 0; width: 380px; aspect-ratio: 707 / 1000; object-fit: cover; display: block">{% endif %}
+<span style="flex: 1 1 420px; padding: 40px 44px; display: flex; flex-direction: column; gap: 16px; justify-content: center">
+<span style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><span style="background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 16px; letter-spacing: 0.08em; padding: 6px 12px">Wyróżnione</span>{% for c in cats %}{% if c[0] == featured.category %}<span style="background: #D6F0FA; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 16px; letter-spacing: 0.08em; padding: 6px 12px">{{ c[1] }}</span>{% endif %}{% endfor %}</span>
+<span style="font-weight: 700; font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase; color: #0050C8">{{ featured.published_at | fdate(lang) }}</span>
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 64px; line-height: 0.9">{{ featured.title | pick(lang) }}</span>
+<span style="font-size: 18px; line-height: 1.6; color: #4A5878">{{ (featured.lead | pick(lang) ?: featured.body | pick(lang)) | strip | truncate_words(60) }}</span>
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.04em; align-self: flex-start; background: #0050C8; color: #FFFFFF; padding: 14px 26px">Czytaj więcej ↗</span>
+</span>
+</a>
+{% endif %}
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 32px">
+<div aria-label="Kategorie" style="display: flex; flex-wrap: wrap; gap: 8px">
+{% for c in [['', 'Wszystkie']]|merge(cats) %}
+{% set on = cat == c[0] %}
+<a href="{{ url('/aktualnosci') }}{% if c[0] %}?kategoria={{ c[0] }}{% endif %}"{% if on %} aria-current="true"{% endif %} style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px; letter-spacing: 0.04em; padding: 10px 18px; border: 2px solid {{ on ? '#0050C8' : '#C5D5EA' }}; background: {{ on ? '#0050C8' : '#FFFFFF' }}; color: {{ on ? '#FFFFFF' : '#0B1B3F' }}; text-decoration: none">{{ c[1] }}</a>
+{% endfor %}
+</div>
+<form method="get" action="{{ url('/aktualnosci') }}" style="margin: 0"><label style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 2px solid #C5D5EA; padding: 0 14px; height: 48px; box-sizing: border-box; min-width: 280px"><span aria-hidden="true">⌕</span>{% if cat %}<input type="hidden" name="kategoria" value="{{ cat }}">{% endif %}<input type="search" name="q" value="{{ q }}" placeholder="Szukaj w aktualnościach" aria-label="Szukaj w aktualnościach" style="border: 0; outline: none; font: inherit; font-size: 16px; flex: 1; background: transparent"></label></form>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px">
+{% for p in posts %}
+{% set img = ui.src(p, 'md', '')|trim %}
+<a href="{{ url('/aktualnosci/' ~ p.slug) }}" style="display: flex; flex-direction: column; background: #FFFFFF; color: #0B1B3F; text-decoration: none; box-shadow: 0 10px 30px rgba(0,60,140,0.10)">
+<span style="position: relative; display: block"><span style="position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0A2A7A">{% if img %}<img src="{{ img }}" alt="" aria-hidden="true" loading="lazy" style="position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover; filter: blur(18px) brightness(0.7); display: block"><img src="{{ img }}" alt="" loading="lazy" style="position: relative; width: 100%; height: 100%; object-fit: contain; display: block">{% else %}<span style="position: absolute; inset: 0; background: linear-gradient(135deg, #0050C8 0%, #45B8E2 100%)"></span>{% endif %}</span>{% for c in cats %}{% if c[0] == p.category %}<span style="position: absolute; left: 0; top: 0; background: #0050C8; color: #FFFFFF; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 16px; letter-spacing: 0.08em; padding: 6px 12px">{{ c[1] }}</span>{% endif %}{% endfor %}</span>
+<span style="padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 700; font-size: 14px; letter-spacing: 0.02em; text-transform: uppercase; color: #0050C8">{{ p.published_at | fdate(lang) }}</span>
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 0.95">{{ p.title | pick(lang) }}</span>
+<span style="font-size: 16px; line-height: 1.55; color: #4A5878">{{ (p.lead | pick(lang) ?: p.body | pick(lang)) | strip | truncate_words(28) }}</span>
+<span style="font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #0050C8">Czytaj więcej ↗</span>
+</span>
+</a>
+{% endfor %}
+</div>
+{% if not posts and not featured %}
+<p style="margin: 0; padding: 48px; background: #FFFFFF; text-align: center; color: #4A5878; font-size: 18px">W tej kategorii nie ma jeszcze wpisów.</p>
+{% endif %}
+{{ ui.pager(p, pages, url('/aktualnosci') ~ (cat or q ? '?' ~ {kategoria: cat, q: q}|filter(v => v)|url_encode : ''), t) }}
+</div>
 </section>
+{{ ui.newsletterBand(t, csrfToken(), url) }}
 {% endblock %}

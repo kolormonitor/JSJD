@@ -27,10 +27,14 @@ $TEMPLATES = [
       ['name' => 'listen_text', 'label' => 'Posłuchaj: tekst', 'type' => 'textarea', 'i18n' => true],
       ['name' => 'join_title', 'label' => 'Dołącz: nagłówek', 'type' => 'text', 'i18n' => true],
       ['name' => 'join_text', 'label' => 'Dołącz: tekst', 'type' => 'textarea', 'i18n' => true],
-      ['name' => 'join_image', 'label' => 'Dołącz: zdjęcie', 'type' => 'image'],
+      ['name' => 'join_image', 'label' => 'Dołącz: zdjęcie kafelka „Śpiewaj w chórze”', 'type' => 'image'],
+      ['name' => 'tile1_image', 'label' => 'Dołącz: zdjęcie kafelka „Transmisja”', 'type' => 'image'],
+      ['name' => 'tile3_image', 'label' => 'Dołącz: zdjęcie kafelka „Płyty i sklep”', 'type' => 'image'],
+      ['name' => 'tile4_image', 'label' => 'Dołącz: zdjęcie kafelka „Wesprzyj”', 'type' => 'image'],
       ['name' => 'support_title', 'label' => 'Wesprzyj: nagłówek', 'type' => 'text', 'i18n' => true],
       ['name' => 'support_text', 'label' => 'Wesprzyj: tekst', 'type' => 'textarea', 'i18n' => true],
       ['name' => 'newsletter_title', 'label' => 'Zapisy na wiadomości: nagłówek', 'type' => 'text', 'i18n' => true],
+      ['name' => 'partners_logos', 'label' => 'Patroni i sponsorzy: logotypy (bez logotypów pokazujemy nazwy z działu Wsparcie)', 'type' => 'images'],
     ],
     'common' => false,
  ],
@@ -75,4 +79,17 @@ $SYSTEM_PAGES = [
   ['slug' => 'regulamin-sklepu', 'template' => 'content', 'title' => 'Regulamin sklepu'],
 ];
 
-return ['COMMON' => $COMMON, 'TEMPLATES' => $TEMPLATES, 'SYSTEM_PAGES' => $SYSTEM_PAGES];
+// Dodatkowe pola dla stron z własnym układem z makiety (views/site/pages/*.twig i inne).
+$SLUG_FIELDS = [
+  'koncert' => [
+    ['name' => 'photo1', 'label' => 'Idea: zdjęcie 1 (polaroid)', 'type' => 'image'],
+    ['name' => 'photo2', 'label' => 'Idea: zdjęcie 2 (polaroid)', 'type' => 'image'],
+    ['name' => 'statute_url', 'label' => 'Link do statutu fundacji (PDF)', 'type' => 'url'],
+    ['name' => 'gallery', 'label' => 'Galeria „Tak śpiewamy” (do 12 zdjęć)', 'type' => 'images'],
+  ],
+  'nuty' => [
+    ['name' => 'materials', 'label' => 'Materiały do pobrania: jeden w wierszu, „Pieśń | Rok | Rodzaj | link do pliku” (rodzaj: Partytura, Głosy chóru, Akordy, Podkład)', 'type' => 'textarea'],
+  ],
+];
+
+return ['COMMON' => $COMMON, 'TEMPLATES' => $TEMPLATES, 'SYSTEM_PAGES' => $SYSTEM_PAGES, 'SLUG_FIELDS' => $SLUG_FIELDS];

@@ -1,0 +1,57 @@
+{% extends "site/mk.twig" %}
+{% import "mk/ui.twig" as ui %}
+{% block mkstyle %}<style>
+.jsjd-out-w{color:transparent;-webkit-text-stroke:2px #FFFFFF}
+</style>{% endblock %}
+{% block page %}
+<section style="position: relative; overflow: hidden; background: #07071A; color: #FFFFFF; padding: 200px 32px 64px">
+<img src="{{ ui.pimg(page, 'hero', 'dron-park.jpg')|trim }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,35,105,0.3) 0%, rgba(0,35,105,0.75) 100%)"></div>
+<div style="position: relative; z-index: 1; max-width: 1360px; margin: 0 auto">
+<p style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #7FD3F2">Koncert · Filmy</p>
+<h1 style="margin: 16px 0 20px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(56px, 8.5vw, 128px); line-height: 0.86">Historie<br><span class="jsjd-out-w">z koncertu</span></h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E3E8FF; max-width: 680px">Filmy o koncertach z wywiadami: z organizatorami, artystami, chórzystami i ludźmi, którzy przychodzą do Parku Sybiraków. Pojedyncze pieśni na wideo są w dziale <a href="{{ url('/utwory') }}" style="color: #BFEAFA; font-weight: 700">Muzyka · Utwory wideo</a>.</p>
+</div>
+</section>
+{% set feat = videos|first %}{% if feat %}
+<section style="padding: 64px 32px; background: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<a href="https://www.youtube.com/watch?v={{ feat.youtube_id }}" data-yt="{{ feat.youtube_id }}" style="position: relative; flex: 3 1 560px; min-width: 0; aspect-ratio: 16 / 9; display: block; overflow: hidden; background: #0A2A7A">
+<img src="https://i.ytimg.com/vi/{{ feat.youtube_id }}/hqdefault.jpg" alt="{{ feat.title | pick(lang) }}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%; background: rgba(0,80,200,0.9); display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#FFFFFF"/></svg></span>
+
+</a>
+<div style="flex: 2 1 340px; min-width: 0">
+<p style="margin: 0; font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #0050C8">Najnowszy reportaż{% if feat.year %} · JSJD {{ feat.year }}{% endif %}</p>
+<h2 style="margin: 12px 0 14px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 5vw, 64px); line-height: 0.95">{{ feat.title | pick(lang) }}</h2>
+<a href="https://www.youtube.com/watch?v={{ feat.youtube_id }}" data-yt="{{ feat.youtube_id }}" style="display: inline-flex; margin-top: 12px; padding: 14px 22px; background: #0050C8; color: #FFFFFF; text-decoration: none; font-weight: 800">▶ Obejrzyj reportaż</a>
+</div>
+</div>
+</section>
+{% endif %}
+<section style="padding: 24px 32px 96px; background: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto">
+<h2 style="margin: 0 0 24px; padding-bottom: 16px; border-bottom: 1px solid #DCE6F2; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px">Wcześniejsze reportaże</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 36px 24px">
+{% for v in videos|slice(1) %}
+<a href="https://www.youtube.com/watch?v={{ v.youtube_id }}" data-yt="{{ v.youtube_id }}" style="display: flex; flex-direction: column; gap: 10px; color: #0B1B3F; text-decoration: none">
+<span style="position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0A2A7A"><img src="https://i.ytimg.com/vi/{{ v.youtube_id }}/hqdefault.jpg" alt="{{ v.title | pick(lang) }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,20,70,0) 45%, rgba(0,20,70,0.6) 100%)"></span><span aria-hidden="true" style="position: absolute; left: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: 50%; background: rgba(0,80,200,0.92); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#FFFFFF"/></svg></span></span>
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #0050C8">Film{% if v.year %} · JSJD {{ v.year }}{% endif %}</span>
+<span style="font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; line-height: 0.95">{{ v.title | pick(lang) }}</span>
+</a>
+{% endfor %}
+</div>
+</div>
+</section>
+<section style="padding: 56px 32px 96px; background: #EEF6FB">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="max-width: 720px">
+<h2 style="margin: 0 0 8px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 0.95">Szukasz konkretnej pieśni?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #34425F">Pojedyncze utwory z koncertów, z poprawionym dźwiękiem, znajdziesz w dziale Muzyka. Pełne zapisy koncertów są w archiwum transmisji.</p>
+</div>
+<span style="display: flex; flex-wrap: wrap; gap: 12px"><a href="{{ url('/utwory') }}" style="padding: 16px 24px; background: #0050C8; color: #FFFFFF; text-decoration: none; font-weight: 800">Utwory wideo →</a><a href="{{ url('/transmisja') }}" style="padding: 16px 24px; border: 2px solid #0050C8; color: #0050C8; text-decoration: none; font-weight: 800">Archiwum transmisji →</a></span>
+</div>
+</section>
+
+{% include "partials/yt-modal.twig" %}
+{% endblock %}
