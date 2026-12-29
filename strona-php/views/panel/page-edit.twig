@@ -10,7 +10,7 @@
     <div class="pn-card pn-fields">
       {{ field({ name: 'title', label: 'Tytuł strony', type: 'text', i18n: true, required: true }, values, errors, previews) }}
       {% for f in fields %}
-        {% if f.group %}<h2 class="pn-group">{{ f.group }}</h2>{% else %}{{ field(f, values, errors, previews) }}{% endif %}
+        {% if f.group %}<h2 class="pn-group">{{ f.group }}</h2>{% else %}{{ field(f.type == 'image' ? f|merge({crop: true}) : f, values, errors, previews) }}{% endif %}
       {% endfor %}
     </div>
     <aside class="pn-card pn-side-box">

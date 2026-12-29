@@ -1,7 +1,7 @@
 {% extends "site/mk.twig" %}
 {% import "mk/ui.twig" as ui %}
 {% block page %}
-{{ ui.hero(page.title|pick(lang) ?: 'Aktualności', 'Co słychać', 'w rodzinie JSJD', ui.pimg(page, 'hero', 'chor-na-scenie.jpg')|trim, 'Chór JSJD podczas koncertu') }}
+{{ ui.hero(page.title|pick(lang) ?: 'Aktualności', 'Co słychać', 'w rodzinie JSJD', ui.pimg(page, 'hero', 'chor-na-scenie.jpg')|trim, 'Chór JSJD podczas koncertu', 580, '', page.m.hero.focus_y ?? 50) }}
 <section style="background: #EEF6FB; padding: 72px 32px 96px">
 <div style="max-width: 1360px; margin: 0 auto">
 

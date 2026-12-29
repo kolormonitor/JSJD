@@ -5,7 +5,7 @@
 </style>{% endblock %}
 {% block page %}
 <section style="position: relative; min-height: 540px; display: flex; align-items: flex-end; color: #FFFFFF">
-<img src="{{ ui.pimg(page, 'hero', 'chor-grupa.jpg')|trim }}" alt="Chór JSJD w bieli przed sceną" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<img src="{{ ui.pimg(page, 'hero', 'chor-grupa.jpg')|trim }}" alt="Chór JSJD w bieli przed sceną" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center {{ page.m.hero.focus_y ?? 50 }}%; display: block">
 <div style="position: relative; width: 100%; background: rgba(0,35,105,0.6)">
 <div style="max-width: 1360px; margin: 0 auto; padding: 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">
 <div>
@@ -63,7 +63,7 @@
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #45B8E2">Miejsce koncertu</p>
 <h2 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 48px; line-height: 0.9">Park Sybiraków, 35-205 Rzeszów</h2>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Park+Sybirak%C3%B3w+Rzesz%C3%B3w" target="_blank" rel="noopener" style="position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #DCEBF7"><img src="{{ ui.pimg(page, 'map_image', 'dron-park.jpg')|trim }}" alt="Park Sybiraków z lotu ptaka" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 16px; bottom: 16px; background: #0050C8; color: #FFFFFF; font-weight: 800; padding: 12px 18px">Otwórz mapę dojazdu ↗</span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Park+Sybirak%C3%B3w+Rzesz%C3%B3w" target="_blank" rel="noopener" style="position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #DCEBF7"><img src="{{ ui.pimg(page, 'map_image', 'dron-park.jpg')|trim }}" alt="Park Sybiraków z lotu ptaka" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: center {{ page.m.map_image.focus_y ?? 50 }}%; display: block"><span style="position: absolute; left: 16px; bottom: 16px; background: #0050C8; color: #FFFFFF; font-weight: 800; padding: 12px 18px">Otwórz mapę dojazdu ↗</span></a>
 <div style="background: #EEF6FB; padding: 20px; line-height: 1.7"><strong>Konto do darowizn (PEKAO S.A.)</strong><br>21 1240 1792 1111 0010 7686 8350<br>IBAN: PL21 1240 1792 1111 0010 7686 8350 · SWIFT: PKOPPLPW</div>
 </div>
 </div>

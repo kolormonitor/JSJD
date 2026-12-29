@@ -2,7 +2,7 @@
 {% import "mk/ui.twig" as ui %}
 {% block page %}
 {% set heronav %}{% if (donorGroups ?? []) or (individuals ?? []) %}<style>.dn-hnavs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;max-width:1100px}.dn-hnav{display:inline-flex;align-items:center;height:38px;padding:0 14px;background:rgba(10,42,122,0.82);border:1px solid rgba(255,255,255,0.55);color:#FFFFFF;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;transition:background .15s}.dn-hnav:hover,.dn-hnav:focus-visible{background:#0050C8;border-color:#FFFFFF}@media (max-width:640px){.dn-hnavs{gap:6px;margin-top:16px}.dn-hnav{height:32px;padding:0 10px;font-size:11px;letter-spacing:0.04em}}</style><nav class="dn-hnavs" aria-label="{{ 'Darczyńcy' | mk(lang) }}">{% for g in donorGroups %}<a href="#{{ g.id }}" class="dn-hnav">{{ g.label | mk(lang) }}</a>{% endfor %}{% if individuals ?? [] %}<a href="#indywidualni" class="dn-hnav">{{ 'Darczyńcy indywidualni' | mk(lang) }}</a>{% endif %}</nav>{% endif %}{% endset %}
-{{ ui.hero('Dziękujemy', 'Darczyńcy', 'koncertu', ui.pimg(page, 'hero', 'dron-park.jpg', 'xl')|trim, 'Koncert JSJD w Parku Sybiraków', 640, heronav) }}
+{{ ui.hero('Dziękujemy', 'Darczyńcy', 'koncertu', ui.pimg(page, 'hero', 'dron-park.jpg', 'xl')|trim, 'Koncert JSJD w Parku Sybiraków', 640, heronav, page.m.hero.focus_y ?? 50) }}
 
 <section id="darczyncy" style="background: #EEF6FB; padding: 88px 32px">
 <div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
