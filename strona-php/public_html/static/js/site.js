@@ -70,6 +70,13 @@
     location.replace(location.pathname.replace(/wesprzyj\/?$/, 'darczyncy') + (location.hash === '#darczyncy' ? '' : location.hash));
   }
 
+  // Dawna grupa „Patroni” nazywa się teraz „Patronat medialny”
+  if (/\/darczyncy\/?$/.test(location.pathname) && location.hash === '#patroni') {
+    history.replaceState(null, '', location.pathname + '#patronat-medialny');
+    var pm = document.getElementById('patronat-medialny');
+    if (pm) { pm.scrollIntoView(); }
+  }
+
   // Galeria: powiększenie zdjęć
   var lb = document.querySelector('.lightbox');
   var links = [].slice.call(document.querySelectorAll('[data-lb]'));

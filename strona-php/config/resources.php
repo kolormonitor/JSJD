@@ -18,7 +18,7 @@ $PRODUCT_FORMATS = [['cd', 'CD audio'], ['dvd', 'DVD wideo'], ['pendrive', 'Pend
 $VIDEO_KINDS = [['utwor', 'Utwór wideo (Muzyka)'], ['reportaz', 'Reportaż / film o koncercie'], ['transmisja', 'Transmisja']];
 $POST_CATEGORIES = [['wydarzenia', 'Wydarzenia'], ['koncert', 'Koncert'], ['chor', 'Chór'], ['plyty', 'Płyty'], ['fundacja', 'Fundacja']];
 $DONOR_STATUS = [['published', 'Widoczny'], ['hidden', 'Ukryty']];
-$DONOR_KINDS = [['organizator', 'Organizator'], ['partner-strategiczny', 'Partner strategiczny'], ['wspolorganizator', 'Współorganizator'], ['patronat-honorowy', 'Patronat honorowy'], ['wspolpraca', 'Współpraca'], ['wsparcie', 'Wsparcie koncertu'], ['partner', 'Partner (stary rodzaj)'], ['sponsor', 'Sponsor (stary rodzaj)'], ['patron', 'Patron (stary rodzaj)']];
+$DONOR_KINDS = [['organizator', 'Organizator'], ['partner-strategiczny', 'Partner strategiczny'], ['wspolorganizator', 'Współorganizator'], ['patronat-honorowy', 'Patronat honorowy'], ['patron', 'Patronat medialny'], ['wspolpraca', 'Współpraca'], ['wsparcie', 'Wsparcie koncertu'], ['partner', 'Partner (stary rodzaj)'], ['sponsor', 'Sponsor (stary rodzaj)']];
 $FORMS = [['chor', 'Chór'], ['orkiestra', 'Orkiestra'], ['wolontariusz', 'Wolontariusz'], ['akredytacja', 'Akredytacja prasowa']];
 
 return [
