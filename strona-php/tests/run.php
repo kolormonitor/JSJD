@@ -208,7 +208,13 @@ file_put_contents($env['ORIGINALS_DIR'] . '/stare/x.jpg', str_repeat('x', 1000))
 check('panel pokazuje rozmiar starych oryginałów', str_contains(req('GET', '/panel/import')['body'], 'Usuń oryginały'));
 req('POST', '/panel/import', ['_csrf' => $t, 'what' => 'oryginaly']);
 check('przycisk usuwa stare oryginały', !is_file($env['ORIGINALS_DIR'] . '/stare/x.jpg'));
-check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 3);
+$big = sys_get_temp_dir() . '/jsjd-pion.jpg';
+$im = imagecreatetruecolor(3000, 5000); imagejpeg($im, $big); imagedestroy($im);
+req('POST', '/panel/media/upload', ['_csrf' => $t, 'files[]' => new CURLFile($big, 'image/jpeg', 'pion.jpg')], ['Accept: application/json', "X-CSRF-Token: $t"], true);
+$pf = $pdo->query('SELECT file FROM media ORDER BY id DESC LIMIT 1')->fetchColumn();
+$xs = @getimagesize($env['UPLOAD_DIR'] . "/media/$pf-xl.webp");
+check('pionowe zdjęcie 4K: 2160 px wysokości, bez kadrowania', $xs && $xs[1] === 2160 && $xs[0] === 1296, json_encode($xs));
+check('lista zdjęć JSON', count(json_decode(req('GET', '/panel/media.json')['body'], true)['items'] ?? []) === 4);
 
 // Nabór i zgłoszenie do chóru
 $t = csrf('/panel/nabory/nowy');

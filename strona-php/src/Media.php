@@ -10,7 +10,8 @@ namespace Jsjd;
  */
 final class Media
 {
-    public const SIZES = ['lg' => 2400, 'md' => 1200, 'sm' => 480];
+    /** Rozmiary: ramka szerokość × wysokość (bez powiększania). xl = 4K: poziome do 3840 × 2160, pionowe do 2160 wysokości. */
+    public const SIZES = ['xl' => [3840, 2160], 'lg' => [2400, 2400], 'md' => [1200, 1200], 'sm' => [480, 480]];
 
     public static function mediaDir(): string
     {
@@ -26,6 +27,9 @@ final class Media
     {
         if (!$media || empty($media['file'])) {
             return '';
+        }
+        if ($size === 'xl' && empty($media['xl'])) {
+            $size = 'lg'; // zdjęcie sprzed wersji 4K
         }
         return '/uploads/media/' . $media['file'] . '-' . $size . '.webp';
     }
@@ -82,12 +86,40 @@ final class Media
         }
         $base = ($dir !== '' ? "$dir/" : '') . self::slugName($originalName) . '-' . bin2hex(random_bytes(4));
 
-        $dims = class_exists(\Imagick::class) ? self::withImagick($path, $base) : self::withGd($path, $base, $info);
-        return ['file' => $base, 'width' => $dims[0], 'height' => $dims[1]];
+        $dims = class_exists(\Imagick::class) ? self::withImagick($path, $base, self::SIZES) : self::withGd($path, $base, $info, self::SIZES);
+        return ['file' => $base, 'width' => $dims[0], 'height' => $dims[1], 'xl' => 1];
+    }
+
+    /** Dorabia wersję 4K (xl) zdjęcia wgranego wcześniej, z zachowanego oryginału. */
+    public static function makeXl(array $m): bool
+    {
+        $orig = (glob(self::originalsDir() . '/' . $m['file'] . '.*') ?: [])[0] ?? null;
+        $info = $orig ? @getimagesize($orig) : false;
+        if (!$orig || !$info) {
+            return false;
+        }
+        @ini_set('memory_limit', '1024M');
+        @set_time_limit(300);
+        $sizes = ['xl' => self::SIZES['xl']];
+        class_exists(\Imagick::class) ? self::withImagick($orig, $m['file'], $sizes) : self::withGd($orig, $m['file'], $info, $sizes);
+        Db::update('media', ['xl' => 1], 'id = ?', [$m['id']]);
+        return true;
+    }
+
+    /** Ile zdjęć czeka na wersję 4K i ma jeszcze oryginał. */
+    public static function xlPending(): int
+    {
+        $n = 0;
+        foreach (Db::all('SELECT file FROM media WHERE xl = 0') as $m) {
+            if (glob(self::originalsDir() . '/' . $m['file'] . '.*')) {
+                $n++;
+            }
+        }
+        return $n;
     }
 
     /** @return array{0:int,1:int} */
-    private static function withImagick(string $path, string $base): array
+    private static function withImagick(string $path, string $base, array $sizes): array
     {
         $img = new \Imagick();
         $img->setOption('jpeg:size', '4800x4800');
@@ -101,10 +133,10 @@ final class Media
         $h = $img->getImageHeight();
         $origW = $w;
         $origH = $h;
-        foreach (self::SIZES as $size => $max) {
+        foreach ($sizes as $size => [$bw, $bh]) {
             $c = clone $img;
-            if ($w > $max || $h > $max) {
-                $c->thumbnailImage($max, $max, true);
+            if ($w > $bw || $h > $bh) {
+                $c->thumbnailImage($bw, $bh, true);
             }
             $c->stripImage();
             $c->setImageFormat('webp');
@@ -117,7 +149,7 @@ final class Media
     }
 
     /** @return array{0:int,1:int} */
-    private static function withGd(string $path, string $base, array $info): array
+    private static function withGd(string $path, string $base, array $info, array $sizes): array
     {
         if (!function_exists('imagewebp')) {
             throw new \RuntimeException('Serwer nie obsługuje zapisu zdjęć WebP (brak GD z WebP).');
@@ -152,8 +184,8 @@ final class Media
         imagesavealpha($src, true);
         // Od największego do najmniejszego: każdy mniejszy rozmiar powstaje z poprzedniego (mniej pamięci).
         $cur = $src;
-        foreach (self::SIZES as $size => $max) {
-            $scale = min(1, $max / max($w, $h));
+        foreach ($sizes as $size => [$bw, $bh]) {
+            $scale = min(1, $bw / $w, $bh / $h);
             $nw = max(1, (int) round($w * $scale));
             $nh = max(1, (int) round($h * $scale));
             if ($nw !== imagesx($cur)) {

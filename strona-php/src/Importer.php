@@ -80,6 +80,7 @@ final class Importer
             'remoteImages' => $remote,
             'looseMedia' => self::looseMedia(),
             'originals' => Media::originalsStats(),
+            'xlPending' => Media::xlPending(),
         ];
     }
 
@@ -209,6 +210,26 @@ final class Importer
             $lines[] = 'Strona „Dołącz”: zdjęcia kafelków ustawione.';
         }
         return $lines;
+    }
+
+    /** Dorabia wersje 4K zdjęć wgranych wcześniej (z oryginałów), partiami. */
+    public static function makeXl(int $limit = 20): array
+    {
+        $done = 0;
+        foreach (Db::all('SELECT * FROM media WHERE xl = 0 ORDER BY id') as $m) {
+            if ($done >= $limit) {
+                break;
+            }
+            try {
+                if (Media::makeXl($m)) {
+                    $done++;
+                }
+            } catch (\Throwable $e) {
+                error_log('[4K] ' . $m['file'] . ': ' . $e->getMessage());
+            }
+        }
+        $left = Media::xlPending();
+        return ["Zrobiono wersję 4K dla $done zdjęć." . ($left ? " Zostało $left, kliknij ponownie." : ' Wszystkie zdjęcia z oryginałem mają już wersję 4K.')];
     }
 
     /** Ile zdjęć leży jeszcze luzem w uploads/media (sprzed podziału na katalogi). */

@@ -1400,6 +1400,7 @@ final class PanelController extends Controller
             'zdjecia' => Importer::startPhotos(),
             'zdjecia-wpisow' => Importer::downloadImages((int) ($this->req->body['limit'] ?? 20)),
             'porzadek' => Importer::tidyMedia(300),
+            'xl' => Importer::makeXl(20),
             'oryginaly' => ['Usunięto ' . Media::deleteOriginals() . ' oryginałów. Zdjęcia na stronie zostały bez zmian.'],
             default => [],
         };

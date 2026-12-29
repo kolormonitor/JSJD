@@ -50,6 +50,6 @@ TEST_DB_NAME=jsjd_test php tests/run.php           # testy (osobna, pusta baza)
 - `config/` — formularze, działy panelu, szablony stron i domyślne ustawienia. Np. nowe pole w formularzu chóru dodaje się w `config/forms.php`.
 - `migrations/` — struktura bazy (pliki SQL wykonywane po kolei, raz).
 - Pola tłumaczone trzymają w bazie JSON `{"pl": "...", "en": "...", ...}`; brakujący język pokazuje wersję polską.
-- Zdjęcia: na stronę trzy rozmiary WebP (2400/1200/480 px) w `public_html/uploads/media/<katalog>`; oryginałów nie zachowujemy (stare z `storage/originals` usuwa przycisk w Treści startowe).
+- Zdjęcia: na stronę cztery rozmiary WebP (4K: do 3840 × 2160, oraz 2400/1200/480 px, zawsze bez kadrowania) w `public_html/uploads/media/<katalog>`; oryginałów nie zachowujemy (stare z `storage/originals` usuwa przycisk w Treści startowe).
 - Sesje i limity prób są w bazie, więc nie zależą od ustawień serwera.
 - `dane/` — treści startowe (eksport starej strony) i zdjęcia z makiety.

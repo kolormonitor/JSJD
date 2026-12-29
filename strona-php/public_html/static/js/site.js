@@ -70,7 +70,7 @@
   var links = [].slice.call(document.querySelectorAll('[data-lb]'));
   if (lb && links.length) {
     var img = lb.querySelector('img'), cur = 0;
-    var open = function (i) { cur = (i + links.length) % links.length; img.src = links[cur].href; img.alt = links[cur].querySelector('img').alt; lb.removeAttribute('hidden'); };
+    var open = function (i) { cur = (i + links.length) % links.length; img.src = (links[cur].dataset.xl && Math.max(screen.width, screen.height) * (window.devicePixelRatio || 1) > 2600) ? links[cur].dataset.xl : links[cur].href; img.alt = links[cur].querySelector('img').alt; lb.removeAttribute('hidden'); };
     links.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); open(i); }); });
     lb.querySelector('.lb-close').addEventListener('click', function () { lb.setAttribute('hidden', ''); });
     lb.querySelector('.lb-prev').addEventListener('click', function () { open(cur - 1); });
