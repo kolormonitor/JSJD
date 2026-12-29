@@ -49,38 +49,43 @@
 <p style="margin: 0 0 16px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; letter-spacing: 0.2em; color: #45B8E2">02 — Pomysłodawcy</p>
 <h2 style="margin: 0 0 40px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 72px; line-height: 0.9">Od nich wszystko się zaczęło</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
-<article style="background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,60,140,0.08)">
+<style>.hs-f{transition:transform .2s,box-shadow .2s}.hs-f:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,60,140,0.16) !important}</style>
+{% set fp = founderPeople['Jan Budziaszek'] ?? null %}{% set fhref = fp ? (fp.more ? personUrl(fp.person) : url('/ludzie') ~ '#o-' ~ fp.person.id) : null %}{% if fhref %}<a href="{{ fhref }}" class="hs-f" style="background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,60,140,0.08); color: inherit; text-decoration: none">{% else %}<article style="background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,60,140,0.08)">{% endif %}
 {% set pm = founders['Jan Budziaszek'] ?? null %}{% if pm %}<img src="{{ pm | img('md') }}" alt="Jan Budziaszek" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">{% else %}<div style="width: 100%; aspect-ratio: 4 / 3; background: #DCEBF7; display: flex; align-items: center; justify-content: center; color: #4A5878; font-size: 13px">Portret: Jan Budziaszek</div>{% endif %}
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 36px; line-height: 0.95; color: #0B1B3F">Jan Budziaszek</h3>
 <p style="margin: 0; font-weight: 800; color: #0050C8">Pomysłodawca koncertu</p>
 <p style="margin: 0; color: #4A5878; line-height: 1.65">Perkusista-samouk z Krakowa, od 1966 roku związany ze Skaldami. Ponad 5000 koncertów, 30 płyt, muzyka do teatru i telewizji oraz cykl książek „Dzienniczek perkusisty”. Srebrny Medal „Zasłużony Kulturze Gloria Artis” (2006).</p>
+{% if fp and fp.more %}<span style="margin-top: 4px; font-weight: 800; font-size: 15px; color: #0050C8">Poznaj bliżej →</span>{% endif %}
 </div>
-</article>
-<article style="background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,60,140,0.08)">
+{% if fhref %}</a>{% else %}</article>{% endif %}
+{% set fp = founderPeople['ks. Mariusz Mik'] ?? null %}{% set fhref = fp ? (fp.more ? personUrl(fp.person) : url('/ludzie') ~ '#o-' ~ fp.person.id) : null %}{% if fhref %}<a href="{{ fhref }}" class="hs-f" style="background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,60,140,0.08); color: inherit; text-decoration: none">{% else %}<article style="background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,60,140,0.08)">{% endif %}
 {% set pm = founders['ks. Mariusz Mik'] ?? null %}{% if pm %}<img src="{{ pm | img('md') }}" alt="ks. Mariusz Mik" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">{% else %}<div style="width: 100%; aspect-ratio: 4 / 3; background: #DCEBF7; display: flex; align-items: center; justify-content: center; color: #4A5878; font-size: 13px">Portret: ks. Mariusz Mik</div>{% endif %}
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 36px; line-height: 0.95; color: #0B1B3F">ks. Mariusz Mik</h3>
 <p style="margin: 0; font-weight: 800; color: #0050C8">Współtwórca idei, prowadzi koncert od 2003</p>
 <p style="margin: 0; color: #4A5878; line-height: 1.65">Proboszcz parafii św. Stanisława BM w Boguchwale i diecezjalny lider Odnowy w Duchu Świętym.</p>
+{% if fp and fp.more %}<span style="margin-top: 4px; font-weight: 800; font-size: 15px; color: #0050C8">Poznaj bliżej →</span>{% endif %}
 </div>
-</article>
-<article style="background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,60,140,0.08)">
+{% if fhref %}</a>{% else %}</article>{% endif %}
+{% set fp = founderPeople['ks. Andrzej Cypryś'] ?? null %}{% set fhref = fp ? (fp.more ? personUrl(fp.person) : url('/ludzie') ~ '#o-' ~ fp.person.id) : null %}{% if fhref %}<a href="{{ fhref }}" class="hs-f" style="background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,60,140,0.08); color: inherit; text-decoration: none">{% else %}<article style="background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,60,140,0.08)">{% endif %}
 {% set pm = founders['ks. Andrzej Cypryś'] ?? null %}{% if pm %}<img src="{{ pm | img('md') }}" alt="ks. Andrzej Cypryś" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">{% else %}<div style="width: 100%; aspect-ratio: 4 / 3; background: #DCEBF7; display: flex; align-items: center; justify-content: center; color: #4A5878; font-size: 13px">Portret: ks. Andrzej Cypryś</div>{% endif %}
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 36px; line-height: 0.95; color: #0B1B3F">ks. Andrzej Cypryś</h3>
 <p style="margin: 0; font-weight: 800; color: #0050C8">Organizacja, administracja, strona artystyczna</p>
 <p style="margin: 0; color: #4A5878; line-height: 1.65">Dyrektor Instytutu Teologiczno-Pastoralnego w Rzeszowie i duszpasterz akademicki Wyższej Szkoły Informatyki i Zarządzania w Rzeszowie.</p>
+{% if fp and fp.more %}<span style="margin-top: 4px; font-weight: 800; font-size: 15px; color: #0050C8">Poznaj bliżej →</span>{% endif %}
 </div>
-</article>
-<article style="background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,60,140,0.08)">
+{% if fhref %}</a>{% else %}</article>{% endif %}
+{% set fp = founderPeople['Zespół New Life’M'] ?? null %}{% set fhref = fp ? (fp.more ? personUrl(fp.person) : url('/ludzie') ~ '#o-' ~ fp.person.id) : null %}{% if fhref %}<a href="{{ fhref }}" class="hs-f" style="background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,60,140,0.08); color: inherit; text-decoration: none">{% else %}<article style="background: #FFFFFF; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,60,140,0.08)">{% endif %}
 {% set pm = founders['Zespół New Life’M'] ?? null %}{% if pm %}<img src="{{ pm | img('md') }}" alt="Zespół New Life’M" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">{% else %}<div style="width: 100%; aspect-ratio: 4 / 3; background: #DCEBF7; display: flex; align-items: center; justify-content: center; color: #4A5878; font-size: 13px">Zdjęcie: zespół New Life’M</div>{% endif %}
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 36px; line-height: 0.95; color: #0B1B3F">Zespół New Life’M</h3>
 <p style="margin: 0; font-weight: 800; color: #0050C8">Muzyczny trzon koncertu</p>
 <p style="margin: 0; color: #4A5878; line-height: 1.65">Zespół Marcina Pospieszalskiego, kierownika muzycznego koncertu. Grają w nim m.in. Joachim Mencel, Robert Cudzich i Piotr Jankowski. Na scenie w Boże Ciało towarzyszy solistom, chórowi i orkiestrze.</p>
+{% if fp and fp.more %}<span style="margin-top: 4px; font-weight: 800; font-size: 15px; color: #0050C8">Poznaj bliżej →</span>{% endif %}
 </div>
-</article>
+{% if fhref %}</a>{% else %}</article>{% endif %}
 </div>
 </div>
 </section>

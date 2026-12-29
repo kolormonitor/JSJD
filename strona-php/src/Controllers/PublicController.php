@@ -568,7 +568,29 @@ final class PublicController extends Controller
             uksort($list, fn ($a, $b) => [$rank($list[$a]), $idx[$a]] <=> [$rank($list[$b]), $idx[$b]]);
             $by['muzycy'] = array_values($list);
         }
-        return $this->listPage('ludzie', 'site/people.twig', ['people' => $by], 'Ludzie koncertu');
+        return $this->listPage('ludzie', 'site/people.twig', ['people' => $by, 'creators' => self::creators($people)], 'Ludzie koncertu');
+    }
+
+    /**
+     * Wielkie nazwiska w pasie „Twórcy”: najpierw osoby oznaczone „Zawsze pokazuj”, potem automatycznie
+     * osoby z największą liczbą lat udziału + zaznaczonych sekcji (do 8 razem). Dopóki nikt nie ma lat,
+     * pokazujemy pomysłodawców, kompozytorów, dyrygenta i koordynatorkę chóru w kolejności z panelu.
+     */
+    public static function creators(array $people): array
+    {
+        $people = array_values(array_filter($people, fn ($x) => ($x['creators'] ?? '') !== 'nigdy'));
+        $always = array_values(array_filter($people, fn ($x) => ($x['creators'] ?? '') === 'zawsze'));
+        $sections = fn ($x) => count(array_diff(array_filter(explode(',', (string) $x['section'])), ['dawni', 'tworcy']));
+        $withYears = array_values(array_filter($people, fn ($x) => ($x['creators'] ?? '') !== 'zawsze' && count($x['yearList'] ?? []) > 0));
+        if ($withYears) {
+            usort($withYears, fn ($a, $b) => [count($b['yearList']) + $sections($b), count($b['yearList'])] <=> [count($a['yearList']) + $sections($a), count($a['yearList'])]);
+            $auto = $withYears;
+        } else {
+            $key = ['pomyslodawcy', 'kompozytorzy', 'orkiestra', 'chor'];
+            $auto = array_values(array_filter($people, fn ($x) => ($x['creators'] ?? '') !== 'zawsze' && array_intersect($key, explode(',', (string) $x['section']))));
+            usort($auto, fn ($a, $b) => $sections($b) <=> $sections($a));
+        }
+        return array_slice([...$always, ...$auto], 0, 8);
     }
 
     /** Podstrona osoby z pełnym biogramem. */
@@ -920,6 +942,36 @@ final class PublicController extends Controller
         return $out;
     }
 
+    /** Nazwa bez „ks.”, „zespół” i różnic w apostrofach, do łączenia kart z Historii z osobami z panelu. */
+    private static function personKey(string $name): string
+    {
+        $n = mb_strtolower(trim(str_replace(['’', '‘', '`'], "'", $name)));
+        $n = preg_replace('/^(ks\.?|ksiądz|zespół|zespol)\s+/u', '', $n);
+        return preg_replace('/\s+/u', ' ', (string) $n);
+    }
+
+    /** Pomysłodawcy na stronie Historia: zdjęcie i osoba z panelu (jeśli jest), żeby karta prowadziła do jej opisu. */
+    public static function founderData(array $names): array
+    {
+        $byKey = [];
+        foreach (Media::attach(Db::all("SELECT * FROM people WHERE status = 'published'")) as $p) {
+            $byKey[self::personKey((string) $p['name'])] ??= $p;
+        }
+        $founders = $people = [];
+        foreach ($names as $n) {
+            $p = $byKey[self::personKey($n)] ?? null;
+            if (!$p) {
+                continue;
+            }
+            if (!empty($p['media'])) {
+                $founders[$n] = $p['media'];
+            }
+            $more = trim(strip_tags((string) I18n::pick($p['bio'], 'pl'))) !== '' || trim((string) ($p['years'] ?? '')) !== '';
+            $people[$n] = ['person' => $p, 'more' => $more];
+        }
+        return ['founders' => $founders, 'founderPeople' => $people];
+    }
+
     private function pageData(string $slug): array
     {
         $byName = function (array $names): array {
@@ -935,7 +987,7 @@ final class PublicController extends Controller
             return $out;
         };
         return match ($slug) {
-            'koncert' => ['founders' => $byName(['Jan Budziaszek', 'ks. Mariusz Mik', 'ks. Andrzej Cypryś', 'Zespół New Life’M'])],
+            'koncert' => self::founderData(['Jan Budziaszek', 'ks. Mariusz Mik', 'ks. Andrzej Cypryś', 'Zespół New Life’M']),
             'nuty' => ['materials' => self::materials((string) I18n::pick(Content::page('nuty')['c']['materials'] ?? '', 'pl'))],
             'teksty' => ['lyrics' => json_decode((string) @file_get_contents(APP_ROOT . '/config/lyrics.json'), true) ?: []],
             default => [],

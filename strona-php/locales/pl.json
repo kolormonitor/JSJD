@@ -203,5 +203,6 @@
  "notFound.text": "Adres mógł się zmienić po przeprowadzce na nową stronę.",
  "notFound.home": "Strona główna",
  "nav.donors": "Darczyńcy",
- "nav.donorsIndividual": "Darczyńcy indywidualni"
+ "nav.donorsIndividual": "Darczyńcy indywidualni",
+ "nav.peopleShort": "Ludzie"
 }
