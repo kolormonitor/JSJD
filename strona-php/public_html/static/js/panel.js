@@ -42,7 +42,7 @@
 
   // „Kadr” z formularza: zdjęcie otwiera się w nowej karcie z przyciskiem powrotu do tej strony
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('.pn-thumb-crop');
+    var a = e.target.closest('.pn-thumb-crop, [data-crop]');
     if (a) a.href = a.href.split('?')[0].split('#')[0] + '?wroc=' + encodeURIComponent(location.pathname) + '#kadr';
     var b = e.target.closest('[data-back-close]');
     // Karta otwarta z edytora: zamknij ją, edytor z niezapisanymi zmianami czeka w poprzedniej karcie

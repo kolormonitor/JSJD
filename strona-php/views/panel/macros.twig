@@ -58,7 +58,7 @@
     <div class="pn-img" data-image>
       <input type="hidden" name="{{ f.name }}" value="{{ v ?: '' }}">
       <div class="pn-img-prev">{% if v and previews[v] %}<img src="{{ previews[v].url }}" alt="">{% else %}<span>Brak zdjęcia</span>{% endif %}</div>
-      <div class="pn-img-btns"><button type="button" class="pn-btn" data-pick>Wybierz z biblioteki</button><label class="pn-btn">Wgraj nowe<input type="file" accept="image/*" data-upload hidden></label><button type="button" class="pn-btn pn-btn-ghost" data-clear>Usuń</button>{% if f.crop ?? false %}<a class="pn-btn pn-btn-ghost pn-thumb-crop" data-crop href="/panel/media/{{ v ?: 0 }}#kadr" target="_blank" rel="opener"{% if not v %} hidden{% endif %}>Kadr w pionie</a>{% endif %}</div>
+      <div class="pn-img-btns"><button type="button" class="pn-btn" data-pick>Wybierz z biblioteki</button><label class="pn-btn">Wgraj nowe<input type="file" accept="image/*" data-upload hidden></label><button type="button" class="pn-btn pn-btn-ghost" data-clear>Usuń</button>{% if f.crop ?? false %}<a class="pn-btn pn-btn-ghost" data-crop href="/panel/media/{{ v ?: 0 }}#kadr" target="_blank" rel="opener"{% if not v %} hidden{% endif %}>Kadr w pionie</a>{% endif %}</div>
     </div>
   {% elseif f.type == 'images' %}
     <div class="pn-imgs" data-images>
