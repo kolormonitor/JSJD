@@ -25,7 +25,7 @@
 </div>{% endfor %}</div>{% endif %}
 {% for g in donorGroups|filter(g => g.wide ?? false) %}<div class="dn-top"><div id="{{ g.id }}" class="dn-top-col" style="flex-basis: 100%">
 <h4 class="dn-top-cap">{{ g.label | mk(lang) }}</h4>
-<div class="dn-top-logos dn-top-box">{% for d in g.items %}{{ ui.donor(d, lang, false, true) }}{% endfor %}</div>
+<div class="dn-cards">{% for d in g.items %}{{ ui.donor(d, lang, false, true) }}{% endfor %}</div>
 </div></div>{% endfor %}
 {% for g in donorGroups|filter(g => not (g.top ?? false) and not (g.wide ?? false)) %}
 {% if donorGroups|length > 1 %}<h4 id="{{ g.id }}" style="margin: 40px 0 16px; scroll-margin-top: 110px; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-size: 30px; color: #0050C8">{{ g.label | mk(lang) }}</h4>{% endif %}
