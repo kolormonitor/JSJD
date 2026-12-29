@@ -351,6 +351,8 @@ final class Importer
         if (!preg_match('#^https?://#', $url)) {
             return null;
         }
+        // Polskie litery w adresie (także zapisane jako litera + znak łączący) muszą iść zakodowane.
+        $url = preg_replace_callback('/[^\x21-\x7E]/', fn ($m) => rawurlencode($m[0]), $url) ?? $url;
         if (function_exists('curl_init')) {
             $ch = curl_init($url);
             curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 30, CURLOPT_USERAGENT => 'JSJD-import/1.0', CURLOPT_MAXFILESIZE => 40 * 1024 * 1024]);

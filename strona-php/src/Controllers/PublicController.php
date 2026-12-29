@@ -114,10 +114,10 @@ final class PublicController extends Controller
         return $rows;
     }
 
-    /** Darczyńcy podzieleni na Patronów, Sponsorów, Partnerów; nieprzypisani na końcu. */
+    /** Darczyńcy w kolejności: Partnerzy, Sponsorzy, Patroni; nieprzypisani na końcu. */
     public static function donorGroups(array $donors): array
     {
-        $defs = [['patron', 'patroni', 'Patroni'], ['sponsor', 'sponsorzy', 'Sponsorzy'], ['partner', 'partnerzy', 'Partnerzy']];
+        $defs = [['partner', 'partnerzy', 'Partnerzy'], ['sponsor', 'sponsorzy', 'Sponsorzy'], ['patron', 'patroni', 'Patroni']];
         $groups = [];
         foreach ($defs as [$kind, $id, $label]) {
             $items = array_values(array_filter($donors, fn ($d) => ($d['kind'] ?? '') === $kind));

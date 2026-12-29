@@ -17,7 +17,7 @@ $PRODUCT_CATEGORIES = [['muzyka', 'Muzyka'], ['film', 'Film'], ['budziaszek', 'J
 $PRODUCT_FORMATS = [['cd', 'CD audio'], ['dvd', 'DVD wideo'], ['pendrive', 'Pendrive MP3 + wideo'], ['ksiazka', 'Książka'], ['inne', 'Inne']];
 $VIDEO_KINDS = [['utwor', 'Utwór wideo (Muzyka)'], ['reportaz', 'Reportaż / film o koncercie'], ['transmisja', 'Transmisja']];
 $POST_CATEGORIES = [['wydarzenia', 'Wydarzenia'], ['koncert', 'Koncert'], ['chor', 'Chór'], ['plyty', 'Płyty'], ['fundacja', 'Fundacja']];
-$DONOR_KINDS = [['patron', 'Patron'], ['sponsor', 'Sponsor'], ['partner', 'Partner']];
+$DONOR_KINDS = [['partner', 'Partner'], ['sponsor', 'Sponsor'], ['patron', 'Patron']];
 $FORMS = [['chor', 'Chór'], ['orkiestra', 'Orkiestra'], ['wolontariusz', 'Wolontariusz'], ['akredytacja', 'Akredytacja prasowa']];
 
 return [
